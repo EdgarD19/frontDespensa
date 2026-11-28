@@ -104,7 +104,6 @@ export default function RegistroVenta() {
   // { cargando, qzConectado, impresora, impresoras } — best-effort, nunca lanza.
   const [estadoPrinter, setEstadoPrinter] = useState({ cargando: true });
   const verificarImpresora = useCallback(async () => {
-    setEstadoPrinter({ cargando: true });
     try {
       const e = await estadoImpresora();
       setEstadoPrinter({ cargando: false, ...e });

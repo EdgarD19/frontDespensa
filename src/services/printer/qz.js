@@ -77,9 +77,18 @@ export default {
     qz.security.setCertificatePromise((resolve) => resolve(QZ_CERT));
     qz.security.setSignaturePromise((toSign) => (resolve) => resolve(firmarPeticion(toSign)));
 
+    // Si ya hay conexión abierta, no reconectar (el socket de qz-tray lanza
+    // "An open connection with QZ Tray already exists").
+    if (qz.websocket.isActive()) {
+      conectado = true;
+      return;
+    }
     await qz.websocket.connect({ keepAlive: true });
     conectado = true;
   },
+
+  /** ¿Hay conexión activa con QZ Tray? (para reutilizarla sin reconectar). */
+  isConnected: () => conectado && qz.websocket.isActive(),
 
   async printVenta(datos) {
     if (!conectado) {
@@ -98,15 +107,21 @@ export default {
    * sin lanzar errores). Best-effort: nunca lanza.
    */
   async estado() {
+    // Chequeo de estado SIN riesgo de desconectar: si el socket sigue vivo,
+    // solo consulta las impresoras; si no, intenta reconectar una vez.
+    // El mensaje "already exists" de QZ también cuenta como conectado.
     try {
-      if (!conectado) {
-        await this.connect();
-        conectado = true;
+      if (!qz.websocket.isActive()) {
+        try { await this.connect(); } catch (e) {
+          if (!/already exists/i.test(e?.message || "")) {
+            return { qzConectado: false, impresora: null, impresoras: [] };
+          }
+        }
       }
     } catch {
       return { qzConectado: false, impresora: null, impresoras: [] };
     }
-    try {
+    const leerImpresoras = async () => {
       const impresoras = await qz.printers.find();
       const lista = Array.isArray(impresoras) ? impresoras : [impresoras].filter(Boolean);
       let guardada = null;
@@ -115,8 +130,17 @@ export default {
         ? guardada
         : lista.find((p) => PRINTER_MATCH.test(String(p))) || (lista.length === 1 ? lista[0] : null);
       return { qzConectado: true, impresora: elegida, impresoras: lista };
+    };
+    try {
+      return await leerImpresoras();
     } catch {
-      return { qzConectado: true, impresora: null, impresoras: [] };
+      // Un fallo del find no significa desconexión: reintentar una vez.
+      try {
+        if (!qz.websocket.isActive()) await this.connect();
+        return await leerImpresoras();
+      } catch {
+        return { qzConectado: qz.websocket.isActive(), impresora: null, impresoras: [] };
+      }
     }
   },
 };

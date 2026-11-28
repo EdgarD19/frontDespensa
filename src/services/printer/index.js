@@ -10,6 +10,9 @@ async function hayQZ() {
   try {
     const qzModule = await import("./qz");
     const mod = qzModule.default;
+    // Si ya hay conexión abierta, usarla: volver a llamar connect() dispara
+    // "An open connection with QZ Tray already exists" (no es un error).
+    if (typeof mod.isConnected === "function" && mod.isConnected()) return mod;
     await mod.connect();
     return mod;
   } catch (e) {
