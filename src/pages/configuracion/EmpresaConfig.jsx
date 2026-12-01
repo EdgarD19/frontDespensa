@@ -13,9 +13,9 @@ import { apiErrorMessage } from "../../api/errors";
 
 const LABEL = "text-[11px] font-medium uppercase tracking-[0.14em] text-white/50";
 const INPUT =
-  "h-11 w-full rounded-none border border-white/10 bg-white/[0.03] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
+  "h-11 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
 const TEXTAREA =
-  "min-h-[88px] w-full resize-y rounded-none border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
+  "min-h-[88px] w-full resize-y rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
 const BTN_PRIMARIO =
   "flex items-center gap-2 rounded-none bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-40";
 
@@ -289,7 +289,7 @@ export default function EmpresaConfig() {
                 <input
                   id="ruc-dv"
                   aria-label="Dígito verificador del RUC"
-                  className="h-11 w-12 shrink-0 rounded-none border border-white/10 bg-white/[0.03] text-center px-2 text-sm text-white outline-none transition-colors focus:border-[var(--accent)]"
+                  className="h-11 w-12 shrink-0 rounded-none border border-[var(--border)] bg-[var(--bg-field)] text-center px-2 text-sm text-white outline-none transition-colors focus:border-[var(--accent)]"
                   inputMode="numeric"
                   value={form.rucDv}
                   onChange={(e) => set("rucDv", e.target.value.replace(/\D/g, "").slice(0, 1))}

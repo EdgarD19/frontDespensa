@@ -54,7 +54,7 @@ export default function SearchField({
           autoFocus={autoFocus}
           disabled={disabled}
           autoComplete="off"
-          className={`w-full rounded-none border border-white/10 bg-white/[0.03] outline-none transition-colors placeholder:text-white/30 text-white ${alto} ${hayTexto && !right ? "pr-9" : ""} ${right ? "pr-11" : ""} focus:border-[var(--accent)] disabled:opacity-50 ${className}`}
+          className={`w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] outline-none transition-colors placeholder:text-white/30 text-white ${alto} ${hayTexto && !right ? "pr-9" : ""} ${right ? "pr-11" : ""} focus:border-[var(--accent)] disabled:opacity-50 ${className}`}
         />
         {right != null ? (
           <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-auto">{right}</div>

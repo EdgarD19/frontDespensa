@@ -70,6 +70,54 @@ input[type="number"] {
   --font-display: 'Space Grotesk', system-ui, sans-serif;
   --font-body: 'Inter', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Tokens semánticos del tema (usar estos en componentes nuevos; son los que
+     el modo light va a redefinir). Mapean las clases que antes se repetían
+     duras: white/10, white/[0.03], #0c0c0e, text-white/50… */
+  --bg-panel: #0c0c0e;                          /* paneles, modales, tablas */
+  --bg-field: rgba(255, 255, 255, 0.03);        /* fondos de input / fila de filtros */
+  --bg-subtle: rgba(255, 255, 255, 0.03);       /* thead, footer de tabla, filas destacadas */
+  --bg-hover: rgba(255, 255, 255, 0.06);        /* hover de filas y botones secundarios */
+  --border: rgba(255, 255, 255, 0.10);          /* bordes hairline */
+  --text-1: #e8ecf0;                            /* texto principal */
+  --text-2: #a1a1aa;                            /* texto secundario (white/60) */
+  --text-3: rgba(255, 255, 255, 0.5);           /* etiquetas (white/50) */
+  --text-4: rgba(255, 255, 255, 0.3);           /* placeholders (white/30) */
+}
+
+/* MODO LIGHT — dormido: se activa poniendo data-theme="light" en <html>.
+   Definido con los mismos tokens para que el cambio sea solo de valores. */
+[data-theme="light"] {
+  --bg-main: #f4f5f7;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-input: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-field: rgba(0, 0, 0, 0.03);
+  --bg-subtle: rgba(0, 0, 0, 0.03);
+  --bg-hover: rgba(0, 0, 0, 0.06);
+  --border: rgba(0, 0, 0, 0.12);
+  --text-primary: #111827;
+  --text-1: #111827;
+  --text-2: #4b5563;
+  --text-3: rgba(0, 0, 0, 0.55);
+  --text-4: rgba(0, 0, 0, 0.35);
+  --surface-0: #f4f5f7;
+  --surface-1: #ffffff;
+  --surface-2: #eef0f3;
+  --surface-3: #e2e5ea;
+  --accent-dim: rgba(22, 163, 74, 0.12);
+  --accent-glow: rgba(22, 163, 74, 0.25);
+}
+
+html[data-theme="light"], html[data-theme="light"] body {
+  background-color: #f4f5f7;
+  color: #111827;
+}
+
+html[data-theme="light"] select option {
+  background-color: #ffffff;
+  color: #111827;
 }
 
 /* Comprobante de venta: al imprimir, ocultar el resto de la UI */

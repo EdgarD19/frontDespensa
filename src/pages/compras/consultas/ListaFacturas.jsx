@@ -399,7 +399,7 @@ export default function ListaFacturas() {
   );
 }
 
-const TH = "sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]";
+const TH = "sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]";
 
 function Dato({ titulo, children }) {
   return (
@@ -476,7 +476,7 @@ function DetalleFactura({ factura, cargando = false, onClose, proveedoresMap, ge
         role="dialog"
         aria-modal="true"
         aria-labelledby="factura-detalle-titulo"
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[var(--bg-panel)] shadow-2xl"
       >
         {/* Cabecera */}
         <header className="flex items-start justify-between gap-4 px-6 pt-6">
@@ -509,7 +509,7 @@ function DetalleFactura({ factura, cargando = false, onClose, proveedoresMap, ge
             <p className="text-xs text-white/50">Montos con IVA incluido</p>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-auto border border-white/10 bg-[#0c0c0e]">
+          <div className="min-h-0 flex-1 overflow-auto border border-white/10 bg-[var(--bg-panel)]">
             <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr>

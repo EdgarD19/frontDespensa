@@ -260,7 +260,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
     ];
     return (
       <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
           <ResumenCompraExito
             titulo="Pedido recibido y factura registrada"
             datos={[
@@ -285,8 +285,8 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 sticky top-0 bg-[#0c0c0e] z-10">
+      <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 sticky top-0 bg-[var(--bg-panel)] z-10">
           <div className="flex items-center gap-3">
             <span className="rounded-none bg-[var(--accent)]/10 p-2 text-[var(--accent)]">
               <PackageCheck className="w-5 h-5" />
@@ -306,7 +306,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
           {/* Proveedor (precargado) */}
           <div>
             <label className={S.eyebrow}>Proveedor</label>
-            <dl className="mt-1 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1.5 rounded-none border border-white/10 bg-white/[0.03] p-3.5">
+            <dl className="mt-1 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1.5 rounded-none border border-[var(--border)] bg-[var(--bg-field)] p-3.5">
               <div>
                 <dt className={S.eyebrow}>RUC / Doc.</dt>
                 <dd className="text-[0.8125rem] font-medium text-white">{proveedor?.numeroDocumento || "—"}</dd>
@@ -587,7 +587,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
             <div className="flex items-center justify-between gap-2">
               <button
                 onClick={onClose}
-                className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
               >
                 Cancelar
               </button>

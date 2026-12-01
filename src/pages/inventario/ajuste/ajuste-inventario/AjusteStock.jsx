@@ -131,7 +131,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                 }}
                 disabled={bloqueado}
                 placeholder="Escanear código de barras o buscar por nombre…"
-                className="w-full rounded-none border border-white/10 bg-[#0c0c0e] pl-10 pr-12 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20 outline-none disabled:opacity-50"
+                className="w-full rounded-none border border-white/10 bg-[var(--bg-panel)] pl-10 pr-12 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20 outline-none disabled:opacity-50"
               />
               {search && !bloqueado ? (
                 <button
@@ -164,7 +164,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
             </p>
           ) : null}
 
-          <div className="flex-1 min-h-0 flex flex-col rounded-none border border-white/10 bg-white/[0.03] overflow-hidden">
+          <div className="flex-1 min-h-0 flex flex-col rounded-none border border-[var(--border)] bg-[var(--bg-field)] overflow-hidden">
             <div className="px-3 py-2 border-b border-white/10 flex items-center gap-2 shrink-0">
               <h3 className="text-sm font-semibold text-white">Productos</h3>
               <span className="ml-auto text-xs text-white/40 tabular-nums">
@@ -229,7 +229,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
               value={categoria}
               onChange={(e) => setCategoria(e.target.value)}
               disabled={bloqueado}
-              className="w-full rounded-none border border-white/10 bg-[#0c0c0e] px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/25 outline-none disabled:opacity-50"
+              className="w-full rounded-none border border-white/10 bg-[var(--bg-panel)] px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/25 outline-none disabled:opacity-50"
             >
               <option value="">Todas las categorías</option>
               {categorias.map((c) => (
@@ -249,7 +249,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                 setMotivoError(false);
               }}
               disabled={bloqueado}
-              className="w-full rounded-none border border-white/10 bg-[#0c0c0e] px-3 py-2.5 text-sm text-white focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20 outline-none disabled:opacity-50"
+              className="w-full rounded-none border border-white/10 bg-[var(--bg-panel)] px-3 py-2.5 text-sm text-white focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20 outline-none disabled:opacity-50"
             >
               <option value="">Seleccionar motivo…</option>
               <option value="ROBO">Robo</option>
@@ -272,7 +272,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
               Productos seleccionados
             </label>
             {seleccion.length > 0 ? (
-              <div className="flex-1 min-h-0 overflow-hidden rounded-none border border-white/10 bg-[#0c0c0e]">
+              <div className="flex-1 min-h-0 overflow-hidden rounded-none border border-white/10 bg-[var(--bg-panel)]">
                 <div className="h-full max-h-full overflow-y-auto">
                   <table className="w-full text-sm">
                     <thead>
@@ -337,7 +337,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
             type="button"
             disabled={bloqueado || seleccion.length === 0}
             onClick={limpiar}
-            className="rounded-none border border-white/10 bg-[#0c0c0e] px-4 py-2.5 text-sm font-medium text-[#b0b0c0] hover:bg-[#1a1a22] hover:text-white disabled:opacity-40 transition-colors"
+            className="rounded-none border border-white/10 bg-[var(--bg-panel)] px-4 py-2.5 text-sm font-medium text-[#b0b0c0] hover:bg-[#1a1a22] hover:text-white disabled:opacity-40 transition-colors"
           >
             Limpiar
           </button>

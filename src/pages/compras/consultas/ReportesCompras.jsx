@@ -8,6 +8,7 @@ import { ChevronDown, Eye, X, Receipt, Building2, Package, Percent } from "lucid
 import { getFacturasCompraCompletas, apiErrorMessage } from "../../../api/facturasCompraApi";
 import { getProveedores, getProveedorId, getProveedorNombre } from "../../../api/proveedoresApi";
 import { formaPagoLabel, fmtCant, totalLineaCompra, ivaLineaCompra } from "../utils";
+import { INPUT_COMPACTO } from "../../../components/ui/styles";
 
 const money = (n) => {
   const v = Number(n);
@@ -307,11 +308,11 @@ export default function ReportesCompras() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
           <div>
             <label className={S.eyebrow} htmlFor="desde">Desde</label>
-            <input id="desde" type="date" value={desde} onChange={(e) => setDesde(e.target.value)} className={`${S.field} mt-1`} />
+            <input id="desde" type="date" value={desde} onChange={(e) => setDesde(e.target.value)} className={`${INPUT_COMPACTO} mt-1`} />
           </div>
           <div>
             <label className={S.eyebrow} htmlFor="hasta">Hasta</label>
-            <input id="hasta" type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} className={`${S.field} mt-1`} />
+            <input id="hasta" type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} className={`${INPUT_COMPACTO} mt-1`} />
           </div>
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             <label className={S.eyebrow} htmlFor="proveedores">Proveedor</label>
@@ -319,7 +320,7 @@ export default function ReportesCompras() {
               type="button"
               id="proveedores"
               onClick={() => setAbiertoProveedores((v) => !v)}
-              className={`${S.field} mt-1 flex items-center justify-between gap-2 text-left cursor-pointer`}
+              className={`${INPUT_COMPACTO} mt-1 flex items-center justify-between gap-2 text-left cursor-pointer`}
             >
               <span className="truncate">
                 {selProveedores.size === 0
@@ -329,7 +330,7 @@ export default function ReportesCompras() {
               <ChevronDown size={14} className="shrink-0 text-white/40" />
             </button>
             {abiertoProveedores && (
-              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[#0c0c0e] border border-white/10 rounded-none p-1.5 space-y-0.5 shadow-xl">
+              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[var(--bg-panel)] border border-white/10 rounded-none p-1.5 space-y-0.5 shadow-xl">
                 <label className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-white hover:bg-white/5 cursor-pointer">
                   <input type="checkbox" checked={selProveedores.size === 0} onChange={() => setSelProveedores(new Set())} />
                   Todos los proveedores
@@ -352,7 +353,7 @@ export default function ReportesCompras() {
               type="button"
               id="productos"
               onClick={() => setAbiertoProductos((v) => !v)}
-              className={`${S.field} mt-1 flex items-center justify-between gap-2 text-left cursor-pointer`}
+              className={`${INPUT_COMPACTO} mt-1 flex items-center justify-between gap-2 text-left cursor-pointer`}
             >
               <span className="truncate">
                 {selProductos.size === 0
@@ -362,7 +363,7 @@ export default function ReportesCompras() {
               <ChevronDown size={14} className="shrink-0 text-white/40" />
             </button>
             {abiertoProductos && (
-              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[#0c0c0e] border border-white/10 rounded-none p-1.5 space-y-0.5 shadow-xl">
+              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[var(--bg-panel)] border border-white/10 rounded-none p-1.5 space-y-0.5 shadow-xl">
                 <label className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-white hover:bg-white/5 cursor-pointer">
                   <input type="checkbox" checked={selProductos.size === 0} onChange={() => setSelProductos(new Set())} />
                   Todos los productos
@@ -641,7 +642,7 @@ function ReportePeriodo({ agrupFecha, setAgrupFecha, filtradas, porFecha, kpis, 
               id="agrup-fecha"
               value={agrupFecha}
               onChange={(e) => setAgrupFecha(e.target.value)}
-              className={`${S.field} mt-1`}
+              className={`${INPUT_COMPACTO} mt-1`}
             >
               <option value="none">Sin agrupar</option>
               <option value="dia">Día</option>
@@ -824,7 +825,7 @@ function DetalleCompra({ factura, onClose, nombreProv }) {
         role="dialog"
         aria-modal="true"
         aria-label="Detalle de factura"
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[var(--bg-panel)] shadow-2xl"
       >
         {/* Cabecera */}
         <header className="flex items-start justify-between gap-4 px-6 pt-6">
@@ -857,16 +858,16 @@ function DetalleCompra({ factura, onClose, nombreProv }) {
             <p className="text-xs text-white/50">Montos con IVA incluido</p>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-auto border border-white/10 bg-[#0c0c0e]">
+          <div className="min-h-0 flex-1 overflow-auto border border-white/10 bg-[var(--bg-panel)]">
             <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Producto</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Cant.</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Costo unit.</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Tasa</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">IVA</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Total</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Producto</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Cant.</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Costo unit.</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Tasa</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">IVA</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Total</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/5">

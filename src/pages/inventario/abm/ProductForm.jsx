@@ -3,10 +3,10 @@ import CantidadInput from "../../../components/ui/CantidadInput";
 import { unidadAdmiteDecimales } from "../../../utils/cantidad";
 
 const inputClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] outline-none transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] outline-none transition-colors";
 
 const selectClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white focus:border-[var(--accent)] outline-none cursor-pointer transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-white focus:border-[var(--accent)] outline-none cursor-pointer transition-colors";
 
 const labelClass = "block space-y-0.5";
 
@@ -90,7 +90,7 @@ export default function ProductForm({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-2xl flex flex-col shadow-2xl">
+      <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-2xl flex flex-col shadow-2xl">
 
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 shrink-0">
@@ -284,7 +284,7 @@ export default function ProductForm({
           {/* Botones */}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onClose} disabled={guardando}
-              className="flex-1 rounded-none border border-white/10 bg-white/[0.03] py-1.5 text-sm text-white/70 hover:text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40">
+              className="flex-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm text-white/70 hover:text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40">
               Cancelar
             </button>
             <button type="submit" disabled={guardando || loading}

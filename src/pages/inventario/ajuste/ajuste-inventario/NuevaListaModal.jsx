@@ -24,7 +24,7 @@ export default function NuevaListaModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-4xl h-[85vh] max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+      <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-4xl h-[85vh] max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
         <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 shrink-0">
           <div>
             <h2 className="text-lg font-semibold text-white">

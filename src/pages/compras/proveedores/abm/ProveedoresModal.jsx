@@ -2,10 +2,10 @@ import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
 const inputClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] outline-none transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] outline-none transition-colors";
 
 const selectClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-sm text-white focus:border-[var(--accent)] outline-none cursor-pointer transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-white focus:border-[var(--accent)] outline-none cursor-pointer transition-colors";
 
 const labelClass = "block space-y-0.5";
 
@@ -214,7 +214,7 @@ export default function ProveedoresModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-2xl flex flex-col shadow-2xl">
+      <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-2xl flex flex-col shadow-2xl">
 
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 shrink-0">
@@ -496,7 +496,7 @@ export default function ProveedoresModal({
           {/* Botones */}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onCerrar}
-              className="flex-1 rounded-none border border-white/10 bg-white/[0.03] py-1.5 text-sm text-white/70 hover:text-white transition-colors">
+              className="flex-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm text-white/70 hover:text-white transition-colors">
               Cancelar
             </button>
             <button type="submit" disabled={guardando}

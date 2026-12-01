@@ -64,7 +64,7 @@ const thClass = "px-4 py-3 font-medium";
 const actionBase = "flex h-8 w-8 items-center justify-center rounded-none transition-colors";
 
 const fieldClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-2.5 text-sm text-white " +
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2.5 text-sm text-white " +
   "placeholder:text-white/30 outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15";
 
 /* ───────────── Página ───────────── */
@@ -232,7 +232,7 @@ export default function PedidosABM() {
                 className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
                   activo
                     ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 font-medium text-[var(--accent)]"
-                    : "border-white/10 bg-[#0c0c0e] text-white/60 hover:border-[#3a3a44] hover:text-white"
+                    : "border-white/10 bg-[var(--bg-panel)] text-white/60 hover:border-[#3a3a44] hover:text-white"
                 }`}
               >
                 {opt.label}
@@ -432,7 +432,7 @@ export default function PedidosABM() {
 
       {cancelarSel && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm space-y-4 rounded-none border border-white/10 bg-[#0c0c0e] p-5 shadow-2xl">
+          <div className="w-full max-w-sm space-y-4 rounded-none border border-white/10 bg-[var(--bg-panel)] p-5 shadow-2xl">
             <div className="flex items-center gap-3">
               <div className="rounded-full bg-red-500/10 p-2 text-red-400">
                 <XCircle className="h-5 w-5" />
@@ -450,7 +450,7 @@ export default function PedidosABM() {
             </p>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setCancelarSel(null)} disabled={cancelando}
-                className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white disabled:opacity-40">
+                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white disabled:opacity-40">
                 No
               </button>
               <button type="button" onClick={confirmarCancelar} disabled={cancelando}
@@ -565,7 +565,7 @@ function PedidoModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl">
+      <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl">
 
         {/* Header */}
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
@@ -595,14 +595,14 @@ function PedidoModal({
                 onChange={(e) => { setForm({ ...form, idProveedor: e.target.value }); setFormError(null); }}
                 className={`${fieldClass} cursor-pointer`}
               >
-                <option value="" className="bg-[#0c0c0e]">Seleccionar proveedor</option>
+                <option value="" className="bg-[var(--bg-panel)]">Seleccionar proveedor</option>
                 {(esEditar && pedido?.idProveedor && !proveedores.some((x) => String(x.id ?? x.idProveedor) === String(pedido.idProveedor))) && (
-                  <option value={pedido.idProveedor} className="bg-[#0c0c0e]">
+                  <option value={pedido.idProveedor} className="bg-[var(--bg-panel)]">
                     {getProveedorNombre(pedido) || pedido.nombreProveedor || `Proveedor #${pedido.idProveedor}`} (inactivo)
                   </option>
                 )}
                 {proveedores.map((p) => (
-                  <option key={p.id ?? p.idProveedor} value={p.id ?? p.idProveedor} className="bg-[#0c0c0e]">{p.tipoPersona === "FISICA" ? [p.nombre, p.apellido].filter(Boolean).join(" ") : p.nombre}</option>
+                  <option key={p.id ?? p.idProveedor} value={p.id ?? p.idProveedor} className="bg-[var(--bg-panel)]">{p.tipoPersona === "FISICA" ? [p.nombre, p.apellido].filter(Boolean).join(" ") : p.nombre}</option>
                 ))}
               </select>
             </label>
@@ -630,7 +630,7 @@ function PedidoModal({
                 ariaLabel="Buscar producto por nombre"
               />
               {showProd && (
-                <div className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-none border border-white/10 bg-[#0c0c0e] shadow-xl shadow-black/40">
+                <div className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-xl shadow-black/40">
                   {prodResults.length === 0 ? (
                     <p className="px-3 py-3 text-sm text-white/40">No se encontraron productos.</p>
                   ) : prodResults.map((p) => {
@@ -726,7 +726,7 @@ function PedidoModal({
               <button
                 type="button"
                 onClick={onCerrar}
-                className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
               >
                 Cancelar
               </button>

@@ -146,7 +146,7 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-2xl rounded-none border border-white/10 bg-[#0c0c0e] p-5 shadow-2xl">
+      <div className="relative w-full max-w-2xl rounded-none border border-white/10 bg-[var(--bg-panel)] p-5 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-lg font-semibold text-white">Timbrados del proveedor</h3>
@@ -184,7 +184,7 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
                   return (
                     <div
                       key={t.idTimbrado}
-                      className="flex items-center justify-between gap-2 rounded-none border border-white/10 bg-white/[0.03] px-3 py-2"
+                      className="flex items-center justify-between gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2"
                     >
                       <div className="min-w-0">
                         <p className="font-mono text-sm font-semibold text-white">{t.numeroTimbrado}</p>

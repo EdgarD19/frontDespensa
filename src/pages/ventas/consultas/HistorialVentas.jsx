@@ -211,10 +211,12 @@ export default function HistorialVentas() {
   // la página actual. Regla de negocio: la venta recién aparece en el historial
   // cuando el cobro está completo — si la transferencia está PENDIENTE la fila
   // se oculta (sea mixta o pura); al recibirla muestra Transferencia/Mixto.
-  // DESCARTADO queda Efectivo (no fue pago).
+  // DESCARTADO anula la venta (regla nueva del back): la columna queda en "—",
+  // la anulación no se pagó de ninguna forma.
   const formaPagoInfoDe = useCallback(
     (f) => {
       if (!montosTransferencia) return null;
+      if (esAnulada(f)) return { label: null, pendiente: false };
       const entry = montosTransferencia[f.idFacturaVenta];
       if (!entry) return { label: "EFECTIVO", pendiente: false };
       if (entry.estado === "PENDIENTE") return { label: null, pendiente: true, oculta: true };
@@ -570,7 +572,7 @@ export default function HistorialVentas() {
   );
 }
 
-const TH = "sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]";
+const TH = "sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]";
 
 function Dato({ titulo, children }) {
   return (
@@ -636,7 +638,7 @@ function DetalleFacturaVenta({ factura, cargando = false, formaPago = null, onCl
         role="dialog"
         aria-modal="true"
         aria-labelledby="factura-venta-detalle-titulo"
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[var(--bg-panel)] shadow-2xl"
       >
         {/* Cabecera */}
         <header className="flex items-start justify-between gap-4 px-6 pt-6">
@@ -671,7 +673,7 @@ function DetalleFacturaVenta({ factura, cargando = false, formaPago = null, onCl
             <p className="text-xs text-white/50">Montos con IVA incluido</p>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-auto border border-white/10 bg-[#0c0c0e]">
+          <div className="min-h-0 flex-1 overflow-auto border border-white/10 bg-[var(--bg-panel)]">
             <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr>

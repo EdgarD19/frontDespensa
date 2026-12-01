@@ -349,7 +349,7 @@ export default function AjusteInventario() {
 
   return (
     <div className="max-w-5xl mx-auto pb-10">
-      <div className="rounded-none border border-white/10 bg-[#0c0c0e] overflow-hidden">
+      <div className="rounded-none border border-white/10 bg-[var(--bg-panel)] overflow-hidden">
         <header className="px-5 sm:px-6 pt-5 pb-4 flex items-center gap-3 flex-wrap">
           <Link to="/inventario" className="p-2 rounded-none hover:bg-white/10 text-white/50 transition-colors" aria-label="Volver">
             <ArrowLeft size={18} />

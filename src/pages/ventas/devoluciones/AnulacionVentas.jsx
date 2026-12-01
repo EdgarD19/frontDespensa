@@ -33,6 +33,17 @@ function diasDesdeEmision(f) {
   return Math.floor((new Date().getTime() - fecha.getTime()) / 86400000);
 }
 
+// La anulación automática por descarte agrega el motivo del operador tras
+// dos puntos ("Transferencia descartada: obs"): la columna muestra el motivo
+// corto y el detalle completo queda en el modal de anulación. Los motivos
+// manuales se muestran completos.
+function motivoAnulacion(motivo) {
+  const m = String(motivo || "").trim();
+  if (!m) return "—";
+  if (m.startsWith("Transferencia descartada")) return "Transferencia descartada";
+  return m;
+}
+
 function fmtCantidad(n) {
   const v = Number(n);
   if (!Number.isFinite(v)) return "—";
@@ -57,7 +68,7 @@ function fmtFechaHora(valor) {
 const labelClass = "block text-xs text-white/50 mb-1";
 
 const fieldClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white " +
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white " +
   "placeholder:text-white/30 outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -65,7 +76,7 @@ const iconBtn = "flex h-8 w-8 items-center justify-center rounded-none transitio
 
 const PAGE_SIZE = 10;
 
-const modalShell = "w-full rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl flex flex-col";
+const modalShell = "w-full rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl flex flex-col";
 
 const esAnulada = (f) => {
   const raw = String(f?.estado || "").toUpperCase();
@@ -217,14 +228,14 @@ export default function AnulacionVentas() {
           <button
             type="button"
             onClick={() => { setTexto(""); setDesde(""); setHasta(""); }}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-none border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white"
           >
             <X size={14} /> Limpiar
           </button>
         )}
       </div>
 
-      <div className="overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-lg shadow-black/20">
+      <div className="overflow-hidden border border-white/10 bg-[var(--bg-panel)] shadow-lg shadow-black/20">
         {loading ? (
           <div className="grid grid-cols-6 gap-4 px-4 py-6">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -266,7 +277,7 @@ export default function AnulacionVentas() {
                     <td className="whitespace-nowrap px-4 py-3 tabular-nums text-white">{an.numeroFactura || "—"}</td>
                     <td className="px-4 py-3 text-white/70">{an.clienteNombre || "Sin Nombre"}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white">{fmtMoneda(an.totalGeneral)}</td>
-                    <td className="px-4 py-3 text-white/60">{an.motivo || "—"}</td>
+                    <td className="px-4 py-3 text-white/60">{motivoAnulacion(an.motivo)}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
                         <button
@@ -450,7 +461,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
       <div className={TABLE_SHELL}>
         <div className="max-h-[45vh] overflow-y-auto [color-scheme:dark] [scrollbar-color:#2a2a32_transparent] [scrollbar-width:thin]">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 z-10 bg-[#0c0c0e]">
+            <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
               <tr className={THEAD_ROW}>
                 <th className="whitespace-nowrap px-4 py-3 font-medium">N° Factura</th>
                 <th className="whitespace-nowrap px-4 py-3 font-medium">Fecha</th>
@@ -632,7 +643,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
                 <button
                   type="button"
                   onClick={() => { setFacturaSel(null); setMotivo(""); setErrorOperacion(null); }}
-                  className="flex items-center gap-1 rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+                  className="flex items-center gap-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
                 >
                   Volver
                 </button>

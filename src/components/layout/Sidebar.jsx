@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   Package,
@@ -9,6 +9,8 @@ import {
   Store,
   TrendingUp,
   Settings,
+  Sun,
+  Moon,
 } from "lucide-react";
 
 const links = [
@@ -22,6 +24,17 @@ const links = [
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
+
+  // Tema claro/oscuro: activa [data-theme] en <html> y queda recordado.
+  // El modo light aún está a medias (falta barrer los textos white/xx de las
+  // páginas), pero los tokens de fondo/borde/campo ya conmutan.
+  const [tema, setTema] = useState(() => {
+    try { return localStorage.getItem("despensa_tema") || "dark"; } catch { return "dark"; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = tema;
+    try { localStorage.setItem("despensa_tema", tema); } catch { /* sin persistencia */ }
+  }, [tema]);
 
   return (
     <aside
@@ -92,14 +105,22 @@ export default function Sidebar() {
         })}
       </nav>
 
-      {/* Collapse button: siempre a la vista (sticky h-screen del aside lo garantiza) */}
-      <div className="p-3 border-t border-white/10 flex-shrink-0">
+      {/* Pie: modo claro/oscuro + collapse */}
+      <div className="p-3 border-t border-white/10 flex-shrink-0 flex items-stretch gap-2">
+        <button
+          onClick={() => setTema(tema === "dark" ? "light" : "dark")}
+          title={tema === "dark" ? "Modo claro" : "Modo oscuro"}
+          aria-label={tema === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+          className="w-14 flex items-center justify-center rounded-none text-white/50 hover:bg-[#15151a] hover:text-white transition-all duration-200 overflow-hidden py-3"
+        >
+          {tema === "dark" ? <Sun className="w-5 h-5 flex-shrink-0" /> : <Moon className="w-5 h-5 flex-shrink-0" />}
+        </button>
         <button
           onClick={() => setCollapsed(!collapsed)}
           title={collapsed ? "Expandir" : "Colapsar"}
           aria-label={collapsed ? "Expandir menú" : "Colapsar menú"}
           className={[
-            "w-full flex items-center rounded-none text-white/50 hover:bg-[#15151a] hover:text-white transition-all duration-200 overflow-hidden",
+            "flex-1 flex items-center rounded-none text-white/50 hover:bg-[#15151a] hover:text-white transition-all duration-200 overflow-hidden",
             collapsed ? "justify-center px-0 py-4" : "gap-3.5 px-3 py-3",
           ].join(" ")}
         >

@@ -5,7 +5,7 @@ import PageHeader from "../../../components/ui/PageHeader";
 import { Link } from "react-router-dom";
 import {
   Search, ShoppingCart, Trash2, Scale, Package,
-  Banknote, Landmark, Coins, AlertTriangle, RotateCcw, Check,
+  Banknote, Landmark, Coins, AlertTriangle, RotateCcw, Check, CheckCircle,
   ArrowLeft, Barcode, X, ClipboardList, Loader2,
 } from "lucide-react";
 import { getProductos, getProductoByCodigo } from "../../../api/productosApi";
@@ -781,25 +781,25 @@ export default function RegistroVenta() {
               onClick={verificarImpresora}
               title="Estado de la impresora térmica. Clic para re-verificar."
               aria-label="Estado de la impresora"
-              className="flex items-center gap-1.5 rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white"
+              className="flex items-center gap-1.5 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
-                <span className={`h-2 w-2 shrink-0 rounded-full ${
-                  estadoPrinter.cargando
-                    ? "bg-white/30"
-                    : !estadoPrinter.qzConectado
-                      ? "bg-red-400"
-                      : estadoPrinter.impresora
-                        ? "bg-[var(--accent)]"
-                        : "bg-amber-400"
-                }`} />
-                {estadoPrinter.cargando
-                  ? "Impresora: verificando…"
+              <span className={`h-2 w-2 shrink-0 rounded-full ${
+                estadoPrinter.cargando
+                  ? "bg-white/30"
                   : !estadoPrinter.qzConectado
-                    ? "Impresora no conectada"
+                    ? "bg-red-400"
                     : estadoPrinter.impresora
-                      ? `Impresora lista: ${estadoPrinter.impresora}`
-                      : "Sin impresora instalada"}
-              </button>
+                      ? "bg-[var(--accent)]"
+                      : "bg-amber-400"
+              }`} />
+              {estadoPrinter.cargando
+                ? "Impresora: verificando…"
+                : !estadoPrinter.qzConectado
+                  ? "Impresora no conectada"
+                  : estadoPrinter.impresora
+                    ? `Impresora lista: ${estadoPrinter.impresora}`
+                    : "Sin impresora instalada"}
+            </button>
           }
         />
       </div>
@@ -835,7 +835,7 @@ export default function RegistroVenta() {
                   disabled={loading}
                   autoFocus
                   autoComplete="off"
-                  className="h-12 w-full rounded-none border border-white/10 bg-white/[0.03] pl-11 pr-24 text-base text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-dim)] disabled:opacity-50"
+                  className="h-12 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] pl-11 pr-24 text-base text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-dim)] disabled:opacity-50"
                   onFocus={() => {
                     if (seleccionJustoAhoraRef.current) {
                       seleccionJustoAhoraRef.current = false;
@@ -853,7 +853,7 @@ export default function RegistroVenta() {
               </div>
 
               {mostrarDropdown && productosFiltrados.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl shadow-black/60">
+                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl shadow-black/60">
                   {productosFiltrados.map((p) => {
                     const precio = parsePrecioVenta(p);
                     const stock = parseStockDisponible(p);
@@ -922,11 +922,11 @@ export default function RegistroVenta() {
                       }}
                       placeholder="Buscar por nombre o documento…"
                       autoComplete="off"
-                      className="h-12 w-full rounded-none border border-white/10 bg-white/[0.03] pl-9 pr-3 text-sm text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--accent)]"
+                      className="h-12 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] pl-9 pr-3 text-sm text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--accent)]"
                     />
                   </div>
                   {mostrarClientes && (
-                    <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl shadow-black/60">
+                    <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl shadow-black/60">
                       {cargandoClientes && (
                         <p className="px-4 py-3 text-sm text-white/40">Buscando…</p>
                       )}
@@ -1072,7 +1072,7 @@ export default function RegistroVenta() {
               <button type="button" onClick={() => setShowTransferencias(true)}
                 title="Transferencias pendientes"
                 aria-label="Transferencias pendientes"
-                className="relative ml-auto flex items-center gap-2 rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white">
+                className="relative ml-auto flex items-center gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white">
                 <ClipboardList className="h-3.5 w-3.5" />
                 Transferencias
                 {pendientesCount != null && pendientesCount > 0 && (
@@ -1108,7 +1108,7 @@ export default function RegistroVenta() {
                     className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-none border px-1.5 py-2 text-xs font-medium transition-colors sm:px-2 sm:text-sm ${
                       activo
                         ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent)]"
-                        : "border-white/10 bg-white/[0.03] text-white/60 hover:bg-white/[0.06] hover:text-white"
+                        : "border-[var(--border)] bg-[var(--bg-field)] text-white/60 hover:bg-white/[0.06] hover:text-white"
                     }`}>
                     <Icono className="h-4 w-4" />
                     <span className="truncate">{texto}</span>
@@ -1123,7 +1123,7 @@ export default function RegistroVenta() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="venta-recibido" className={`${LABEL} mb-2 block`}>Recibido</label>
-                  <div className="flex h-11 items-center gap-2 rounded-none border border-white/10 bg-white/[0.03] px-2 transition-colors focus-within:border-[var(--accent)]">
+                  <div className="flex h-11 items-center gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-2 transition-colors focus-within:border-[var(--accent)]">
                     <span className="text-sm text-white/40 select-none">Gs.</span>
                     <input
                       id="venta-recibido"
@@ -1150,7 +1150,7 @@ export default function RegistroVenta() {
                         ? "border-amber-400/30 bg-amber-400/10 text-amber-300"
                         : cambio > 0
                           ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent)]"
-                          : "border-white/10 bg-white/[0.03] text-white/35"
+                          : "border-[var(--border)] bg-[var(--bg-field)] text-white/35"
                     }`}
                     style={MONO}>
                     {formatMoney(faltante > 0 ? faltante : cambio)}
@@ -1161,7 +1161,7 @@ export default function RegistroVenta() {
               <div className="mt-3 grid grid-cols-5 gap-2">
                 {QUICK_AMOUNTS.map((amt) => (
                   <button key={amt} type="button" onClick={() => setMontoPagado(String(amt))}
-                    className="rounded-none border border-white/10 bg-white/[0.03] py-1.5 text-sm font-medium text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-white"
+                    className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm font-medium text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-white"
                     style={MONO}>
                     {amt / 1000}mil
                   </button>
@@ -1186,7 +1186,7 @@ export default function RegistroVenta() {
                 <label htmlFor="venta-mixto-transferencia" className={`${LABEL} mb-2 block`}>
                   Monto por transferencia
                 </label>
-                <div className="flex h-11 items-center gap-2 rounded-none border border-white/10 bg-white/[0.03] px-2 transition-colors focus-within:border-[var(--accent)]">
+                <div className="flex h-11 items-center gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-2 transition-colors focus-within:border-[var(--accent)]">
                   <span className="text-sm text-white/40 select-none">Gs.</span>
                   <input
                     id="venta-mixto-transferencia"
@@ -1275,8 +1275,8 @@ export default function RegistroVenta() {
         >
           <div className={`flex w-full max-w-sm items-start gap-4 rounded-none border p-5 shadow-2xl ${
             avisoScan.tone === "red"
-              ? "border-red-500/40 bg-[#0c0c0e]"
-              : "border-amber-400/40 bg-[#0c0c0e]"
+              ? "border-red-500/40 bg-[var(--bg-panel)]"
+              : "border-amber-400/40 bg-[var(--bg-panel)]"
           }`}>
             <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-none border ${
               avisoScan.tone === "red"
@@ -1309,7 +1309,7 @@ export default function RegistroVenta() {
             role="dialog"
             aria-modal="true"
             aria-label="Timbrado de venta no vigente"
-            className="w-full max-w-md rounded-none border border-red-500/40 bg-[#0c0c0e] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-none border border-red-500/40 bg-[var(--bg-panel)] p-6 shadow-2xl"
           >
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-red-500/30 bg-red-500/10 text-red-400">
@@ -1336,7 +1336,7 @@ export default function RegistroVenta() {
       {clienteInactivo && (        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={() => setClienteInactivo(null)}>
           <div role="dialog" aria-modal="true" aria-label="Cliente inactivo"
-            className="w-full max-w-sm rounded-none border border-amber-400/30 bg-[#0c0c0e] p-5 shadow-2xl"
+            className="w-full max-w-sm rounded-none border border-amber-400/30 bg-[var(--bg-panel)] p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-amber-400/30 bg-amber-400/10 text-amber-400">
@@ -1376,6 +1376,7 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
   const [lista, setLista] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState(null);
+  const [aviso, setAviso] = useState(null);
   const [ocupado, setOcupado] = useState(null); // id en acción
   // Descartar es irreversible: pide confirmación (reduce el miedo a pulsarlo).
   const [descartarId, setDescartarId] = useState(null);
@@ -1408,6 +1409,10 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
       else await descartarTransferenciaVenta(id);
       await cargar();
       onCambio?.();
+      if (accion === "descartar") {
+        // Regla del back: descartar anula la venta y reintegra el stock.
+        setAviso("Transferencia descartada: la venta quedó anulada y el stock volvió al inventario.");
+      }
     } catch (e) {
       setError(apiErrorMessage(e) || "No se pudo actualizar la transferencia.");
     } finally {
@@ -1435,7 +1440,7 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
         role="dialog"
         aria-modal="true"
         aria-label="Transferencias pendientes"
-        className="flex max-h-[85vh] w-full max-w-4xl flex-col rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl"
+        className="flex max-h-[85vh] w-full max-w-4xl flex-col rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
@@ -1458,11 +1463,18 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
             <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
               <AlertTriangle className="h-4 w-4 shrink-0" /> {error}
             </div>
-          ) : lista.length === 0 ? (
-            <p className="py-10 text-center text-sm text-white/50">
-              Sin transferencias pendientes.
-            </p>
           ) : (
+            <>
+              {aviso && (
+                <div className="mb-3 flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-2.5 text-sm text-[var(--accent)]">
+                  <CheckCircle className="h-4 w-4 shrink-0" /> {aviso}
+                </div>
+              )}
+              {lista.length === 0 ? (
+                <p className="py-10 text-center text-sm text-white/50">
+                  Sin transferencias pendientes.
+                </p>
+              ) : (
             <div className="space-y-2.5">
               {ordenada.map((t) => {
                 // La transferencia paga la factura: si el monto difiere del total
@@ -1504,7 +1516,7 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
                         </span>
                         <button type="button" disabled={ocupado != null}
                           onClick={() => setDescartarId(t.idTransferenciaVenta)}
-                          className="rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:border-red-500/40 hover:text-red-300 disabled:opacity-40">
+                          className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:border-red-500/40 hover:text-red-300 disabled:opacity-40">
                           Descartar
                         </button>
                         <button type="button" disabled={ocupado != null}
@@ -1518,6 +1530,8 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
                 );
               })}
             </div>
+          )}
+            </>
           )}
         </div>
 
@@ -1536,7 +1550,7 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
             )}
           </div>
           <button type="button" onClick={onCerrar}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white">
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white">
             Cerrar
           </button>
         </div>
@@ -1550,7 +1564,7 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
               (() => {
                 const t = lista.find((x) => x.idTransferenciaVenta === descartarId);
                 const fact = t?.numeroFactura || (t?.idFacturaVenta ? `Factura #${t.idFacturaVenta}` : "");
-                return `¿Descartar la transferencia${fact ? ` de ${fact}` : ""}? La operación no se puede deshacer.`;
+                return `¿Descartar la transferencia${fact ? ` de ${fact}` : ""}? La venta será ANULADA (el stock vuelve al inventario) y no se puede deshacer.`;
               })()
             }
             confirmarLabel="Descartar"

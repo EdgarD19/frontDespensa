@@ -2,15 +2,12 @@ import { useMemo, useState } from "react";
 import { ArrowDownCircle, ArrowUpCircle, Loader2 } from "lucide-react";
 import PageHeader from "../../components/ui/PageHeader";
 import {
-  CARD, LABEL, BTN_PRIMARIO, BTN_PELIGROSO, THEAD_ROW, TABLE_SHELL,
+  CARD, LABEL, BTN_PRIMARIO, BTN_PELIGROSO, THEAD_ROW, TABLE_SHELL, INPUT,
 } from "../../components/ui/styles";
 import { formatMoney, soloDigitos } from "../ventas/registro-venta/utils";
 import {
   getSesion, resumenSesion, agregarMovimiento,
 } from "./mock";
-
-const INPUT =
-  "h-11 w-full rounded-none border border-white/10 bg-white/[0.03] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
 
 function TipoBadge({ tipo }) {
   const ingreso = tipo === "INGRESO";
@@ -101,7 +98,7 @@ export default function IngresosEgresos() {
                         ? t === "INGRESO"
                           ? "border-[var(--accent)] bg-[var(--accent)]/10 font-medium text-[var(--accent)]"
                           : "border-red-500/60 bg-red-500/10 font-medium text-red-400"
-                        : "border-white/10 bg-white/[0.03] text-white/50 hover:text-white"
+                        : "border-[var(--border)] bg-[var(--bg-field)] text-white/50 hover:text-white"
                     }`}
                   >
                     {t === "INGRESO" ? "Ingreso" : "Egreso"}
@@ -182,7 +179,7 @@ export default function IngresosEgresos() {
           </tbody>
           {movimientos.length > 0 && (
             <tfoot>
-              <tr className="border-t border-white/10 bg-white/[0.03]">
+              <tr className="border-t border-[var(--border)] bg-[var(--bg-field)]">
                 <td colSpan={3} className="px-4 py-3 text-xs uppercase tracking-wider text-white/50">Efectivo esperado en caja</td>
                 <td className="px-4 py-3 text-right font-semibold tabular-nums text-white">{formatMoney(resumen.esperado)}</td>
               </tr>

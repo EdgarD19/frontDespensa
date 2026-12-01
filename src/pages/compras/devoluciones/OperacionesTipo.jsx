@@ -58,7 +58,7 @@ function fmtFechaHora(valor) {
 const labelClass = "block text-xs text-white/50 mb-1";
 
 const fieldClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white " +
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white " +
   "placeholder:text-white/30 outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -68,7 +68,7 @@ const thBase = "px-4 py-3 font-medium";
 
 const iconBtn = "flex h-8 w-8 items-center justify-center rounded-none transition-colors";
 
-const modalShell = "w-full rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl flex flex-col";
+const modalShell = "w-full rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl flex flex-col";
 
 const CONFIG = {
   DEVOLUCION: {
@@ -628,7 +628,7 @@ export default function OperacionesTipo({ tipo }) {
         </div>
       )}
 
-      <div className="overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-lg shadow-black/20">
+      <div className="overflow-hidden border border-white/10 bg-[var(--bg-panel)] shadow-lg shadow-black/20">
         {cargandoOperaciones && operaciones.length === 0 ? (
           <div className="divide-y divide-[#1e1e24]">
             {Array.from({ length: 4 }).map((_, i) => (
@@ -938,7 +938,7 @@ function RegistrarFacturaNuevaModal({ op, facturas, onCerrar, onConfirmar, nombr
               </div>
             </div>
             {op.items?.length > 0 && (
-              <div className="max-h-40 overflow-y-auto border border-white/10 bg-[#0c0c0e]">
+              <div className="max-h-40 overflow-y-auto border border-white/10 bg-[var(--bg-panel)]">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={THEAD_ROW}>
@@ -1024,7 +1024,7 @@ function RegistrarFacturaNuevaModal({ op, facturas, onCerrar, onConfirmar, nombr
           <button
             type="button"
             onClick={onCerrar}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
           >
             Volver
           </button>
@@ -1376,7 +1376,7 @@ function ConfirmarAccionModal({ tipo, op, onCerrar, onConfirmar }) {
           <button
             type="button"
             onClick={onCerrar}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
           >
             Volver
           </button>
@@ -1935,7 +1935,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
         <div className={TABLE_SHELL}>
           <div className="max-h-[45vh] overflow-x-auto overflow-y-auto [color-scheme:dark] [scrollbar-color:#2a2a32_transparent] [scrollbar-width:thin]">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="sticky top-0 z-10 bg-[#0c0c0e]">
+              <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
                 <tr className={THEAD_ROW}>
                   <th className="w-[24%] px-4 py-3 font-medium">N° factura</th>
                   <th className="w-[13%] px-4 py-3 font-medium">Fecha</th>
@@ -2066,7 +2066,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
             {(facturaDetalle.detalles?.length || 0) > 0 && (
               <div className="mt-3 max-h-40 overflow-y-auto rounded-none border border-white/10">
                 <table className="w-full text-xs">
-                  <thead className="sticky top-0 bg-[#0c0c0e]">
+                  <thead className="sticky top-0 bg-[var(--bg-panel)]">
                     <tr className={THEAD_ROW}>
                       <th className="px-4 py-3 font-medium">Producto</th>
                       <th className="px-4 py-3 text-center font-medium">Comprado</th>
@@ -2151,7 +2151,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
 
           <div className="max-h-64 overflow-x-auto overflow-y-auto border border-white/10">
             <table className="w-full min-w-[560px] text-sm">
-              <thead className="sticky top-0 bg-[#0c0c0e]">
+              <thead className="sticky top-0 bg-[var(--bg-panel)]">
                 <tr className={THEAD_ROW}>
                   <th className="px-4 py-3 font-medium">Producto</th>
                   <th className="px-4 py-3 text-center font-medium">Comprado</th>
@@ -2349,7 +2349,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                 <button
                   type="button"
                   onClick={volverAlSelector}
-                  className="flex items-center gap-1 rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+                  className="flex items-center gap-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
                 >
                   <ChevronLeft className="h-4 w-4" /> Volver
                 </button>

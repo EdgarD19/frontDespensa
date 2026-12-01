@@ -274,7 +274,7 @@ export default function CompraEspontanea({ onVolver }) {
     return (
       /* Resumen como modal, con cabecera alineada a la pantalla ("Nueva compra") */
       <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
         <ResumenCompraExito
         titulo="Factura registrada correctamente"
         datos={[
@@ -315,7 +315,7 @@ export default function CompraEspontanea({ onVolver }) {
       )}
 
       {/* Panel principal */}
-      <section className="rounded-none border border-white/10 bg-[#0c0c0e] p-4 sm:p-5">
+      <section className="rounded-none border border-white/10 bg-[var(--bg-panel)] p-4 sm:p-5">
         {/* Proveedor */}
         <label className={S.eyebrow} htmlFor="proveedor">Proveedor *</label>
         <div className="relative mt-1" ref={provRef}>
@@ -352,7 +352,7 @@ export default function CompraEspontanea({ onVolver }) {
 
         {/* Info proveedor */}
         {proveedorSel && !showProveedores && (
-          <dl className="mt-2.5 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1.5 rounded-none border border-white/10 bg-white/[0.03] p-3.5">
+          <dl className="mt-2.5 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1.5 rounded-none border border-[var(--border)] bg-[var(--bg-field)] p-3.5">
             <div>
               <dt className={S.eyebrow}>RUC / Doc.</dt>
               <dd className="text-[0.8125rem] font-medium text-white">{proveedorSel.numeroDocumento || "—"}</dd>

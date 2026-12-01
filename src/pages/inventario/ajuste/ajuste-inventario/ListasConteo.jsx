@@ -108,7 +108,7 @@ export default function ListasConteo({
 
   if (total === 0) {
     return (
-      <div className="rounded-none border border-dashed border-white/10 bg-[#0c0c0e]/50 p-10 text-center text-sm text-white/40">
+      <div className="rounded-none border border-dashed border-white/10 bg-[var(--bg-panel)]/50 p-10 text-center text-sm text-white/40">
         Aún no generaste listas de conteo. Usá el botón "Nueva lista" para
         crear la primera.
       </div>
@@ -137,7 +137,7 @@ export default function ListasConteo({
                 onFiltroEstadoChange?.(e.target.value);
                 setCurrentPage(0);
               }}
-              className="w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
             >
               <option value="">Todos</option>
               <option value="BORRADOR">Borradores</option>
@@ -156,7 +156,7 @@ export default function ListasConteo({
                 onFiltroMotivoChange?.(e.target.value);
                 setCurrentPage(0);
               }}
-              className="w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
             >
               <option value="">Todos</option>
               {Object.entries(MOTIVO_LABELS).map(([code, label]) => (
@@ -178,7 +178,7 @@ export default function ListasConteo({
                 onFechaDesdeChange?.(e.target.value);
                 setCurrentPage(0);
               }}
-              className="w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
             />
           </label>
 
@@ -193,7 +193,7 @@ export default function ListasConteo({
                 onFechaHastaChange?.(e.target.value);
                 setCurrentPage(0);
               }}
-              className="w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
             />
           </label>
         </div>
@@ -357,7 +357,7 @@ export default function ListasConteo({
       {/* Modal: cargar stock físico (solo producto + stock a cargar) */}
       {cargar && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl">
+          <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
               <div>
                 <h2 className="text-lg font-semibold text-white">
@@ -440,7 +440,7 @@ export default function ListasConteo({
       {/* Modal: resumen y confirmación del ajuste */}
       {confirmar && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl">
+          <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl">
             <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
               <div>
                 <h2 className="text-lg font-semibold text-white">
@@ -567,7 +567,7 @@ export default function ListasConteo({
     {/* Modal: confirmar desactivación de una lista pendiente */}
       {desactivar && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-md overflow-hidden shadow-2xl">
+          <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-md overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
               <div>
                 <h2 className="text-lg font-semibold text-white">
@@ -594,7 +594,7 @@ export default function ListasConteo({
                 <button
                   type="button"
                   onClick={() => setDesactivarId(null)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#0c0c0e] hover:bg-[#1a1a22] text-[#b0b0c0] font-medium rounded-none transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--bg-panel)] hover:bg-[#1a1a22] text-[#b0b0c0] font-medium rounded-none transition-colors"
                 >
                   Cancelar
                 </button>

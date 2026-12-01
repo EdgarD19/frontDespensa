@@ -6,7 +6,7 @@ import { apiErrorMessage } from "../../../api/errors";
 import { moneyGs } from "../../../utils/money";
 
 const inputClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] outline-none transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] outline-none transition-colors";
 
 // ISO → DD/MM/AAAA (con hora si el valor la trae). Los "yyyy-MM-dd" crudos
 // quedan solo para inputs/`type="date"` y comparaciones; lo visible se formatea.
@@ -168,7 +168,7 @@ export default function PrecioProductoModal({ producto, onClose, onPrecioActuali
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl"
+        className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-3 border-b border-white/10 shrink-0">
@@ -259,7 +259,7 @@ export default function PrecioProductoModal({ producto, onClose, onPrecioActuali
                   type="date"
                   value={filtroFecha}
                   onChange={(e) => setFiltroFecha(e.target.value)}
-                  className="rounded-none border border-white/10 bg-white/[0.03] px-2 py-1 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+                  className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-2 py-1 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
                 />
               </label>
             </div>
@@ -332,7 +332,7 @@ export default function PrecioProductoModal({ producto, onClose, onPrecioActuali
         {/* Footer */}
         <div className="flex items-center justify-end px-5 py-3 border-t border-white/10 shrink-0">
           <button type="button" onClick={onClose}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/70 hover:text-white transition-colors">
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-white/70 hover:text-white transition-colors">
             Cerrar
           </button>
         </div>

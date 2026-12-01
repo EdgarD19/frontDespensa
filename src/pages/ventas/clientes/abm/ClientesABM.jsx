@@ -200,7 +200,7 @@ export default function ClientesABM() {
             {/* Modal confirmar toggle activo/inactivo */}
             {toggleModal && (
                 <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-md overflow-hidden shadow-2xl">
+                    <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-md overflow-hidden shadow-2xl">
                         <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
                             <div>
                                 <h2 className="text-lg font-semibold text-white">
@@ -226,7 +226,7 @@ export default function ClientesABM() {
                                 <button
                                     type="button"
                                     onClick={() => setToggleModal(null)}
-                                    className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                                    className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
                                 >
                                     Cancelar
                                 </button>

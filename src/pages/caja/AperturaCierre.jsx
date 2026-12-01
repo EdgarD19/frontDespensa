@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { Lock, LockOpen, Wallet, Loader2 } from "lucide-react";
 import PageHeader from "../../components/ui/PageHeader";
-import { CARD, LABEL, BTN_PRIMARIO, BTN_SECUNDARIO, THEAD_ROW } from "../../components/ui/styles";
+import { CARD, LABEL, BTN_PRIMARIO, BTN_SECUNDARIO, THEAD_ROW, INPUT } from "../../components/ui/styles";
 import { formatMoney, soloDigitos } from "../ventas/registro-venta/utils";
 import {
   getSesion, getUltimaCerrada, resumenSesion, abrirCaja, cerrarCaja,
 } from "./mock";
-
-const INPUT =
-  "h-11 w-full rounded-none border border-white/10 bg-white/[0.03] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
 
 // MOCK: pantalla de demostración mientras el back no exponga la API de caja.
 export default function AperturaCierre() {

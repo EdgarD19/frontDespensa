@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import useAviso from "../../hooks/useAviso";
-import { CARD } from "../../components/ui/styles";
+import { CARD, INPUT, LABEL, BTN_PRIMARIO } from "../../components/ui/styles";
 
 import PageHeader from "../../components/ui/PageHeader";
 import { Link } from "react-router-dom";
@@ -17,11 +17,8 @@ import {
 } from "../../api/timbradosVentaApi";
 import Modal from "../../components/ui/Modal";
 
-const LABEL = "text-[11px] font-medium uppercase tracking-[0.14em] text-white/50";
 const MONO = { fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" };
-const INPUT = "h-11 w-full rounded-none border border-white/10 bg-white/[0.03] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
-const BTN_PRIMARIO = "flex items-center gap-2 rounded-none bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-40";
-const BTN_SECUNDARIO = "rounded-none border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white";
+const BTN_SECUNDARIO = "rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white";
 
 const CHIP_ESTADO = {
   vigente: "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent)]",
@@ -304,7 +301,7 @@ function TarjetaTimbrado({ c, onEditarTimbrado, onConfigurarFactura }) {
 
         <div className="flex shrink-0 items-center gap-1.5">
           <button type="button" onClick={onEditarTimbrado} title="Editar timbrado"
-            className="rounded-none border border-white/10 bg-white/[0.03] p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40">
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40">
             <Pencil className="h-4 w-4" />
           </button>
         </div>
@@ -502,7 +499,7 @@ function FacturaModal({ timbrado, onCerrar, onGuardar }) {
       enviando={enviando}
     >
       {bloqueado && (
-        <p className="flex items-start gap-2 border border-white/10 bg-white/[0.03] p-3 text-xs text-white/55">
+        <p className="flex items-start gap-2 border border-[var(--border)] bg-[var(--bg-field)] p-3 text-xs text-white/55">
           <Lock className="mt-0.5 h-4 w-4 shrink-0 text-white/35" />
           <span>
             Ya se emitieron comprobantes hasta el Nº {ultimoEmitido}. Establecimiento, punto y número inicial

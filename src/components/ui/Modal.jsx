@@ -3,7 +3,7 @@ import { X, Loader2 } from "lucide-react";
 
 /**
  * Modal estándar del proyecto.
- * Panel #0c0c0e, borde white/10, footer con Cancelar + acción positiva.
+ * Panel oscuro (var(--bg-panel)), borde hairline (var(--border)), footer con Cancelar + acción positiva.
  * Cierra con Escape y hace submit con el form interno.
  */
 export default function Modal({ titulo, onCerrar, onSubmit, children, textoOk, deshabilitado = false, enviando = false }) {
@@ -15,7 +15,7 @@ export default function Modal({ titulo, onCerrar, onSubmit, children, textoOk, d
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <form onSubmit={onSubmit} className="flex w-full max-w-2xl flex-col overflow-hidden rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl">
+      <form onSubmit={onSubmit} className="flex w-full max-w-2xl flex-col overflow-hidden rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl">
         <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3">
           <h2 className="text-sm font-semibold text-white">{titulo}</h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
@@ -28,7 +28,7 @@ export default function Modal({ titulo, onCerrar, onSubmit, children, textoOk, d
 
         <div className="flex shrink-0 items-center justify-end gap-2 border-t border-white/10 px-4 py-3">
           <button type="button" onClick={onCerrar}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white">
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white">
             Cancelar
           </button>
           <button

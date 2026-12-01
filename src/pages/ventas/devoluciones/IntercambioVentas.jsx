@@ -56,7 +56,7 @@ function fmtCant(n, um) {
 const labelClass = "block text-xs text-white/50 mb-1";
 
 const fieldClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white " +
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white " +
   "placeholder:text-white/30 outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -64,7 +64,7 @@ const iconBtn = "flex h-8 w-8 items-center justify-center rounded-none transitio
 
 const PAGE_SIZE = 10;
 
-const modalShell = "w-full rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl flex flex-col";
+const modalShell = "w-full rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl flex flex-col";
 
 /* El back no vincula intercambios de venta a facturas; el número se guarda
    como texto en `observaciones` ("Factura: 001-001-0000042"). Este helper lo
@@ -229,14 +229,14 @@ export default function IntercambioVentas() {
           <button
             type="button"
             onClick={() => { setTexto(""); setDesde(""); setHasta(""); }}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-none border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white"
           >
             <X size={14} /> Limpiar
           </button>
         )}
       </div>
 
-      <div className="overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-lg shadow-black/20">
+      <div className="overflow-hidden border border-white/10 bg-[var(--bg-panel)] shadow-lg shadow-black/20">
         {loading ? (
           <div className="grid grid-cols-5 gap-4 px-4 py-6">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -636,7 +636,7 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
       <div className={TABLE_SHELL}>
         <div className="max-h-[45vh] overflow-y-auto [color-scheme:dark] [scrollbar-color:#2a2a32_transparent] [scrollbar-width:thin]">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 z-10 bg-[#0c0c0e]">
+            <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
               <tr className={THEAD_ROW}>
                 <th className="whitespace-nowrap px-4 py-3 font-medium">Ticket</th>
                 <th className="whitespace-nowrap px-4 py-3 font-medium">Fecha</th>
@@ -834,7 +834,7 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
                 <button
                   type="button"
                   onClick={() => { setFacturaSel(null); setErrorFormulario(null); }}
-                  className="flex items-center gap-1 rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+                  className="flex items-center gap-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
                 >
                   Volver
                 </button>
@@ -963,7 +963,7 @@ function DetalleIntercambioModal({ intercambio, onCerrar }) {
           <button
             type="button"
             onClick={onCerrar}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
           >
             Cerrar
           </button>

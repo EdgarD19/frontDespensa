@@ -16,7 +16,7 @@ export default function ConfirmModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4" onClick={onCerrar}>
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-sm shadow-2xl"
+        className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-sm shadow-2xl"
       >
         <div className="flex items-center justify-between px-4 py-3 border-b border-white/10">
           <h2 className="text-sm font-semibold text-white">{titulo}</h2>
@@ -32,7 +32,7 @@ export default function ConfirmModal({
 
         <div className="flex items-center justify-end gap-2 px-4 py-3 border-t border-white/10">
           <button type="button" onClick={onCerrar} disabled={cargando}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-1.5 text-sm text-white/70 hover:text-white disabled:opacity-40 transition-colors">
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-1.5 text-sm text-white/70 hover:text-white disabled:opacity-40 transition-colors">
             Cancelar
           </button>
           <button type="button" onClick={onConfirmar} disabled={cargando}

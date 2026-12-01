@@ -40,8 +40,9 @@ const INITIAL_FORM = {
   precio: "",
   iva: "10",
   stockMinimo: "",
-  // Los productos nuevos se crean activos; el formulario no expone este campo.
-  activo: true,
+  // Los productos nuevos se crean INACTIVOS: recién se vuelven vendibles al
+  // comprarlos (la compra reactiva automáticamente) o al activarlos a mano.
+  activo: false,
 };
 
 // Al fusionar respuestas parciales, conserva los campos que `next` no trajo.
