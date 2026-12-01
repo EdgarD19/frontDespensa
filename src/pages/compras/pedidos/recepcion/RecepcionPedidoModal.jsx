@@ -260,7 +260,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
     ];
     return (
       <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
           <ResumenCompraExito
             titulo="Pedido recibido y factura registrada"
             datos={[
@@ -285,22 +285,22 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 sticky top-0 bg-[var(--bg-panel)] z-10">
+      <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-4xl max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] sticky top-0 bg-[var(--bg-panel)] z-10">
           <div className="flex items-center gap-3">
-            <span className="rounded-none bg-[var(--accent)]/10 p-2 text-[var(--accent)]">
+            <span className="rounded-none bg-[var(--accent)]/10 p-2 text-[var(--accent-text)]">
               <PackageCheck className="w-5 h-5" />
             </span>
             <div>
-              <h2 className="text-lg font-semibold text-white">Recepcionar Pedido #{pedido?.idPedido}</h2>
+              <h2 className="text-lg font-semibold text-[var(--text-1)]">Recepcionar Pedido #{pedido?.idPedido}</h2>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 text-white/40 hover:text-white transition-colors"><X className="w-5 h-5" /></button>
+          <button onClick={onClose} className="p-1 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"><X className="w-5 h-5" /></button>
         </div>
 
         <div className="p-5 space-y-4">
           {error && (
-            <div className="rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</div>
+            <div className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">{error}</div>
           )}
 
           {/* Proveedor (precargado) */}
@@ -309,19 +309,19 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
             <dl className="mt-1 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1.5 rounded-none border border-[var(--border)] bg-[var(--bg-field)] p-3.5">
               <div>
                 <dt className={S.eyebrow}>RUC / Doc.</dt>
-                <dd className="text-[0.8125rem] font-medium text-white">{proveedor?.numeroDocumento || "—"}</dd>
+                <dd className="text-[0.8125rem] font-medium text-[var(--text-1)]">{proveedor?.numeroDocumento || "—"}</dd>
               </div>
               <div>
                 <dt className={S.eyebrow}>Razón social</dt>
-                <dd className="text-[0.8125rem] font-medium text-white">{proveedor?.tipoPersona === "FISICA" ? [proveedor?.nombre, proveedor?.apellido].filter(Boolean).join(" ") : (proveedor?.nombreRazonSocial || proveedor?.nombre || pedido?.nombreProveedor || "—")}</dd>
+                <dd className="text-[0.8125rem] font-medium text-[var(--text-1)]">{proveedor?.tipoPersona === "FISICA" ? [proveedor?.nombre, proveedor?.apellido].filter(Boolean).join(" ") : (proveedor?.nombreRazonSocial || proveedor?.nombre || pedido?.nombreProveedor || "—")}</dd>
               </div>
               <div>
                 <dt className={S.eyebrow}>Dirección</dt>
-                <dd className="text-[0.8125rem] font-medium text-white">{proveedor?.direccion || "—"}</dd>
+                <dd className="text-[0.8125rem] font-medium text-[var(--text-1)]">{proveedor?.direccion || "—"}</dd>
               </div>
               <div>
                 <dt className={S.eyebrow}>Celular</dt>
-                <dd className="text-[0.8125rem] font-medium text-white">{proveedor?.celular || proveedor?.telefono || "—"}</dd>
+                <dd className="text-[0.8125rem] font-medium text-[var(--text-1)]">{proveedor?.celular || proveedor?.telefono || "—"}</dd>
               </div>
             </dl>
           </div>
@@ -356,14 +356,14 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                 )}
               </select>
               {timbradoSel && estadoTimbradoSel && estadoTimbradoSel.tipo !== "vigente" && (
-                <p className="mt-1.5 rounded-none border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-300">
+                <p className="mt-1.5 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-2.5 py-1.5 text-xs text-[var(--state-red)]">
                   {estadoTimbradoSel.msg}
                 </p>
               )}
               {timbrados.length === 0 && !cargandoTimbrados && (
                 <button
                   onClick={() => setShowTimbradosModal(true)}
-                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)] transition-colors"
                   type="button"
                 >
                   <Plus size={13} /> Registrar timbrado
@@ -372,7 +372,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
               {timbrados.length > 0 && (
                 <button
                   onClick={() => setShowTimbradosModal(true)}
-                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-white/40 hover:text-white transition-colors"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
                   type="button"
                 >
                   <Settings2 size={13} /> Gestionar timbrados
@@ -383,7 +383,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
             <div>
               <label className={S.eyebrow} htmlFor="rc-factura">N° factura *</label>
               <div className="relative mt-1">
-                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+                <span className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--text-3)]">
                   <FileText size={14} />
                 </span>
                 <input
@@ -421,7 +421,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                   onChange={(e) => setFechaEmision(e.target.value)}
                   className={`${S.field} pr-[2.2rem]`}
                 />
-                <span className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+                <span className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--text-3)]">
                   <Calendar size={14} />
                 </span>
               </div>
@@ -447,7 +447,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                       onClick={() => setProdSearch("")}
                       title="Limpiar búsqueda"
                       aria-label="Limpiar búsqueda"
-                      className="p-1.5 text-white/40 hover:text-white transition-colors"
+                      className="p-1.5 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
                     >
                       <X size={16} />
                     </button>
@@ -458,7 +458,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                       onClick={() => buscarPorCodigo(prodSearch)}
                       title="Buscar por código"
                       aria-label="Buscar por código de barras"
-                      className="p-1.5 text-white/40 hover:text-white transition-colors"
+                      className="p-1.5 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
                     >
                       <Barcode size={16} />
                     </button>
@@ -469,14 +469,14 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
               {showProductos && (
                 <div className={S.dropdown}>
                   {productos.length === 0 ? (
-                    <div className="px-2.5 py-1.5 text-sm italic text-white/40">Sin resultados</div>
+                    <div className="px-2.5 py-1.5 text-sm italic text-[var(--text-3)]">Sin resultados</div>
                   ) : productos.map((p) => (
                     <button
                       key={p.id} type="button" onClick={() => agregarLinea(p)}
                       className={`${S.dropdownItem} flex items-center justify-between`}
                     >
                       <span>{p.nombre}</span>
-                      <span className="text-xs text-white/40">
+                      <span className="text-xs text-[var(--text-3)]">
                         {Number(p.precioCompra) > 0 ? money(p.precioCompra) : "Sin costo registrado"}
                         {p.unidadMedida ? ` (${p.unitAbbreviation || p.unidadMedida})` : ""}
                       </span>
@@ -490,29 +490,29 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
           {/* Tabla de líneas */}
           <div className="max-h-[26vh] overflow-y-auto rounded-none">
             <div className="w-full grid grid-cols-[1fr_80px_90px_64px_120px_120px_36px] gap-x-2 gap-y-1 items-center">
-              <div className="pb-1 pl-3 text-left text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Producto</div>
-              <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">U.M.</div>
-              <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Cantidad</div>
-              <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">IVA %</div>
-              <div className="pb-1 text-right text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Precio costo</div>
-              <div className="pb-1 pr-3 text-right text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Importe</div>
+              <div className="pb-1 pl-3 text-left text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Producto</div>
+              <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">U.M.</div>
+              <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Cantidad</div>
+              <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">IVA %</div>
+              <div className="pb-1 text-right text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Precio costo</div>
+              <div className="pb-1 pr-3 text-right text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Importe</div>
               <div className="pb-1"></div>
 
               {lineas.length === 0 ? (
-                <div className="col-span-7 text-center py-6 text-sm text-white/40 border border-dashed border-white/10 rounded-none">
+                <div className="col-span-7 text-center py-6 text-sm text-[var(--text-3)] border border-dashed border-[var(--border)] rounded-none">
                   Todavía no agregaste productos a esta factura.
                 </div>
               ) : lineas.map((l) => (
                 <React.Fragment key={l.producto.id}>
-                  <div className="py-1.5 pl-3 text-sm font-medium text-white bg-white/[0.03] rounded-l-none">
+                  <div className="py-1.5 pl-3 text-sm font-medium text-[var(--text-1)] bg-[var(--bg-subtle)] rounded-l-none">
                     {l.producto.nombre}
                   </div>
-                  <div className="py-1.5 text-center text-sm text-white bg-white/[0.03]">
-                    <span className="rounded-none px-1.5 py-0.5 text-xs bg-white/10 text-white/40">
+                  <div className="py-1.5 text-center text-sm text-[var(--text-1)] bg-[var(--bg-subtle)]">
+                    <span className="rounded-none px-1.5 py-0.5 text-xs bg-[var(--bg-hover)] text-[var(--text-3)]">
                       {l.producto.unitAbbreviation || l.producto.unidadMedida || "UNI"}
                     </span>
                   </div>
-                  <div className="py-1.5 text-right bg-white/[0.03]">
+                  <div className="py-1.5 text-right bg-[var(--bg-subtle)]">
                     <CantidadInput
                       unidadMedida={l.producto.unidadMedida}
                       value={l.cantidad}
@@ -522,28 +522,28 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                       ariaLabel={`Cantidad de ${l.producto.nombre}`}
                     />
                   </div>
-                  <div className="py-1.5 text-center text-sm text-white bg-white/[0.03]">
-                    <span className="rounded-none px-1.5 py-0.5 text-xs bg-white/10 text-white/40">
+                  <div className="py-1.5 text-center text-sm text-[var(--text-1)] bg-[var(--bg-subtle)]">
+                    <span className="rounded-none px-1.5 py-0.5 text-xs bg-[var(--bg-hover)] text-[var(--text-3)]">
                       {l.producto.iva != null ? `${l.producto.iva}%` : "10%"}
                     </span>
                   </div>
-                  <div className="py-1.5 text-right bg-white/[0.03]">
+                  <div className="py-1.5 text-right bg-[var(--bg-subtle)]">
                     <input
                       type="number"
                       min="0"
                       step="1"
                       value={l.precioUnitario}
                       onChange={(e) => actualizarPrecio(l.producto.id, e.target.value)}
-                      className="w-28 bg-white/[0.03] border border-white/10 rounded-none px-2 py-1 text-right text-sm font-mono text-white outline-none transition-colors focus:border-[var(--accent)]"
+                      className="w-28 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2 py-1 text-right text-sm font-mono text-[var(--text-1)] outline-none transition-colors focus:border-[var(--accent)]"
                     />
                   </div>
-                  <div className="py-1.5 pr-3 text-right font-semibold font-mono text-sm text-white bg-white/[0.03]">
+                  <div className="py-1.5 pr-3 text-right font-semibold font-mono text-sm text-[var(--text-1)] bg-[var(--bg-subtle)]">
                     {money(subtotalLinea(l))}
                   </div>
-                  <div className="py-1.5 pr-3 text-right bg-white/[0.03] rounded-r-none">
+                  <div className="py-1.5 pr-3 text-right bg-[var(--bg-subtle)] rounded-r-none">
                     <button
                       onClick={() => eliminarLinea(l.producto.id)}
-                      className="rounded-none p-1 text-white/40 hover:bg-red-500/15 hover:text-red-400 transition-colors"
+                      className="rounded-none p-1 text-[var(--text-3)] hover:bg-red-500/15 hover:text-[var(--state-red)] transition-colors"
                       aria-label={`Quitar ${l.producto.nombre}`}
                     >
                       <Trash2 size={14} />
@@ -555,29 +555,29 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
           </div>
 
           {/* Totales + Acciones: resumen arriba, botones abajo (2 filas limpias) */}
-          <div className="pt-3 border-t border-white/10 space-y-3">
+          <div className="pt-3 border-t border-[var(--border)] space-y-3">
             {/* Resumen: liquidación de IVA a la izquierda, total a la derecha */}
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm">
-                <span className="border border-white/15 bg-white/5 px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/80">Liquidación IVA</span>
+                <span className="border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[var(--text-2)]">Liquidación IVA</span>
                 {iva5 > 0 && (
-                  <span className="text-white/70">
-                    <span className="text-white/40">5%: </span>{money(iva5)}
+                  <span className="text-[var(--text-2)]">
+                    <span className="text-[var(--text-3)]">5%: </span>{money(iva5)}
                   </span>
                 )}
                 {iva10 > 0 && (
-                  <span className="text-white/70">
-                    <span className="text-white/40">10%: </span>{money(iva10)}
+                  <span className="text-[var(--text-2)]">
+                    <span className="text-[var(--text-3)]">10%: </span>{money(iva10)}
                   </span>
                 )}
-                <span className="text-white/90 font-semibold">
-                  <span className="text-white/40">Total IVA: </span>{money(totalIva)}
+                <span className="text-[var(--text-2)] font-semibold">
+                  <span className="text-[var(--text-3)]">Total IVA: </span>{money(totalIva)}
                 </span>
               </div>
 
               <div className="text-right">
-                <p className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Total factura</p>
-                <p className="font-mono text-2xl font-bold tracking-tight whitespace-nowrap tabular-nums text-[var(--accent)]">
+                <p className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Total factura</p>
+                <p className="font-mono text-2xl font-bold tracking-tight whitespace-nowrap tabular-nums text-[var(--accent-text)]">
                   {money(total)}
                 </p>
               </div>
@@ -587,7 +587,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
             <div className="flex items-center justify-between gap-2">
               <button
                 onClick={onClose}
-                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
               >
                 Cancelar
               </button>

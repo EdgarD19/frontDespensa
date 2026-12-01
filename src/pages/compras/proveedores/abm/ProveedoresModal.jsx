@@ -2,14 +2,14 @@ import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
 const inputClass =
-  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] outline-none transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-[var(--text-1)] placeholder:text-[var(--text-4)] focus:border-[var(--accent)] outline-none transition-colors";
 
 const selectClass =
-  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-white focus:border-[var(--accent)] outline-none cursor-pointer transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-[var(--text-1)] focus:border-[var(--accent)] outline-none cursor-pointer transition-colors";
 
 const labelClass = "block space-y-0.5";
 
-const labelText = "text-[11px] text-white/50";
+const labelText = "text-[11px] text-[var(--text-3)]";
 
 const FORM_INICIAL = {
   nombre: "",
@@ -214,15 +214,15 @@ export default function ProveedoresModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-2xl flex flex-col shadow-2xl">
+      <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-2xl flex flex-col shadow-2xl">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 shrink-0">
-          <h2 className="text-sm font-semibold text-white">
+        <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] shrink-0">
+          <h2 className="text-sm font-semibold text-[var(--text-1)]">
             {proveedorEdit ? "Editar Proveedor" : "Nuevo Proveedor"}
           </h2>
           <button type="button" onClick={onCerrar}
-            className="p-1 rounded-none text-white/40 hover:text-white hover:bg-[#1a1f2e] transition-colors">
+            className="p-1 rounded-none text-[var(--text-3)] hover:text-[var(--text-1)] hover:bg-[var(--bg-hover)] transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -244,7 +244,7 @@ export default function ProveedoresModal({
                   disabled={!!proveedorEdit}
                   className="accent-[var(--accent)]"
                 />
-                <span className="text-xs text-white/70">Persona Física</span>
+                <span className="text-xs text-[var(--text-2)]">Persona Física</span>
               </label>
               <label className={`flex items-center gap-1.5 ${proveedorEdit ? "cursor-not-allowed opacity-50" : "cursor-pointer"}`}>
                 <input
@@ -256,7 +256,7 @@ export default function ProveedoresModal({
                   disabled={!!proveedorEdit}
                   className="accent-[var(--accent)]"
                 />
-                <span className="text-xs text-white/70">Persona Jurídica</span>
+                <span className="text-xs text-[var(--text-2)]">Persona Jurídica</span>
               </label>
             </div>
           </div>
@@ -265,7 +265,7 @@ export default function ProveedoresModal({
           <div className="grid grid-cols-2 gap-3">
             <label className={labelClass}>
               <span className={labelText}>
-                {esJuridica ? "Razón social" : "Nombre"} <span className="text-red-400">*</span>
+                {esJuridica ? "Razón social" : "Nombre"} <span className="text-[var(--state-red)]">*</span>
               </span>
               <input
                 type="text"
@@ -276,12 +276,12 @@ export default function ProveedoresModal({
                 placeholder={esJuridica ? "Razón social" : "Nombre"}
                 className={inputClass}
               />
-              {errores.nombre && <span className="text-[11px] text-red-400">{errores.nombre}</span>}
+              {errores.nombre && <span className="text-[11px] text-[var(--state-red)]">{errores.nombre}</span>}
             </label>
 
             {!esJuridica && (
               <label className={labelClass}>
-                <span className={labelText}>Apellido <span className="text-red-400">*</span></span>
+                <span className={labelText}>Apellido <span className="text-[var(--state-red)]">*</span></span>
                 <input
                   type="text"
                   name="apellido"
@@ -291,7 +291,7 @@ export default function ProveedoresModal({
                   placeholder="Apellido"
                   className={inputClass}
                 />
-                {errores.apellido && <span className="text-[11px] text-red-400">{errores.apellido}</span>}
+                {errores.apellido && <span className="text-[11px] text-[var(--state-red)]">{errores.apellido}</span>}
               </label>
             )}
           </div>
@@ -300,7 +300,7 @@ export default function ProveedoresModal({
           <div className="grid grid-cols-3 gap-3">
             <label className={labelClass}>
               <span className={labelText}>
-                {esJuridica ? "R.U.C." : "C.I. / R.U.C."} <span className="text-red-400">*</span>
+                {esJuridica ? "R.U.C." : "C.I. / R.U.C."} <span className="text-[var(--state-red)]">*</span>
               </span>
               <div className="flex items-center gap-1">
                 <input
@@ -314,7 +314,7 @@ export default function ProveedoresModal({
                   placeholder={esJuridica ? "80012345" : "1234567"}
                   className={inputClass}
                 />
-                <span className="text-white/40 font-mono">-</span>
+                <span className="text-[var(--text-3)] font-mono">-</span>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -327,7 +327,7 @@ export default function ProveedoresModal({
                   className={`${inputClass} !w-14 text-center`}
                 />
               </div>
-              {errores.numeroDocumento && <span className="text-[11px] text-red-400">{errores.numeroDocumento}</span>}
+              {errores.numeroDocumento && <span className="text-[11px] text-[var(--state-red)]">{errores.numeroDocumento}</span>}
             </label>
 
             <label className={labelClass}>
@@ -342,14 +342,14 @@ export default function ProveedoresModal({
                 placeholder="Persona de contacto"
                 className={inputClass}
               />
-              {errores.personaContacto && <span className="text-[11px] text-red-400">{errores.personaContacto}</span>}
+              {errores.personaContacto && <span className="text-[11px] text-[var(--state-red)]">{errores.personaContacto}</span>}
             </label>
 
             {/* Celular de la persona de contacto (mismo formato que Celular del proveedor) */}
             <label className={labelClass}>
               <span className={labelText}>Celular (contacto)</span>
               <div className="flex items-center gap-1">
-                <span className="rounded-l-none border border-r-0 border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-sm text-white select-none">
+                <span className="rounded-l-none border border-r-0 border-[var(--border)] bg-[var(--bg-hover)] px-2.5 py-1.5 text-sm text-[var(--text-1)] select-none">
                   +595
                 </span>
                 <input
@@ -363,7 +363,7 @@ export default function ProveedoresModal({
                   className={`${inputClass} !rounded-l-none`}
                 />
               </div>
-              {errores.contactoCelular && <span className="text-[11px] text-red-400">{errores.contactoCelular}</span>}
+              {errores.contactoCelular && <span className="text-[11px] text-[var(--state-red)]">{errores.contactoCelular}</span>}
             </label>
           </div>
 
@@ -381,7 +381,7 @@ export default function ProveedoresModal({
                 placeholder="Descripción del negocio"
                 className={inputClass}
               />
-              {errores.descripcionNegocio && <span className="text-[11px] text-red-400">{errores.descripcionNegocio}</span>}
+              {errores.descripcionNegocio && <span className="text-[11px] text-[var(--state-red)]">{errores.descripcionNegocio}</span>}
             </label>
 
             <label className={labelClass}>
@@ -396,14 +396,14 @@ export default function ProveedoresModal({
                 placeholder="Calle, número y barrio"
                 className={inputClass}
               />
-              {errores.direccion && <span className="text-[11px] text-red-400">{errores.direccion}</span>}
+              {errores.direccion && <span className="text-[11px] text-[var(--state-red)]">{errores.direccion}</span>}
             </label>
           </div>
 
           {/* Pais + Ciudad */}
           <div className="grid grid-cols-2 gap-3">
             <label className={labelClass}>
-              <span className={labelText}>País <span className="text-red-400">*</span></span>
+              <span className={labelText}>País <span className="text-[var(--state-red)]">*</span></span>
               <select
                 name="idPais"
                 value={form.idPais ?? ""}
@@ -416,11 +416,11 @@ export default function ProveedoresModal({
                   <option key={p.id} value={p.id}>{p.nombre}</option>
                 ))}
               </select>
-              {errores.idPais && <span className="text-[11px] text-red-400">{errores.idPais}</span>}
+              {errores.idPais && <span className="text-[11px] text-[var(--state-red)]">{errores.idPais}</span>}
             </label>
 
             <label className={labelClass}>
-              <span className={labelText}>Ciudad <span className="text-red-400">*</span></span>
+              <span className={labelText}>Ciudad <span className="text-[var(--state-red)]">*</span></span>
               <select
                 name="idCiudad"
                 value={form.idCiudad ?? ""}
@@ -433,7 +433,7 @@ export default function ProveedoresModal({
                   <option key={c.id} value={c.id}>{c.nombre}</option>
                 ))}
               </select>
-              {errores.idCiudad && <span className="text-[11px] text-red-400">{errores.idCiudad}</span>}
+              {errores.idCiudad && <span className="text-[11px] text-[var(--state-red)]">{errores.idCiudad}</span>}
             </label>
           </div>
 
@@ -442,7 +442,7 @@ export default function ProveedoresModal({
             <label className={labelClass}>
               <span className={labelText}>Teléfono</span>
               <div className="flex items-center gap-1">
-                <span className="rounded-l-none border border-r-0 border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-sm text-white select-none">
+                <span className="rounded-l-none border border-r-0 border-[var(--border)] bg-[var(--bg-hover)] px-2.5 py-1.5 text-sm text-[var(--text-1)] select-none">
                   021
                 </span>
                 <input
@@ -456,13 +456,13 @@ export default function ProveedoresModal({
                   className={`${inputClass} !rounded-l-none`}
                 />
               </div>
-              {errores.telefono && <span className="text-[11px] text-red-400">{errores.telefono}</span>}
+              {errores.telefono && <span className="text-[11px] text-[var(--state-red)]">{errores.telefono}</span>}
             </label>
 
             <label className={labelClass}>
               <span className={labelText}>Celular</span>
               <div className="flex items-center gap-1">
-                <span className="rounded-l-none border border-r-0 border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-sm text-white select-none">
+                <span className="rounded-l-none border border-r-0 border-[var(--border)] bg-[var(--bg-hover)] px-2.5 py-1.5 text-sm text-[var(--text-1)] select-none">
                   +595
                 </span>
                 <input
@@ -476,7 +476,7 @@ export default function ProveedoresModal({
                   className={`${inputClass} !rounded-l-none`}
                 />
               </div>
-              {errores.celular && <span className="text-[11px] text-red-400">{errores.celular}</span>}
+              {errores.celular && <span className="text-[11px] text-[var(--state-red)]">{errores.celular}</span>}
             </label>
 
             <label className={labelClass}>
@@ -489,14 +489,14 @@ export default function ProveedoresModal({
                 placeholder="correo@dominio.com"
                 className={inputClass}
               />
-              {errores.email && <span className="text-[11px] text-red-400">{errores.email}</span>}
+              {errores.email && <span className="text-[11px] text-[var(--state-red)]">{errores.email}</span>}
             </label>
           </div>
 
           {/* Botones */}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onCerrar}
-              className="flex-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm text-white/70 hover:text-white transition-colors">
+              className="flex-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm text-[var(--text-2)] hover:text-[var(--text-1)] transition-colors">
               Cancelar
             </button>
             <button type="submit" disabled={guardando}

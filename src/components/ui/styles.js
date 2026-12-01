@@ -23,7 +23,7 @@ export const CARD =
 
 /** Panel de modal estándar (interior del overlay). */
 export const MODAL_SHELL =
-  "rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl shadow-black/60";
+  "rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-[var(--shadow-panel)]";
 
 /** Etiqueta de campo / overline. */
 export const LABEL = "text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-3)]";

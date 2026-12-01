@@ -15,20 +15,20 @@ export default function Modal({ titulo, onCerrar, onSubmit, children, textoOk, d
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-      <form onSubmit={onSubmit} className="flex w-full max-w-2xl flex-col overflow-hidden rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl">
-        <div className="flex shrink-0 items-center justify-between border-b border-white/10 px-4 py-3">
-          <h2 className="text-sm font-semibold text-white">{titulo}</h2>
+      <form onSubmit={onSubmit} className="flex w-full max-w-2xl flex-col overflow-hidden rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl">
+        <div className="flex shrink-0 items-center justify-between border-b border-[var(--border)] px-4 py-3">
+          <h2 className="text-sm font-semibold text-[var(--text-1)]">{titulo}</h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1.5 text-white/50 transition-colors hover:bg-white/10 hover:text-white">
+            className="rounded-none p-1.5 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="max-h-[70vh] space-y-4 overflow-y-auto px-4 py-4">{children}</div>
 
-        <div className="flex shrink-0 items-center justify-end gap-2 border-t border-white/10 px-4 py-3">
+        <div className="flex shrink-0 items-center justify-end gap-2 border-t border-[var(--border)] px-4 py-3">
           <button type="button" onClick={onCerrar}
-            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white">
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]">
             Cancelar
           </button>
           <button

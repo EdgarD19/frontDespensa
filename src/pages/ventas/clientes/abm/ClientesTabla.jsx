@@ -73,10 +73,10 @@ export default function ClientesTabla({
           <tbody>
             {loading && (
               Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+                <tr key={i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                   {Array.from({ length: 6 }).map((_, j) => (
                     <td key={j} className="px-4 py-3">
-                      <div className="h-4 bg-white/10 rounded-none animate-pulse w-3/4" />
+                      <div className="h-4 bg-[var(--bg-hover)] rounded-none animate-pulse w-3/4" />
                     </td>
                   ))}
                 </tr>
@@ -85,7 +85,7 @@ export default function ClientesTabla({
 
             {!loading && clientes.length === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-white/30">
+                <td colSpan={6} className="px-4 py-8 text-center text-[var(--text-4)]">
                   No se encontraron clientes.
                 </td>
               </tr>
@@ -101,19 +101,19 @@ export default function ClientesTabla({
                 <tr
                   key={c.id ?? c.idCliente}
                   onClick={() => onSeleccionar(c)}
-                  className={`border-b border-white/10 hover:bg-white/[0.04] last:border-0
+                  className={`border-b border-[var(--border)] hover:bg-[var(--bg-hover)] last:border-0
  cursor-pointer transition-colors ${
                     !activo ? "opacity-60" : ""
                   }`}
                 >
-                  <td className="px-4 py-3 text-white">{nombre}</td>
-                  <td className="px-4 py-3 text-white/70">{c.celular || "—"}</td>
-                  <td className="px-4 py-3 text-white/70">{doc}</td>
+                  <td className="px-4 py-3 text-[var(--text-1)]">{nombre}</td>
+                  <td className="px-4 py-3 text-[var(--text-2)]">{c.celular || "—"}</td>
+                  <td className="px-4 py-3 text-[var(--text-2)]">{doc}</td>
                   <td className="px-4 py-3">
                     <span className={`text-xs px-2 py-0.5 rounded-full ${
                       esJuridica
-                        ? "bg-blue-500/10 text-blue-400"
-                        : "bg-[var(--accent-dim)] text-[var(--accent)]"
+                        ? "bg-[var(--state-sky-dim)] text-[var(--state-sky)]"
+                        : "bg-[var(--accent-dim)] text-[var(--accent-text)]"
                     }`}>
                       {esJuridica ? "Jurídica" : "Física"}
                     </span>
@@ -121,8 +121,8 @@ export default function ClientesTabla({
                   <td className="px-4 py-3">
                     <span className={`text-xs px-2 py-0.5 rounded-full ${
                       activo
-                        ? "bg-[var(--accent-dim)] text-[var(--accent)]"
-                        : "bg-red-500/10 text-red-400"
+                        ? "bg-[var(--accent-dim)] text-[var(--accent-text)]"
+                        : "bg-[var(--state-red-dim)] text-[var(--state-red)]"
                     }`}>
                       {activo ? "Activo" : "Inactivo"}
                     </span>
@@ -135,7 +135,7 @@ export default function ClientesTabla({
                           e.stopPropagation();
                           onSeleccionar?.(c);
                         }}
-                        className="p-1.5 rounded-none text-white/40 hover:text-blue-400 hover:bg-blue-500/10 transition-colors"
+                        className="p-1.5 rounded-none text-[var(--text-3)] hover:text-[var(--state-sky)] hover:bg-[var(--state-sky-dim)] transition-colors"
                         title="Editar cliente"
                         aria-label="Editar cliente"
                       >
@@ -149,8 +149,8 @@ export default function ClientesTabla({
                         }}
                         className={`p-1.5 rounded-none transition-colors ${
                           activo
-                            ? "text-[var(--accent)] hover:bg-[var(--accent-dim)]"
-                            : "text-white/40 hover:text-[var(--accent)] hover:bg-[var(--accent-dim)]"
+                            ? "text-[var(--accent-text)] hover:bg-[var(--accent-dim)]"
+                            : "text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--accent-dim)]"
                         }`}
                         title={activo ? "Inactivar cliente" : "Activar cliente"}
                         aria-label={activo ? "Inactivar cliente" : "Activar cliente"}

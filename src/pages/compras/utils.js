@@ -115,13 +115,13 @@ export function etiquetaTimbrado(tipo) {
 
 export const S = {
   field:
-    "w-full bg-white/5 border border-white/10 rounded-none px-2.5 py-1.5 text-sm text-white " +
-    "placeholder:text-white/30 outline-none transition-colors duration-150 focus:border-[var(--accent)]",
+    "w-full bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2.5 py-1.5 text-sm text-[var(--text-1)] " +
+    "placeholder:text-[var(--text-4)] outline-none transition-colors duration-150 focus:border-[var(--accent)]",
   fieldMono:
-    "w-full bg-white/5 border border-white/10 rounded-none px-2.5 py-1.5 text-sm font-mono text-white " +
-    "placeholder:text-white/30 outline-none transition-colors duration-150 focus:border-[var(--accent)]",
-  eyebrow: "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40",
+    "w-full bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2.5 py-1.5 text-sm font-mono text-[var(--text-1)] " +
+    "placeholder:text-[var(--text-4)] outline-none transition-colors duration-150 focus:border-[var(--accent)]",
+  eyebrow: "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]",
   dropdown:
-    "absolute z-20 mt-0.5 w-full bg-[#17171c] border border-white/10 rounded-none max-h-40 overflow-y-auto shadow-lg",
-  dropdownItem: "w-full text-left px-2.5 py-1.5 text-sm text-white transition-colors duration-150 hover:bg-white/5",
+    "absolute z-20 mt-0.5 w-full bg-[var(--bg-panel)] border border-[var(--border)] rounded-none max-h-40 overflow-y-auto shadow-lg",
+  dropdownItem: "w-full text-left px-2.5 py-1.5 text-sm text-[var(--text-1)] transition-colors duration-150 hover:bg-[var(--bg-subtle)]",
 };

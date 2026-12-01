@@ -35,8 +35,8 @@ const CANTIDAD_MINIMA_KG = 0.01;
 // Estilo compartido con Registrar Factura / Lista de Facturas / Inventario:
 // fondo negro, tarjetas con borde white/10, etiquetas en mayúsculas espaciadas.
 const MONO = { fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" };
-const LABEL = "text-[11px] font-medium uppercase tracking-[0.14em] text-white/50";
-const TH = "sticky top-0 z-10 bg-[#0a0a0c] py-2.5 px-2 font-medium";
+const LABEL = "text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-3)]";
+const TH = "sticky top-0 z-10 bg-[var(--bg-panel)] py-2.5 px-2 font-medium";
 
 const ATAJOS = [
   ["Supr", "Quitar último"],
@@ -50,7 +50,7 @@ const ATAJOS = [
 function Kbd({ children, tone = "neutral" }) {
   const estilos = tone === "accent"
     ? "border-black/20 bg-black/15 text-black/70"
-    : "border-white/10 bg-white/[0.06] text-white/60";
+    : "border-[var(--border)] bg-[var(--bg-hover)] text-[var(--text-2)]";
   return (
     <kbd className={`border px-1.5 py-1 text-[10px] font-medium leading-none ${estilos}`}>
       {children}
@@ -143,7 +143,7 @@ export default function RegistroVenta() {
   const mostrarAvisoScan = useCallback((codigo) => {
     mostrarAviso({
       titulo: "Código no encontrado",
-      texto: <>El lector escaneó <span className="font-medium text-white" style={MONO}>{codigo}</span> y no coincide con ningún producto del catálogo.</>,
+      texto: <>El lector escaneó <span className="font-medium text-[var(--text-1)]" style={MONO}>{codigo}</span> y no coincide con ningún producto del catálogo.</>,
       tone: "amber",
       icono: "barcode",
     });
@@ -397,7 +397,7 @@ export default function RegistroVenta() {
     if (producto?.activo === false) {
       mostrarAviso({
         titulo: "Producto inactivo",
-        texto: <> <span className="font-medium text-white">{nombre}</span> está inactivo y no está habilitado para la venta.</>,
+        texto: <> <span className="font-medium text-[var(--text-1)]">{nombre}</span> está inactivo y no está habilitado para la venta.</>,
         tone: "red",
         icono: "alerta",
       });
@@ -406,7 +406,7 @@ export default function RegistroVenta() {
     if (precio <= 0) {
       mostrarAviso({
         titulo: "Sin precio vigente",
-        texto: <><span className="font-medium text-white">{nombre}</span> no tiene precio de venta vigente. Cargalo en Inventario → Precios.</>,
+        texto: <><span className="font-medium text-[var(--text-1)]">{nombre}</span> no tiene precio de venta vigente. Cargalo en Inventario → Precios.</>,
         tone: "red",
         icono: "alerta",
       });
@@ -415,7 +415,7 @@ export default function RegistroVenta() {
     if (stock <= 0) {
       mostrarAviso({
         titulo: "Sin stock",
-        texto: <><span className="font-medium text-white">{nombre}</span> no tiene stock disponible.</>,
+        texto: <><span className="font-medium text-[var(--text-1)]">{nombre}</span> no tiene stock disponible.</>,
         tone: "red",
         icono: "alerta",
       });
@@ -432,7 +432,7 @@ export default function RegistroVenta() {
     if (!Number.isFinite(q) || q < min) {
       mostrarAviso({
         titulo: "Stock insuficiente",
-        texto: <><span className="font-medium text-white">{nombre}</span> no alcanza el mínimo vendible ({min} {unidadCorta(producto)}).</>,
+        texto: <><span className="font-medium text-[var(--text-1)]">{nombre}</span> no alcanza el mínimo vendible ({min} {unidadCorta(producto)}).</>,
         tone: "amber",
         icono: "alerta",
       });
@@ -451,7 +451,7 @@ export default function RegistroVenta() {
           // Tope: el carrito ya acumuló todo el stock disponible del producto.
           mostrarAviso({
             titulo: "Stock al máximo en el carrito",
-            texto: <><span className="font-medium text-white">{nombre}</span> ya suma {line.cantidad} y solo hay {stock} disponible.</>,
+            texto: <><span className="font-medium text-[var(--text-1)]">{nombre}</span> ya suma {line.cantidad} y solo hay {stock} disponible.</>,
             tone: "amber",
             icono: "alerta",
           });
@@ -781,11 +781,11 @@ export default function RegistroVenta() {
               onClick={verificarImpresora}
               title="Estado de la impresora térmica. Clic para re-verificar."
               aria-label="Estado de la impresora"
-              className="flex items-center gap-1.5 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white"
+              className="flex items-center gap-1.5 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-2)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
             >
               <span className={`h-2 w-2 shrink-0 rounded-full ${
                 estadoPrinter.cargando
-                  ? "bg-white/30"
+                  ? "bg-[var(--text-3)]"
                   : !estadoPrinter.qzConectado
                     ? "bg-red-400"
                     : estadoPrinter.impresora
@@ -806,11 +806,11 @@ export default function RegistroVenta() {
 
       {errorGlobal && (
         <div role="alert"
-          className="mb-3 flex shrink-0 items-start gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-1.5 text-sm text-red-300">
+          className="mb-3 flex shrink-0 items-start gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-1.5 text-sm text-[var(--state-red)]">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <span className="flex-1">{errorGlobal}</span>
           <button type="button" onClick={() => setErrorGlobal(null)} aria-label="Cerrar aviso"
-            className="rounded-none p-0.5 text-red-300/70 transition-colors hover:text-red-200">
+            className="rounded-none p-0.5 text-[var(--state-red)]/70 transition-colors hover:text-[var(--state-red)]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -823,7 +823,7 @@ export default function RegistroVenta() {
             <div className="relative min-w-0 flex-1" ref={dropdownRef}>
               <label htmlFor="venta-buscar" className={`${LABEL} mb-2 block`}>Productos</label>
               <div className="relative">
-                <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-white/40" />
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[var(--text-3)]" />
                 <input
                   id="venta-buscar"
                   ref={searchRef}
@@ -835,7 +835,7 @@ export default function RegistroVenta() {
                   disabled={loading}
                   autoFocus
                   autoComplete="off"
-                  className="h-12 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] pl-11 pr-24 text-base text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-dim)] disabled:opacity-50"
+                  className="h-12 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] pl-11 pr-24 text-base text-[var(--text-1)] outline-none transition-colors placeholder:text-[var(--text-4)] focus:border-[var(--accent)] focus:shadow-[0_0_0_3px_var(--accent-dim)] disabled:opacity-50"
                   onFocus={() => {
                     if (seleccionJustoAhoraRef.current) {
                       seleccionJustoAhoraRef.current = false;
@@ -845,15 +845,15 @@ export default function RegistroVenta() {
                     }
                   }}
                 />
-                <div className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1.5 text-xs text-white/40">
+                <div className="pointer-events-none absolute right-3 top-1/2 flex -translate-y-1/2 items-center gap-1.5 text-xs text-[var(--text-3)]">
                   {search
                     ? <><Kbd>Enter</Kbd> agrega</>
-                    : <Barcode className="h-5 w-5 text-white/35" />}
+                    : <Barcode className="h-5 w-5 text-[var(--text-4)]" />}
                 </div>
               </div>
 
               {mostrarDropdown && productosFiltrados.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl shadow-black/60">
+                <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-[var(--shadow-panel)]">
                   {productosFiltrados.map((p) => {
                     const precio = parsePrecioVenta(p);
                     const stock = parseStockDisponible(p);
@@ -869,23 +869,23 @@ export default function RegistroVenta() {
                         // al buscador, así que el puntero queda en el campo.
                         onMouseDown={(e) => e.preventDefault()}
                         onClick={() => { seleccionJustoAhoraRef.current = true; agregarProducto(p, 1); setSearch(""); setMostrarDropdown(false); focusSearch(); }}
-                        className="flex w-full items-center gap-3 border-b border-white/5 px-4 py-3 text-left transition-colors last:border-b-0 hover:bg-white/[0.05] disabled:pointer-events-none disabled:opacity-40">
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-white/10 bg-white/[0.04]">
+                        className="flex w-full items-center gap-3 border-b border-[var(--border)] px-4 py-3 text-left transition-colors last:border-b-0 hover:bg-[var(--bg-hover)] disabled:pointer-events-none disabled:opacity-40">
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none border border-[var(--border)] bg-[var(--bg-hover)]">
                           {pesable
                             ? <Scale className="h-4 w-4 text-[var(--cyan)]" />
                             : <Package className="h-4 w-4 text-[var(--accent-orange)]" />}
                         </div>
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-medium text-white first-letter:uppercase">{p.nombre}</p>
-                          <p className="text-xs text-white/50">
+                          <p className="truncate text-sm font-medium text-[var(--text-1)] first-letter:uppercase">{p.nombre}</p>
+                          <p className="text-xs text-[var(--text-3)]">
                             {productoAdmiteDecimales(p) ? `${formatMoney(precio)}/${unidadCorta(p)}` : formatMoney(precio)}
                           </p>
                         </div>
                         {inactivo
-                          ? <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-xs text-amber-400">Inactivo</span>
+                          ? <span className="rounded-full bg-[var(--state-amber-dim)] px-2 py-0.5 text-xs text-[var(--state-amber)]">Inactivo</span>
                           : sinStock
-                            ? <span className="rounded-full bg-red-500/10 px-2 py-0.5 text-xs text-red-400">Sin stock</span>
-                            : <span className="rounded-full border border-white/10 px-2 py-0.5 text-xs text-white/60" style={MONO}>{stock} {unidadCorta(p)}</span>}
+                            ? <span className="rounded-full bg-[var(--state-red-dim)] px-2 py-0.5 text-xs text-[var(--state-red)]">Sin stock</span>
+                            : <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-xs text-[var(--text-2)]" style={MONO}>{stock} {unidadCorta(p)}</span>}
                       </button>
                     );
                   })}
@@ -899,18 +899,18 @@ export default function RegistroVenta() {
               {cliente ? (
                 <div className="flex h-12 items-center justify-between gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-3">
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-white">{labelCliente(cliente)}</p>
-                    {docCliente(cliente) && <p className="truncate text-xs text-white/50">{docCliente(cliente)}</p>}
+                    <p className="truncate text-sm font-medium text-[var(--text-1)]">{labelCliente(cliente)}</p>
+                    {docCliente(cliente) && <p className="truncate text-xs text-[var(--text-3)]">{docCliente(cliente)}</p>}
                   </div>
                   <button type="button" onClick={quitarCliente} aria-label="Quitar cliente"
-                    className="rounded-none p-1 text-white/50 transition-colors hover:bg-white/10 hover:text-white">
+                    className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]">
                     <X className="h-4 w-4" />
                   </button>
                 </div>
               ) : (
                 <>
                   <div className="relative">
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--text-3)]" />
                     <input
                       id="venta-cliente"
                       type="text"
@@ -922,27 +922,27 @@ export default function RegistroVenta() {
                       }}
                       placeholder="Buscar por nombre o documento…"
                       autoComplete="off"
-                      className="h-12 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] pl-9 pr-3 text-sm text-white outline-none transition-colors placeholder:text-white/35 focus:border-[var(--accent)]"
+                      className="h-12 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] pl-9 pr-3 text-sm text-[var(--text-1)] outline-none transition-colors placeholder:text-[var(--text-4)] focus:border-[var(--accent)]"
                     />
                   </div>
                   {mostrarClientes && (
-                    <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl shadow-black/60">
+                    <div className="absolute left-0 right-0 top-full z-50 mt-1 max-h-72 overflow-y-auto rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-[var(--shadow-panel)]">
                       {cargandoClientes && (
-                        <p className="px-4 py-3 text-sm text-white/40">Buscando…</p>
+                        <p className="px-4 py-3 text-sm text-[var(--text-3)]">Buscando…</p>
                       )}
                       {!cargandoClientes && clientesOpciones.length === 0 && (
-                        <p className="px-4 py-3 text-sm text-white/40">Sin resultados.</p>
+                        <p className="px-4 py-3 text-sm text-[var(--text-3)]">Sin resultados.</p>
                       )}
                       {!cargandoClientes && clientesOpciones.map((c) => (
                         <button key={c.id ?? c.idCliente} type="button" onClick={() => seleccionarCliente(c)}
                           title={c?.activo === false ? "Cliente inactivo: no se puede asignar a la venta" : undefined}
-                          className={`flex w-full items-center justify-between gap-3 border-b border-white/5 px-4 py-2.5 text-left transition-colors last:border-b-0 hover:bg-white/[0.05] ${c?.activo === false ? "opacity-50" : ""}`}>
+                          className={`flex w-full items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-2.5 text-left transition-colors last:border-b-0 hover:bg-[var(--bg-hover)] ${c?.activo === false ? "opacity-50" : ""}`}>
                           <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm text-white">{labelCliente(c)}</span>
-                            {docCliente(c) && <span className="block truncate text-xs text-white/50">{docCliente(c)}</span>}
+                            <span className="block truncate text-sm text-[var(--text-1)]">{labelCliente(c)}</span>
+                            {docCliente(c) && <span className="block truncate text-xs text-[var(--text-3)]">{docCliente(c)}</span>}
                           </span>
                           {c?.activo === false && (
-                            <span className="shrink-0 rounded-full bg-red-500/10 px-2 py-0.5 text-[10px] text-red-400">Inactivo</span>
+                            <span className="shrink-0 rounded-full bg-[var(--state-red-dim)] px-2 py-0.5 text-[10px] text-[var(--state-red)]">Inactivo</span>
                           )}
                         </button>
                       ))}
@@ -957,17 +957,17 @@ export default function RegistroVenta() {
           <div className={`${CARD} flex min-h-0 flex-1 flex-col overflow-hidden`}>
             <div className="flex shrink-0 items-center justify-between px-5 py-3">
               <div className="flex items-center gap-2">
-                <ShoppingCart className="h-4 w-4 text-[var(--accent)]" />
-                <h2 className="text-sm font-medium text-white">Carrito</h2>
+                <ShoppingCart className="h-4 w-4 text-[var(--accent-text)]" />
+                <h2 className="text-sm font-medium text-[var(--text-1)]">Carrito</h2>
                 {carrito.length > 0 && (
-                  <span className="rounded-full bg-[var(--accent-dim)] px-2 py-0.5 text-xs font-semibold text-[var(--accent)]">
+                  <span className="rounded-full bg-[var(--accent-dim)] px-2 py-0.5 text-xs font-semibold text-[var(--accent-text)]">
                     {carrito.length}
                   </span>
                 )}
               </div>
               {carrito.length > 0 && (
                 <button type="button" onClick={handleCancelarTodo} title="Esc"
-                  className="flex items-center gap-1.5 rounded-none px-2.5 py-1.5 text-xs text-white/50 transition-colors hover:bg-red-500/10 hover:text-red-400">
+                  className="flex items-center gap-1.5 rounded-none px-2.5 py-1.5 text-xs text-[var(--text-3)] transition-colors hover:bg-[var(--state-red-dim)] hover:text-[var(--state-red)]">
                   <RotateCcw className="h-3.5 w-3.5" />
                   Vaciar
                 </button>
@@ -976,17 +976,17 @@ export default function RegistroVenta() {
 
             <div className="min-h-0 flex-1 overflow-y-auto px-5 pb-4">
               {carrito.length === 0 ? (
-                <div className="flex h-full min-h-40 flex-col items-center justify-center rounded-none border border-dashed border-white/10 px-6 text-center">
-                  <ShoppingCart className="mb-3 h-8 w-8 text-white/15" />
-                  <p className="text-sm text-white/50">Todavía no agregaste productos a esta venta.</p>
-                  <p className="mt-1 text-xs text-white/35">
+                <div className="flex h-full min-h-40 flex-col items-center justify-center rounded-none border border-dashed border-[var(--border)] px-6 text-center">
+                  <ShoppingCart className="mb-3 h-8 w-8 text-[var(--text-4)]" />
+                  <p className="text-sm text-[var(--text-3)]">Todavía no agregaste productos a esta venta.</p>
+                  <p className="mt-1 text-xs text-[var(--text-4)]">
                     Escaneá un código o buscá por nombre. Con <span style={MONO}>3*código</span> cargás varias unidades.
                   </p>
                 </div>
               ) : (
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="text-[11px] uppercase tracking-[0.14em] text-white/45">
+                    <tr className="text-[11px] uppercase tracking-[0.14em] text-[var(--text-3)]">
                       <th scope="col" className={`${TH} w-10 text-center`}>#</th>
                       <th scope="col" className={`${TH} text-left`}>Producto</th>
                       <th scope="col" className={`${TH} w-36 text-center`}>Cantidad</th>
@@ -1001,14 +1001,14 @@ export default function RegistroVenta() {
                       const sub = line.precioUnitario * line.cantidad;
                       const editando = editandoCantidad === line.productoId;
                       return (
-                        <tr key={line.productoId} className="border-t border-white/5 transition-colors hover:bg-white/[0.03]">
-                          <td className="px-2 py-3.5 text-center text-xs text-white/35" style={MONO}>{idx + 1}</td>
+                        <tr key={line.productoId} className="border-t border-[var(--border)] transition-colors hover:bg-[var(--bg-subtle)]">
+                          <td className="px-2 py-3.5 text-center text-xs text-[var(--text-4)]" style={MONO}>{idx + 1}</td>
                           <td className="w-full max-w-0 px-2 py-3.5">
                             <div className="flex items-center gap-2">
                               {pesable
                                 ? <Scale className="h-4 w-4 shrink-0 text-[var(--cyan)]" aria-label="Producto pesable (kg)" />
                                 : <Package className="h-4 w-4 shrink-0 text-[var(--accent-orange)]" aria-label="Producto por unidad" />}
-                              <span className="block truncate text-base font-medium text-white first-letter:uppercase">{line.nombre}</span>
+                              <span className="block truncate text-base font-medium text-[var(--text-1)] first-letter:uppercase">{line.nombre}</span>
                             </div>
                           </td>
                           <td className="px-2 py-2 text-center">
@@ -1033,22 +1033,22 @@ export default function RegistroVenta() {
                               </div>
                             ) : (
                               <button type="button" onClick={() => setEditandoCantidad(line.productoId)} title="Editar cantidad"
-                                className="whitespace-nowrap rounded-none px-3 py-1.5 text-base text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                                className="whitespace-nowrap rounded-none px-3 py-1.5 text-base text-[var(--text-2)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
                                 style={MONO}>
                                 {line.cantidad} {unidadCorta(line)}
                               </button>
                             )}
                           </td>
-                          <td className="whitespace-nowrap px-2 py-3.5 text-right text-base tabular-nums text-white/60">
+                          <td className="whitespace-nowrap px-2 py-3.5 text-right text-base tabular-nums text-[var(--text-2)]">
                             {formatMoney(line.precioUnitario)}
                           </td>
-                          <td className="whitespace-nowrap px-2 py-3.5 text-right text-base font-semibold tabular-nums text-white">
+                          <td className="whitespace-nowrap px-2 py-3.5 text-right text-base font-semibold tabular-nums text-[var(--text-1)]">
                             {formatMoney(sub)}
                           </td>
                           <td className="px-1 py-2 text-right">
                             <button type="button" onClick={() => handleEliminar(line.productoId)}
                               title="Quitar" aria-label={`Quitar ${line.nombre}`}
-                              className="rounded-none p-2 text-white/30 transition-colors hover:bg-red-500/10 hover:text-red-400 focus-visible:text-red-400">
+                              className="rounded-none p-2 text-[var(--text-4)] transition-colors hover:bg-[var(--state-red-dim)] hover:text-[var(--state-red)] focus-visible:text-[var(--state-red)]">
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </td>
@@ -1060,7 +1060,7 @@ export default function RegistroVenta() {
               )}
             </div>
 
-            <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-white/10 px-5 py-2.5 text-xs text-white/45">
+            <div className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-[var(--border)] px-5 py-2.5 text-xs text-[var(--text-3)]">
               {ATAJOS.map(([tecla, desc]) => (
                 <span key={tecla} className="flex items-center gap-1.5">
                   <Kbd>{tecla}</Kbd>{desc}
@@ -1072,7 +1072,7 @@ export default function RegistroVenta() {
               <button type="button" onClick={() => setShowTransferencias(true)}
                 title="Transferencias pendientes"
                 aria-label="Transferencias pendientes"
-                className="relative ml-auto flex items-center gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:bg-white/[0.06] hover:text-white">
+                className="relative ml-auto flex items-center gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs font-medium text-[var(--text-2)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]">
                 <ClipboardList className="h-3.5 w-3.5" />
                 Transferencias
                 {pendientesCount != null && pendientesCount > 0 && (
@@ -1089,12 +1089,12 @@ export default function RegistroVenta() {
         <aside className={`${CARD} flex w-[440px] shrink-0 flex-col`}>
           <div className="px-4 pb-3 pt-4">
             <p className={LABEL}>Total a cobrar</p>
-            <p className="mt-1 text-3xl font-semibold leading-none tracking-tight text-[var(--accent)]" style={MONO}>
+            <p className="mt-1 text-3xl font-semibold leading-none tracking-tight text-[var(--accent-text)]" style={MONO}>
               {formatMoney(totalConIva)}
             </p>
           </div>
 
-          <div className="border-t border-white/10 px-4 py-3">
+          <div className="border-t border-[var(--border)] px-4 py-3">
             <p className={`${LABEL} mb-3`}>Forma de pago</p>
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Forma de pago">
               {[
@@ -1107,8 +1107,8 @@ export default function RegistroVenta() {
                   <button key={codigo} type="button" aria-pressed={activo} onClick={() => setFormaPago(codigo)}
                     className={`flex items-center justify-center gap-1 whitespace-nowrap rounded-none border px-1.5 py-2 text-xs font-medium transition-colors sm:px-2 sm:text-sm ${
                       activo
-                        ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent)]"
-                        : "border-[var(--border)] bg-[var(--bg-field)] text-white/60 hover:bg-white/[0.06] hover:text-white"
+                        ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent-text)]"
+                        : "border-[var(--border)] bg-[var(--bg-field)] text-[var(--text-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
                     }`}>
                     <Icono className="h-4 w-4" />
                     <span className="truncate">{texto}</span>
@@ -1119,12 +1119,12 @@ export default function RegistroVenta() {
           </div>
 
           {esEfectivo ? (
-            <div className="border-t border-white/10 px-4 py-3">
+            <div className="border-t border-[var(--border)] px-4 py-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="venta-recibido" className={`${LABEL} mb-2 block`}>Recibido</label>
                   <div className="flex h-11 items-center gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-2 transition-colors focus-within:border-[var(--accent)]">
-                    <span className="text-sm text-white/40 select-none">Gs.</span>
+                    <span className="text-sm text-[var(--text-3)] select-none">Gs.</span>
                     <input
                       id="venta-recibido"
                       type="text"
@@ -1133,11 +1133,11 @@ export default function RegistroVenta() {
                       onChange={(e) => setMontoPagado(soloDigitos(e.target.value))}
                       placeholder="0"
                       autoComplete="off"
-                      className="flex-1 min-w-0 bg-transparent text-xl font-semibold text-white outline-none placeholder:text-white/25"
+                      className="flex-1 min-w-0 bg-transparent text-xl font-semibold text-[var(--text-1)] outline-none placeholder:text-[var(--text-4)]"
                       style={MONO}
                     />
                     <button type="button" onClick={() => setMontoPagado("")} title="Borrar recibido"
-                      className="rounded-none p-1.5 text-white/30 transition-colors hover:bg-white/10 hover:text-white">
+                      className="rounded-none p-1.5 text-[var(--text-4)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]">
                       <Trash2 className="h-4 w-4" />
                     </button>
                   </div>
@@ -1147,10 +1147,10 @@ export default function RegistroVenta() {
                   <div
                     className={`flex h-11 items-center justify-end rounded-none border px-3 text-xl font-semibold ${
                       faltante > 0
-                        ? "border-amber-400/30 bg-amber-400/10 text-amber-300"
+                        ? "border-[var(--state-amber-dim)] bg-[var(--state-amber-dim)] text-[var(--state-amber)]"
                         : cambio > 0
-                          ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent)]"
-                          : "border-[var(--border)] bg-[var(--bg-field)] text-white/35"
+                          ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent-text)]"
+                          : "border-[var(--border)] bg-[var(--bg-field)] text-[var(--text-4)]"
                     }`}
                     style={MONO}>
                     {formatMoney(faltante > 0 ? faltante : cambio)}
@@ -1161,33 +1161,33 @@ export default function RegistroVenta() {
               <div className="mt-3 grid grid-cols-5 gap-2">
                 {QUICK_AMOUNTS.map((amt) => (
                   <button key={amt} type="button" onClick={() => setMontoPagado(String(amt))}
-                    className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm font-medium text-white/70 transition-colors hover:border-[var(--border-accent)] hover:text-white"
+                    className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm font-medium text-[var(--text-2)] transition-colors hover:border-[var(--border-accent)] hover:text-[var(--text-1)]"
                     style={MONO}>
                     {amt / 1000}mil
                   </button>
                 ))}
               </div>
               <button type="button" disabled={totalConIva <= 0} onClick={() => setMontoPagado(String(Math.ceil(totalConIva)))}
-                className="mt-2 flex w-full items-center justify-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] py-2 text-sm font-semibold text-[var(--accent)] transition-all hover:brightness-125 disabled:pointer-events-none disabled:opacity-40">
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] py-2 text-sm font-semibold text-[var(--accent-text)] transition-all hover:brightness-125 disabled:pointer-events-none disabled:opacity-40">
                 Monto exacto <Kbd>F6</Kbd>
               </button>
             </div>
           ) : (
-            <div className="border-t border-white/10 px-4 py-3 text-sm text-white/50">
+            <div className="border-t border-[var(--border)] px-4 py-3 text-sm text-[var(--text-3)]">
               Se registra el cobro por el total exacto de la venta:{" "}
-              <span className="text-white/80" style={MONO}>{formatMoney(totalConIva)}</span>.
+              <span className="text-[var(--text-2)]" style={MONO}>{formatMoney(totalConIva)}</span>.
             </div>
           )}
 
           {esMixto && (
-            <div className="border-t border-white/10 px-4 py-3 space-y-3">
+            <div className="border-t border-[var(--border)] px-4 py-3 space-y-3">
               {/* Único input: monto que llega por transferencia */}
               <div>
                 <label htmlFor="venta-mixto-transferencia" className={`${LABEL} mb-2 block`}>
                   Monto por transferencia
                 </label>
                 <div className="flex h-11 items-center gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-2 transition-colors focus-within:border-[var(--accent)]">
-                  <span className="text-sm text-white/40 select-none">Gs.</span>
+                  <span className="text-sm text-[var(--text-3)] select-none">Gs.</span>
                   <input
                     id="venta-mixto-transferencia"
                     type="text"
@@ -1196,14 +1196,14 @@ export default function RegistroVenta() {
                     onChange={(e) => setMontoTransferencia(soloDigitos(e.target.value))}
                     placeholder="0"
                     autoComplete="off"
-                    className="flex-1 min-w-0 bg-transparent text-xl font-semibold text-white outline-none placeholder:text-white/25"
+                    className="flex-1 min-w-0 bg-transparent text-xl font-semibold text-[var(--text-1)] outline-none placeholder:text-[var(--text-4)]"
                     style={MONO}
                   />
                   <button
                     type="button"
                     onClick={() => setMontoTransferencia("")}
                     title="Borrar monto"
-                    className="rounded-none p-1.5 text-white/30 transition-colors hover:bg-white/10 hover:text-white"
+                    className="rounded-none p-1.5 text-[var(--text-4)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -1216,8 +1216,8 @@ export default function RegistroVenta() {
                 <div
                   className={`flex h-11 items-center justify-end rounded-none border px-3 text-xl font-semibold ${
                     montoTransferenciaOk
-                      ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent)]"
-                      : "border-amber-400/30 bg-amber-400/10 text-amber-300"
+                      ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent-text)]"
+                      : "border-[var(--state-amber-dim)] bg-[var(--state-amber-dim)] text-[var(--state-amber)]"
                   }`}
                   style={MONO}
                 >
@@ -1226,14 +1226,14 @@ export default function RegistroVenta() {
               </div>
 
               {Number.isFinite(montoTransferenciaNum) && montoTransferenciaNum > totalConIva && (
-                <p className="text-xs text-amber-300">
+                <p className="text-xs text-[var(--state-amber)]">
                   El monto de transferencia excede el total ({formatMoney(totalConIva)}).
                 </p>
               )}
             </div>
           )}
 
-          <div className="mt-auto border-t border-white/10 px-4 py-3">
+          <div className="mt-auto border-t border-[var(--border)] px-4 py-3">
             <button type="button" disabled={!puedeConfirmar || confirmando} onClick={handleConfirmar}
               className="flex w-full items-center justify-center gap-2.5 rounded-none bg-[var(--accent)] py-3 text-base font-semibold text-black transition-colors hover:bg-[var(--accent-hover)] disabled:pointer-events-none disabled:opacity-40"
               style={{ boxShadow: puedeConfirmar ? "0 4px 20px var(--accent-glow)" : "none" }}>
@@ -1241,7 +1241,7 @@ export default function RegistroVenta() {
               {confirmando ? "Registrando…" : "Cobrar"}
               <Kbd tone="accent">Enter</Kbd>
             </button>
-            {ayudaCobro && <p className="mt-2 text-center text-xs text-white/40">{ayudaCobro}</p>}
+            {ayudaCobro && <p className="mt-2 text-center text-xs text-[var(--text-3)]">{ayudaCobro}</p>}
           </div>
         </aside>
       </div>
@@ -1280,8 +1280,8 @@ export default function RegistroVenta() {
           }`}>
             <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-none border ${
               avisoScan.tone === "red"
-                ? "border-red-500/30 bg-red-500/10 text-red-400"
-                : "border-amber-400/30 bg-amber-400/10 text-amber-400"
+                ? "border-red-500/30 bg-[var(--state-red-dim)] text-[var(--state-red)]"
+                : "border-[var(--state-amber-dim)] bg-[var(--state-amber-dim)] text-[var(--state-amber)]"
             }`}>
               {avisoScan.icono === "alerta"
                 ? <AlertTriangle className="h-5 w-5" aria-hidden />
@@ -1289,12 +1289,12 @@ export default function RegistroVenta() {
             </div>
             <div className="min-w-0 flex-1 space-y-1">
               <h2 className={`text-sm font-semibold ${
-                avisoScan.tone === "red" ? "text-red-400" : "text-amber-400"
+                avisoScan.tone === "red" ? "text-[var(--state-red)]" : "text-[var(--state-amber)]"
               }`}
               >
                 {avisoScan.titulo}
               </h2>
-              <p className="text-sm text-white/70">{avisoScan.texto}</p>
+              <p className="text-sm text-[var(--text-2)]">{avisoScan.texto}</p>
             </div>
           </div>
         </div>
@@ -1312,18 +1312,18 @@ export default function RegistroVenta() {
             className="w-full max-w-md rounded-none border border-red-500/40 bg-[var(--bg-panel)] p-6 shadow-2xl"
           >
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-red-500/30 bg-red-500/10 text-red-400">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-none border border-red-500/30 bg-[var(--state-red-dim)] text-[var(--state-red)]">
                 <AlertTriangle className="h-6 w-6" aria-hidden />
               </div>
               <div className="min-w-0 flex-1 space-y-1.5">
-                <h2 className="text-base font-semibold text-red-400">
+                <h2 className="text-base font-semibold text-[var(--state-red)]">
                   No hay timbrado de venta vigente
                 </h2>
-                <p className="text-sm text-white/70">
+                <p className="text-sm text-[var(--text-2)]">
                   Para registrar ventas necesitás un timbrado cuyo período de vigencia
                   cubra la fecha de hoy.
                   {" "}Creá uno nuevo en{" "}
-                  <Link to="/configuracion/comprobantes" className="font-semibold text-[var(--accent)] underline underline-offset-2 hover:opacity-80">
+                  <Link to="/configuracion/comprobantes" className="font-semibold text-[var(--accent-text)] underline underline-offset-2 hover:opacity-80">
                     Configuración → Comprobantes
                   </Link>. La pantalla se desbloquea sola cuando haya un timbrado vigente.
                 </p>
@@ -1336,23 +1336,23 @@ export default function RegistroVenta() {
       {clienteInactivo && (        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={() => setClienteInactivo(null)}>
           <div role="dialog" aria-modal="true" aria-label="Cliente inactivo"
-            className="w-full max-w-sm rounded-none border border-amber-400/30 bg-[var(--bg-panel)] p-5 shadow-2xl"
+            className="w-full max-w-sm rounded-none border border-[var(--state-amber-dim)] bg-[var(--bg-panel)] p-5 shadow-2xl"
             onClick={(e) => e.stopPropagation()}>
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-amber-400/30 bg-amber-400/10 text-amber-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-none border border-[var(--state-amber-dim)] bg-[var(--state-amber-dim)] text-[var(--state-amber)]">
                 <AlertTriangle className="h-5 w-5" aria-hidden />
               </div>
               <div className="min-w-0 flex-1 space-y-1">
-                <h2 className="text-sm font-semibold text-amber-400">Cliente inactivo</h2>
-                <p className="text-sm text-white/70">
-                  <span className="font-medium text-white">{clienteInactivo.nombre}</span> está inactivo y no puede
-                  asignarse a la venta. Reactivá el cliente desde <span className="text-white">Ventas → Clientes</span>.
+                <h2 className="text-sm font-semibold text-[var(--state-amber)]">Cliente inactivo</h2>
+                <p className="text-sm text-[var(--text-2)]">
+                  <span className="font-medium text-[var(--text-1)]">{clienteInactivo.nombre}</span> está inactivo y no puede
+                  asignarse a la venta. Reactivá el cliente desde <span className="text-[var(--text-1)]">Ventas → Clientes</span>.
                 </p>
               </div>
             </div>
             <div className="mt-4 flex justify-end">
               <button type="button" autoFocus onClick={() => setClienteInactivo(null)}
-                className="rounded-none bg-white/[0.08] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-white/[0.15]">
+                className="rounded-none bg-[var(--bg-hover)] px-4 py-2 text-sm font-medium text-[var(--text-1)] transition-colors hover:bg-[var(--bg-hover)]">
                 Entendido
               </button>
             </div>
@@ -1440,38 +1440,38 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
         role="dialog"
         aria-modal="true"
         aria-label="Transferencias pendientes"
-        className="flex max-h-[85vh] w-full max-w-4xl flex-col rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl"
+        className="flex max-h-[85vh] w-full max-w-4xl flex-col rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <ClipboardList className="h-4 w-4 text-white/50" />
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+            <ClipboardList className="h-4 w-4 text-[var(--text-3)]" />
             Transferencias pendientes
           </h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+            className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="flex-1 space-y-3 overflow-y-auto p-5">
           {cargando ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-sm text-white/50">
+            <div className="flex items-center justify-center gap-2 py-10 text-sm text-[var(--text-3)]">
               <Loader2 className="h-4 w-4 animate-spin" /> Cargando…
             </div>
           ) : error ? (
-            <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+            <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
               <AlertTriangle className="h-4 w-4 shrink-0" /> {error}
             </div>
           ) : (
             <>
               {aviso && (
-                <div className="mb-3 flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-2.5 text-sm text-[var(--accent)]">
+                <div className="mb-3 flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-2.5 text-sm text-[var(--accent-text)]">
                   <CheckCircle className="h-4 w-4 shrink-0" /> {aviso}
                 </div>
               )}
               {lista.length === 0 ? (
-                <p className="py-10 text-center text-sm text-white/50">
+                <p className="py-10 text-center text-sm text-[var(--text-3)]">
                   Sin transferencias pendientes.
                 </p>
               ) : (
@@ -1484,25 +1484,25 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
                 const difiere = Number.isFinite(totalFactura) && Math.abs(totalFactura - monto) >= 1;
                 return (
                   <div key={t.idTransferenciaVenta}
-                    className="rounded-none border border-white/10 bg-white/[0.02] px-4 py-3"
+                    className="rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] px-4 py-3"
                   >
                     <div className="flex items-center justify-between gap-3">
                       {/* Columna izquierda: identificación */}
                       <div className="min-w-0 flex-1 space-y-1">
                         <p className="flex flex-wrap items-baseline gap-x-2.5">
-                          <span className="font-medium tabular-nums text-white" style={MONO}>
+                          <span className="font-medium tabular-nums text-[var(--text-1)]" style={MONO}>
                             {t.numeroFactura || `Factura #${t.idFacturaVenta}`}
                           </span>
-                          <span className="truncate text-xs text-white/60" title={t.nombreCliente || "Sin Nombre"}>
+                          <span className="truncate text-xs text-[var(--text-2)]" title={t.nombreCliente || "Sin Nombre"}>
                             {t.nombreCliente || "Sin Nombre"}
                           </span>
                         </p>
-                        <p className="text-[11px] text-white/40">
+                        <p className="text-[11px] text-[var(--text-3)]">
                           Registrada: <span className="whitespace-nowrap">{fmtF(t.fechaCreacion)}</span>
                           {t.usuarioRegistro ? <span> · por {t.usuarioRegistro}</span> : null}
                         </p>
                         {difiere ? (
-                          <p className="flex items-center gap-1 text-[11px] text-amber-300">
+                          <p className="flex items-center gap-1 text-[11px] text-[var(--state-amber)]">
                             <AlertTriangle className="h-3 w-3 shrink-0" />
                             Total factura: {formatMoney(totalFactura)} (dif. {formatMoney(totalFactura - monto)})
                           </p>
@@ -1511,12 +1511,12 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
 
                       {/* Fila derecha: monto + acciones en una sola línea */}
                       <div className="flex shrink-0 items-center gap-3">
-                        <span className="text-base font-bold tabular-nums text-[var(--accent)]" style={MONO}>
+                        <span className="text-base font-bold tabular-nums text-[var(--accent-text)]" style={MONO}>
                           {formatMoney(monto)}
                         </span>
                         <button type="button" disabled={ocupado != null}
                           onClick={() => setDescartarId(t.idTransferenciaVenta)}
-                          className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs font-medium text-white/60 transition-colors hover:border-red-500/40 hover:text-red-300 disabled:opacity-40">
+                          className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs font-medium text-[var(--text-2)] transition-colors hover:border-red-500/40 hover:text-[var(--state-red)] disabled:opacity-40">
                           Descartar
                         </button>
                         <button type="button" disabled={ocupado != null}
@@ -1535,22 +1535,22 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
           )}
         </div>
 
-        <div className="flex shrink-0 items-center justify-between border-t border-white/10 px-5 py-3">
+        <div className="flex shrink-0 items-center justify-between border-t border-[var(--border)] px-5 py-3">
           <div className="flex items-baseline gap-3">
-            <span className="text-xs text-white/40">
+            <span className="text-xs text-[var(--text-3)]">
               {lista.length} pendiente{lista.length === 1 ? "" : "s"}
             </span>
             {lista.length > 0 && (
-              <span className="text-xs text-white/50">
+              <span className="text-xs text-[var(--text-3)]">
                 Total a recibir:{" "}
-                <span className="font-semibold tabular-nums text-[var(--accent)]" style={MONO}>
+                <span className="font-semibold tabular-nums text-[var(--accent-text)]" style={MONO}>
                   {formatMoney(totalPendiente)}
                 </span>
               </span>
             )}
           </div>
           <button type="button" onClick={onCerrar}
-            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white">
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]">
             Cerrar
           </button>
         </div>

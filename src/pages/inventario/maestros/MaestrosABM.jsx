@@ -13,7 +13,7 @@ import {
 } from "../../../api/maestrosABMApi";
 
 const inputClass =
-  "flex-1 bg-white/[0.03] border border-white/10 rounded-none px-3 py-2 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[var(--accent)]";
+  "flex-1 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-3 py-2 text-sm text-[var(--text-1)] placeholder:text-[var(--text-4)] focus:outline-none focus:border-[var(--accent)]";
 
 // Catálogo de categorías compartido entre las secciones de Categorías y Subcategorías,
 // para que al crear/editar una categoría la sección de subcategorías la vea al instante.
@@ -149,33 +149,33 @@ export function SeccionCategorias() {
         </button>
       </div>
 
-      {error && <div className="mb-3 px-3 py-2 bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded-none">{error}</div>}
+      {error && <div className="mb-3 px-3 py-2 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-xs rounded-none">{error}</div>}
 
       {cargando ? (
-        <div className="text-white/40 text-sm py-4 text-center">Cargando...</div>
+        <div className="text-[var(--text-3)] text-sm py-4 text-center">Cargando...</div>
       ) : cats.length === 0 ? (
-        <div className="text-white/30 text-sm py-4 text-center">Sin categorías</div>
+        <div className="text-[var(--text-4)] text-sm py-4 text-center">Sin categorías</div>
       ) : (
         <div className="space-y-1">
           {cats.map((c) => (
-            <div key={c.id} className="flex items-center gap-2 px-3 py-2 rounded-none hover:bg-white/5 group">
+            <div key={c.id} className="flex items-center gap-2 px-3 py-2 rounded-none hover:bg-[var(--bg-subtle)] group">
               {editId === c.id ? (
                 <>
                   <input value={editName} onChange={(e) => setEditName(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleEdit()}
-                    className="flex-1 bg-white/10 border border-white/20 rounded-none px-2 py-1 text-sm text-white focus:outline-none" autoFocus />
-                  <button onClick={handleEdit} disabled={guardando} className="p-1 text-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-40"><Check className="w-4 h-4" /></button>
-                  <button onClick={() => { setEditId(null); }} disabled={guardando} className="p-1 text-white/40 hover:text-white disabled:opacity-40"><X className="w-4 h-4" /></button>
+                    className="flex-1 bg-[var(--bg-hover)] border border-[var(--border)] rounded-none px-2 py-1 text-sm text-[var(--text-1)] focus:outline-none" autoFocus />
+                  <button onClick={handleEdit} disabled={guardando} className="p-1 text-[var(--accent-text)] hover:text-[var(--accent-text)] disabled:opacity-40"><Check className="w-4 h-4" /></button>
+                  <button onClick={() => { setEditId(null); }} disabled={guardando} className="p-1 text-[var(--text-3)] hover:text-[var(--text-1)] disabled:opacity-40"><X className="w-4 h-4" /></button>
                 </>
               ) : (
                 <>
-                  <span className="flex-1 text-sm text-white">{c.nombre}</span>
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${c.activo === false ? "bg-red-500/10 text-red-400" : "bg-[var(--accent-dim)] text-[var(--accent)]"}`}>
+                  <span className="flex-1 text-sm text-[var(--text-1)]">{c.nombre}</span>
+                  <span className={`text-xs px-2 py-0.5 rounded-full ${c.activo === false ? "bg-[var(--state-red-dim)] text-[var(--state-red)]" : "bg-[var(--accent-dim)] text-[var(--accent-text)]"}`}>
                     {c.activo === false ? "Inactivo" : "Activo"}
                   </span>
                   <div className="flex gap-1 opacity-60 focus-within:opacity-100 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => { setEditId(c.id); setEditName(c.nombre); }} disabled={guardando} className="p-1 text-white/40 hover:text-[var(--accent)] disabled:opacity-40" aria-label={`Editar ${c.nombre}`}><Pencil className="w-3.5 h-3.5" /></button>
-                    <button onClick={() => handleToggle(c)} disabled={guardando} className="p-1 text-white/40 hover:text-[var(--accent)] disabled:opacity-40" aria-label={c.activo === false ? `Activar ${c.nombre}` : `Inactivar ${c.nombre}`}>
+                    <button onClick={() => { setEditId(c.id); setEditName(c.nombre); }} disabled={guardando} className="p-1 text-[var(--text-3)] hover:text-[var(--accent-text)] disabled:opacity-40" aria-label={`Editar ${c.nombre}`}><Pencil className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => handleToggle(c)} disabled={guardando} className="p-1 text-[var(--text-3)] hover:text-[var(--accent-text)] disabled:opacity-40" aria-label={c.activo === false ? `Activar ${c.nombre}` : `Inactivar ${c.nombre}`}>
                       {c.activo === false ? <ToggleLeft className="w-3.5 h-3.5" /> : <ToggleRight className="w-3.5 h-3.5" />}
                     </button>
                   </div>
@@ -303,12 +303,12 @@ export function SeccionSubcategorias() {
   };
 
   const selectClass =
-    "bg-white/[0.03] border border-white/10 rounded-none px-3 py-2 text-sm text-white focus:outline-none focus:border-[var(--accent)] cursor-pointer";
+    "bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-3 py-2 text-sm text-[var(--text-1)] focus:outline-none focus:border-[var(--accent)] cursor-pointer";
 
   return (
     <div>
       <div className="flex items-center gap-2 mb-4">
-        <span className="text-xs text-white/50">Categoría</span>
+        <span className="text-xs text-[var(--text-3)]">Categoría</span>
         <select value={idCategoria} onChange={(e) => setIdCategoria(e.target.value)} className={selectClass}>
           {cats.map((c) => (
             <option key={c.id} value={c.id}>{c.nombre}</option>
@@ -328,33 +328,33 @@ export function SeccionSubcategorias() {
         </button>
       </div>
 
-      {error && <div className="mb-3 px-3 py-2 bg-red-500/10 border border-red-500/30 text-red-400 text-xs rounded-none">{error}</div>}
+      {error && <div className="mb-3 px-3 py-2 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-xs rounded-none">{error}</div>}
 
       {loading ? (
-        <div className="text-white/40 text-sm py-4 text-center">Cargando...</div>
+        <div className="text-[var(--text-3)] text-sm py-4 text-center">Cargando...</div>
       ) : subs.length === 0 ? (
-        <div className="text-white/30 text-sm py-4 text-center">Sin subcategorías para esta categoría</div>
+        <div className="text-[var(--text-4)] text-sm py-4 text-center">Sin subcategorías para esta categoría</div>
       ) : (
         <div className="space-y-1">
           {subs.map((s) => (
-            <div key={s.id} className="flex items-center gap-2 px-3 py-2 rounded-none hover:bg-white/5 group">
+            <div key={s.id} className="flex items-center gap-2 px-3 py-2 rounded-none hover:bg-[var(--bg-subtle)] group">
               {editId === s.id ? (
                 <>
                   <input value={editName} onChange={(e) => setEditName(e.target.value)}
                     onKeyDown={(e) => e.key === "Enter" && handleEdit()}
-                    className="flex-1 bg-white/10 border border-white/20 rounded-none px-2 py-1 text-sm text-white focus:outline-none" autoFocus />
-                  <button onClick={handleEdit} disabled={guardando} className="p-1 text-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-40"><Check className="w-4 h-4" /></button>
-                  <button onClick={() => { setEditId(null); }} disabled={guardando} className="p-1 text-white/40 hover:text-white disabled:opacity-40"><X className="w-4 h-4" /></button>
+                    className="flex-1 bg-[var(--bg-hover)] border border-[var(--border)] rounded-none px-2 py-1 text-sm text-[var(--text-1)] focus:outline-none" autoFocus />
+                  <button onClick={handleEdit} disabled={guardando} className="p-1 text-[var(--accent-text)] hover:text-[var(--accent-text)] disabled:opacity-40"><Check className="w-4 h-4" /></button>
+                  <button onClick={() => { setEditId(null); }} disabled={guardando} className="p-1 text-[var(--text-3)] hover:text-[var(--text-1)] disabled:opacity-40"><X className="w-4 h-4" /></button>
                 </>
               ) : (
                 <>
-                  <span className="flex-1 text-sm text-white">{s.nombre}</span>
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${s.activo === false ? "bg-red-500/10 text-red-400" : "bg-[var(--accent-dim)] text-[var(--accent)]"}`}>
+                  <span className="flex-1 text-sm text-[var(--text-1)]">{s.nombre}</span>
+                  <span className={`text-xs px-2 py-0.5 rounded-full ${s.activo === false ? "bg-[var(--state-red-dim)] text-[var(--state-red)]" : "bg-[var(--accent-dim)] text-[var(--accent-text)]"}`}>
                     {s.activo === false ? "Inactivo" : "Activo"}
                   </span>
                   <div className="flex gap-1 opacity-60 focus-within:opacity-100 group-hover:opacity-100 transition-opacity">
-                    <button onClick={() => { setEditId(s.id); setEditName(s.nombre); }} disabled={guardando} className="p-1 text-white/40 hover:text-[var(--accent)] disabled:opacity-40" aria-label={`Editar ${s.nombre}`}><Pencil className="w-3.5 h-3.5" /></button>
-                    <button onClick={() => handleToggle(s)} disabled={guardando} className="p-1 text-white/40 hover:text-[var(--accent)] disabled:opacity-40" aria-label={s.activo === false ? `Activar ${s.nombre}` : `Inactivar ${s.nombre}`}>
+                    <button onClick={() => { setEditId(s.id); setEditName(s.nombre); }} disabled={guardando} className="p-1 text-[var(--text-3)] hover:text-[var(--accent-text)] disabled:opacity-40" aria-label={`Editar ${s.nombre}`}><Pencil className="w-3.5 h-3.5" /></button>
+                    <button onClick={() => handleToggle(s)} disabled={guardando} className="p-1 text-[var(--text-3)] hover:text-[var(--accent-text)] disabled:opacity-40" aria-label={s.activo === false ? `Activar ${s.nombre}` : `Inactivar ${s.nombre}`}>
                       {s.activo === false ? <ToggleLeft className="w-3.5 h-3.5" /> : <ToggleRight className="w-3.5 h-3.5" />}
                     </button>
                   </div>
@@ -387,11 +387,11 @@ export function SeccionSubcategorias() {
 function AccordionSection({ titulo, defaultOpen = false, children }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border border-white/10 rounded-none overflow-hidden">
+    <div className="border border-[var(--border)] rounded-none overflow-hidden">
       <button onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-3.5 bg-white/[0.03] hover:bg-white/[0.06] transition-colors text-left">
-        <h3 className="text-white font-medium text-sm">{titulo}</h3>
-        <ChevronDown className={`w-4 h-4 text-white/40 transition-transform ${open ? "" : "-rotate-90"}`} />
+        className="w-full flex items-center justify-between px-5 py-3.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] transition-colors text-left">
+        <h3 className="text-[var(--text-1)] font-medium text-sm">{titulo}</h3>
+        <ChevronDown className={`w-4 h-4 text-[var(--text-3)] transition-transform ${open ? "" : "-rotate-90"}`} />
       </button>
       {open && <div className="p-4">{children}</div>}
     </div>

@@ -24,13 +24,13 @@ export default function NuevaListaModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-4xl h-[85vh] max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5 shrink-0">
+      <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-4xl h-[85vh] max-h-[90vh] overflow-hidden shadow-2xl flex flex-col">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)] shrink-0">
           <div>
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-[var(--text-1)]">
               Nueva lista de conteo
             </h2>
-            <p className="text-xs text-white/50 mt-0.5">
+            <p className="text-xs text-[var(--text-3)] mt-0.5">
               Buscá productos, elegí motivo y generá la lista.
             </p>
           </div>
@@ -38,7 +38,7 @@ export default function NuevaListaModal({
             type="button"
             onClick={onCerrar}
             disabled={disabled}
-            className="p-1 text-white/40 hover:text-white transition-colors disabled:opacity-30 disabled:pointer-events-none"
+            className="p-1 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors disabled:opacity-30 disabled:pointer-events-none"
             aria-label="Cerrar"
           >
             <X className="w-5 h-5" />

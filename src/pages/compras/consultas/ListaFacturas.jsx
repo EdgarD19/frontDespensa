@@ -24,9 +24,9 @@ const money = (n) => {
 const soloDigitos = (valor) => String(valor ?? "").replace(/\D/g, "");
 
 // Barra de filtros: una sola fila con controles de la misma altura.
-const FILTRO_LABEL = "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40";
+const FILTRO_LABEL = "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]";
 const FILTRO_FIELD =
-  "mt-1 h-10 w-full bg-white/[0.03] border border-white/10 rounded-none px-2 text-sm text-white outline-none focus:border-[var(--accent)] transition-colors";
+  "mt-1 h-10 w-full bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2 text-sm text-[var(--text-1)] outline-none focus:border-[var(--accent)] transition-colors";
 
 // El total autoritativo es el que devuelve el back (suma exacta de líneas).
 // Solo si falta se recalcula con la fórmula espejo; así no aparecen diferencias
@@ -68,12 +68,12 @@ const fmtFechaHora = (iso) => {
 const formaPagoBadge = (c) => {
   const label = formaPagoLabel(c);
   const cls = c === "CONTADO"
-    ? "bg-emerald-500/10 text-emerald-300"
+    ? "bg-[var(--state-emerald-dim)] text-[var(--state-emerald)]"
     : c === "TRANSFERENCIA"
-      ? "bg-sky-500/15 text-sky-300"
+      ? "bg-[var(--state-sky-dim)] text-[var(--state-sky)]"
       : c === "CREDITO"
-        ? "bg-amber-500/15 text-amber-400"
-        : "bg-white/10 text-white/60";
+        ? "bg-[var(--state-amber-dim)] text-[var(--state-amber)]"
+        : "bg-[var(--bg-hover)] text-[var(--text-2)]";
   return <span className={`text-xs px-2 py-0.5 rounded-full whitespace-nowrap ${cls}`}>{label}</span>;
 };
 
@@ -88,13 +88,13 @@ const estadoFactura = (f) => {
   // (Vigentes / Anuladas).
   if (esAnulada(f)) {
     return (
-      <span className="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-red-500/15 text-red-400">
+      <span className="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-red-500/15 text-[var(--state-red)]">
         Anulada
       </span>
     );
   }
   return (
-    <span className="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-[var(--accent-dim)] text-[var(--accent)]">
+    <span className="text-xs px-2 py-0.5 rounded-full whitespace-nowrap bg-[var(--accent-dim)] text-[var(--accent-text)]">
       Vigente
     </span>
   );
@@ -297,7 +297,7 @@ export default function ListaFacturas() {
           <button
             type="button"
             onClick={limpiarFiltros}
-            className="ml-auto inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none border border-[var(--accent)]/50 bg-[var(--accent)]/10 px-3 text-sm font-medium text-[var(--accent)] transition-colors hover:border-[var(--accent)]/80 hover:bg-[var(--accent)]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="ml-auto inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none border border-[var(--accent)]/50 bg-[var(--accent)]/10 px-3 text-sm font-medium text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]/80 hover:bg-[var(--accent)]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           >
             <X size={14} aria-hidden="true" />
             Limpiar
@@ -306,13 +306,13 @@ export default function ListaFacturas() {
       </div>
 
       {rangoInvertido && (
-        <div className="rounded-none border border-amber-500/30 bg-amber-500/10 text-amber-300 text-sm px-4 py-3">
+        <div className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] text-[var(--state-amber)] text-sm px-4 py-3">
           La fecha “Desde” es posterior a “Hasta”: no se muestran facturas. Corregí el rango para ver resultados.
         </div>
       )}
 
       {error && (
-        <div className="rounded-none border border-red-500/30 bg-red-500/10 text-red-400 text-sm px-4 py-3">{error}</div>
+        <div className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] text-[var(--state-red)] text-sm px-4 py-3">{error}</div>
       )}
 
       {/* Tabla */}
@@ -332,14 +332,14 @@ export default function ListaFacturas() {
             </thead>
             <tbody>
               {loading && Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+                <tr key={i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                   {Array.from({ length: columns }).map((_, j) => (
-                    <td key={j} className="px-4 py-3"><div className="h-4 bg-white/10 rounded-none animate-pulse w-3/4" /></td>
+                    <td key={j} className="px-4 py-3"><div className="h-4 bg-[var(--bg-hover)] rounded-none animate-pulse w-3/4" /></td>
                   ))}
                 </tr>
               ))}
               {!loading && paginadas.length === 0 && (
-                <tr><td colSpan={columns} className="px-4 py-10 text-center text-white/40">
+                <tr><td colSpan={columns} className="px-4 py-10 text-center text-[var(--text-3)]">
                   <p className="text-sm">
                     {hayFiltros ? "Ninguna factura coincide con los filtros." : "Todavía no hay compras registradas."}
                   </p>
@@ -347,7 +347,7 @@ export default function ListaFacturas() {
                     <button
                       type="button"
                       onClick={limpiarFiltros}
-                      className="mt-2 text-sm font-medium text-[var(--accent)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+                      className="mt-2 text-sm font-medium text-[var(--accent-text)] underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                     >
                       Limpiar filtros
                     </button>
@@ -357,18 +357,18 @@ export default function ListaFacturas() {
               {!loading && paginadas.map((f) => {
                 const cancelada = esAnulada(f);
                 return (
-                  <tr key={f.idFactura} className={`border-b border-white/10 last:border-0 hover:bg-white/[0.04] transition-colors ${cancelada ? "opacity-60" : ""}`}>
-                    <td className="px-4 py-3 text-white/70 whitespace-nowrap">{fmtFechaHora(f.fechaCreacion)}</td>
-                    <td className="px-4 py-3 text-white">{nombreProv(f)}</td>
-                    <td className="px-4 py-3 text-white/70 whitespace-nowrap">{f.numeroFactura || "—"}</td>
+                  <tr key={f.idFactura} className={`border-b border-[var(--border)] last:border-0 hover:bg-[var(--bg-hover)] transition-colors ${cancelada ? "opacity-60" : ""}`}>
+                    <td className="px-4 py-3 text-[var(--text-2)] whitespace-nowrap">{fmtFechaHora(f.fechaCreacion)}</td>
+                    <td className="px-4 py-3 text-[var(--text-1)]">{nombreProv(f)}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)] whitespace-nowrap">{f.numeroFactura || "—"}</td>
                     <td className="px-4 py-3">{formaPagoBadge(f.condicionPago)}</td>
                     <td className="px-4 py-3">{estadoFactura(f)}</td>
-                    <td className="px-4 py-3 text-white font-medium text-right whitespace-nowrap">{money(totalFactura(f))}</td>
+                    <td className="px-4 py-3 text-[var(--text-1)] font-medium text-right whitespace-nowrap">{money(totalFactura(f))}</td>
                     <td className="px-4 py-3 text-right">
                       <button
                         type="button"
                         onClick={() => verDetalle(f)}
-                        className="p-1.5 rounded-none text-white/40 hover:text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors"
+                        className="p-1.5 rounded-none text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--accent)]/10 transition-colors"
                         title="Ver detalle" aria-label="Ver detalle"
                       >
                         <Eye size={16} />
@@ -399,13 +399,13 @@ export default function ListaFacturas() {
   );
 }
 
-const TH = "sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-white/10 px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]";
+const TH = "sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-[var(--border)] px-4 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-text)]";
 
 function Dato({ titulo, children }) {
   return (
     <div>
-      <dt className="text-xs text-white/50">{titulo}</dt>
-      <dd className="mt-1 text-sm font-medium text-white">{children}</dd>
+      <dt className="text-xs text-[var(--text-3)]">{titulo}</dt>
+      <dd className="mt-1 text-sm font-medium text-[var(--text-1)]">{children}</dd>
     </div>
   );
 }
@@ -415,7 +415,7 @@ function TasaBadge({ tasa }) {
   return (
     <span
       className={`inline-flex min-w-14 justify-center rounded-none px-2 py-0.5 text-xs font-medium ${
-        t ? "bg-white/10 text-white/90" : "border border-white/20 text-white/70"
+        t ? "bg-[var(--bg-hover)] text-[var(--text-2)]" : "border border-[var(--border)] text-[var(--text-2)]"
       }`}
     >
       {t ? `${t}%` : "Exenta"}
@@ -476,20 +476,20 @@ function DetalleFactura({ factura, cargando = false, onClose, proveedoresMap, ge
         role="dialog"
         aria-modal="true"
         aria-labelledby="factura-detalle-titulo"
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[var(--bg-panel)] shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl"
       >
         {/* Cabecera */}
         <header className="flex items-start justify-between gap-4 px-6 pt-6">
-          <h2 id="factura-detalle-titulo" className="text-lg font-semibold text-white">
+          <h2 id="factura-detalle-titulo" className="text-lg font-semibold text-[var(--text-1)]">
             Factura {factura.numeroFactura || "—"}
           </h2>
           <div className="flex items-center gap-3">
-            <p className="rounded-none border border-white/15 bg-white/5 px-2.5 py-1 text-sm font-medium text-white/80">{nombreProvDet(factura) || "Proveedor desconocido"}</p>
+            <p className="rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-sm font-medium text-[var(--text-2)]">{nombreProvDet(factura) || "Proveedor desconocido"}</p>
             <button
               type="button"
               onClick={onClose}
               aria-label="Cerrar"
-              className="-mr-2 -mt-1 rounded-none p-2 text-white/50 transition hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
+              className="-mr-2 -mt-1 rounded-none p-2 text-[var(--text-3)] transition hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]/60"
             >
               <X size={20} />
             </button>
@@ -505,11 +505,11 @@ function DetalleFactura({ factura, cargando = false, onClose, proveedoresMap, ge
         {/* Ítems: solo esta zona scrollea, cabecera y pie quedan fijos */}
         <section className="flex min-h-0 flex-1 flex-col px-6 pb-5">
           <div className="mb-2 flex items-baseline justify-between">
-            <h3 className="text-sm font-medium text-white">Productos ({detalles.length})</h3>
-            <p className="text-xs text-white/50">Montos con IVA incluido</p>
+            <h3 className="text-sm font-medium text-[var(--text-1)]">Productos ({detalles.length})</h3>
+            <p className="text-xs text-[var(--text-3)]">Montos con IVA incluido</p>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-auto border border-white/10 bg-[var(--bg-panel)]">
+          <div className="min-h-0 flex-1 overflow-auto border border-[var(--border)] bg-[var(--bg-panel)]">
             <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr>
@@ -521,30 +521,30 @@ function DetalleFactura({ factura, cargando = false, onClose, proveedoresMap, ge
                   <th scope="col" className={`${TH} text-right`}>Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[var(--border)]">
                 {cargando && detalles.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-6 text-center text-white/30">
-                      <span className="inline-block h-4 w-16 bg-white/10 rounded-none animate-pulse align-middle mr-2" />
+                    <td colSpan={6} className="px-4 py-6 text-center text-[var(--text-4)]">
+                      <span className="inline-block h-4 w-16 bg-[var(--bg-hover)] rounded-none animate-pulse align-middle mr-2" />
                       Cargando productos…
                     </td>
                   </tr>
                 )}
                 {!cargando && detalles.length === 0 && (
-                  <tr><td colSpan={6} className="px-4 py-6 text-center text-white/30">Sin productos.</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-6 text-center text-[var(--text-4)]">Sin productos.</td></tr>
                 )}
                 {detalles.map((d) => (
-                  <tr key={d.idDetalle ?? `${d.idProducto}-${d.nombreProducto}`} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 font-medium text-white">{d.nombreProducto || `Producto #${d.idProducto}`}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/80">{fmtCant(d.cantidad)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/80">{money(d.precioUnitario)}</td>
+                  <tr key={d.idDetalle ?? `${d.idProducto}-${d.nombreProducto}`} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 font-medium text-[var(--text-1)]">{d.nombreProducto || `Producto #${d.idProducto}`}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">{fmtCant(d.cantidad)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">{money(d.precioUnitario)}</td>
                     <td className="px-4 py-3 text-center">
                       <TasaBadge tasa={Number(d.tasaIva)} />
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/80">
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">
                       {Number(d.tasaIva) ? money(ivaLineaDetalle(d)) : "—"}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-white">
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-[var(--text-1)]">
                       {money(d?.total != null && Number.isFinite(Number(d.total))
                         ? Number(d.total)
                         : totalLineaCompra(d?.precioUnitario, d?.cantidad, d?.tasaIva))}
@@ -557,28 +557,28 @@ function DetalleFactura({ factura, cargando = false, onClose, proveedoresMap, ge
         </section>
 
         {/* Liquidación de IVA + Total factura */}
-        <footer className="border-t border-white/10 bg-white/[0.02] px-6 py-4">
+        <footer className="border-t border-[var(--border)] bg-[var(--bg-subtle)] px-6 py-4">
           <div className="flex items-center justify-between gap-6">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm">
-              <span className="border border-white/15 bg-white/5 px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/80">Liquidación IVA</span>
+              <span className="border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[var(--text-2)]">Liquidación IVA</span>
               {iva5Mostrar > 0 && (
-                <span className="text-white/70">
-                  <span className="text-white/40">5%: </span>{money(iva5Mostrar)}
+                <span className="text-[var(--text-2)]">
+                  <span className="text-[var(--text-3)]">5%: </span>{money(iva5Mostrar)}
                 </span>
               )}
               {iva10Mostrar > 0 && (
-                <span className="text-white/70">
-                  <span className="text-white/40">10%: </span>{money(iva10Mostrar)}
+                <span className="text-[var(--text-2)]">
+                  <span className="text-[var(--text-3)]">10%: </span>{money(iva10Mostrar)}
                 </span>
               )}
-              <span className="text-white/90 font-semibold">
-                <span className="text-white/40">Total IVA: </span>{money(ivaTotalMostrar)}
+              <span className="text-[var(--text-2)] font-semibold">
+                <span className="text-[var(--text-3)]">Total IVA: </span>{money(ivaTotalMostrar)}
               </span>
             </div>
 
             <div className="shrink-0 text-right">
-              <p className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/50">Total factura</p>
-              <p className="text-xl font-semibold tabular-nums text-[var(--accent)]">{money(totalFactura(factura))}</p>
+              <p className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Total factura</p>
+              <p className="text-xl font-semibold tabular-nums text-[var(--accent-text)]">{money(totalFactura(factura))}</p>
             </div>
           </div>
         </footer>

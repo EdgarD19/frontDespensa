@@ -114,11 +114,11 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
         {/* Columna izquierda: buscar producto + lista de resultados */}
         <section className="w-[40%] min-w-0 flex flex-col gap-3 min-h-0">
           <label className="block space-y-1.5 shrink-0">
-            <span className="text-xs font-medium text-white/70">
+            <span className="text-xs font-medium text-[var(--text-2)]">
               Buscar producto para agregar
             </span>
             <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[var(--text-3)]" />
               <input
                 type="search"
                 value={search}
@@ -131,14 +131,14 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                 }}
                 disabled={bloqueado}
                 placeholder="Escanear código de barras o buscar por nombre…"
-                className="w-full rounded-none border border-white/10 bg-[var(--bg-panel)] pl-10 pr-12 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20 outline-none disabled:opacity-50"
+                className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-panel)] pl-10 pr-12 py-2.5 text-sm text-[var(--text-1)] placeholder:text-[var(--text-4)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20 outline-none disabled:opacity-50"
               />
               {search && !bloqueado ? (
                 <button
                   type="button"
                   onClick={() => setSearch("")}
                   disabled={bloqueado}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-white/40 hover:text-white transition-colors disabled:opacity-50"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors disabled:opacity-50"
                   title="Limpiar búsqueda"
                   aria-label="Limpiar búsqueda"
                 >
@@ -149,7 +149,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                   type="button"
                   onClick={() => buscarPorCodigo(search)}
                   disabled={bloqueado}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-white/40 hover:text-white transition-colors disabled:opacity-50"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors disabled:opacity-50"
                   title="Buscar por código de barras"
                 >
                   <Barcode size={16} />
@@ -159,15 +159,15 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
           </label>
 
           {codigoNoEncontrado ? (
-            <p className="shrink-0 text-xs text-red-400">
+            <p className="shrink-0 text-xs text-[var(--state-red)]">
               No se encontró el código "{codigoNoEncontrado}".
             </p>
           ) : null}
 
           <div className="flex-1 min-h-0 flex flex-col rounded-none border border-[var(--border)] bg-[var(--bg-field)] overflow-hidden">
-            <div className="px-3 py-2 border-b border-white/10 flex items-center gap-2 shrink-0">
-              <h3 className="text-sm font-semibold text-white">Productos</h3>
-              <span className="ml-auto text-xs text-white/40 tabular-nums">
+            <div className="px-3 py-2 border-b border-[var(--border)] flex items-center gap-2 shrink-0">
+              <h3 className="text-sm font-semibold text-[var(--text-1)]">Productos</h3>
+              <span className="ml-auto text-xs text-[var(--text-3)] tabular-nums">
                 {visibles.length} disponible{visibles.length !== 1 ? "s" : ""}
               </span>
               {categoria && visibles.length > 0 ? (
@@ -175,15 +175,15 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                   type="button"
                   onClick={seleccionarTodos}
                   disabled={bloqueado}
-                  className="text-xs font-medium text-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-40 transition-colors"
+                  className="text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)] disabled:opacity-40 transition-colors"
                 >
                   Seleccionar todos
                 </button>
               ) : null}
             </div>
-            <ul className="flex-1 min-h-0 overflow-y-auto divide-y divide-[#1e1e24]">
+            <ul className="flex-1 min-h-0 overflow-y-auto divide-y divide-[var(--border)]">
               {visibles.length === 0 ? (
-                <li className="px-4 py-3 text-sm text-white/40">
+                <li className="px-4 py-3 text-sm text-[var(--text-3)]">
                   {q
                     ? "Sin resultados para esa búsqueda."
                     : categoria
@@ -197,17 +197,17 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                       type="button"
                       onClick={() => toggleProducto(p)}
                       disabled={bloqueado}
-                      className="w-full text-left px-3 py-2.5 flex items-center gap-2 hover:bg-[#13131a] transition-colors disabled:opacity-60"
+                      className="w-full text-left px-3 py-2.5 flex items-center gap-2 hover:bg-[var(--bg-hover)] transition-colors disabled:opacity-60"
                     >
-                      <span className="flex-1 min-w-0 font-medium text-white text-sm truncate">
+                      <span className="flex-1 min-w-0 font-medium text-[var(--text-1)] text-sm truncate">
                         {p.nombre}
                       </span>
                       {p.unitAbbreviation || p.unidadMedida ? (
-                        <span className="text-xs text-white/40 whitespace-nowrap">
+                        <span className="text-xs text-[var(--text-3)] whitespace-nowrap">
                           {p.unitAbbreviation || p.unidadMedida}
                         </span>
                       ) : null}
-                      <span className="text-xs font-semibold text-[var(--accent)] tabular-nums whitespace-nowrap">
+                      <span className="text-xs font-semibold text-[var(--accent-text)] tabular-nums whitespace-nowrap">
                         {fmtCantidad(stockCantidad(p))}
                       </span>
                     </button>
@@ -222,14 +222,14 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
         <section className="flex-1 min-w-0 flex flex-col gap-4 min-h-0">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 shrink-0">
           <label className="block space-y-1.5">
-            <span className="text-xs font-medium text-white/70">
+            <span className="text-xs font-medium text-[var(--text-2)]">
               Filtrar por categoría
             </span>
             <select
               value={categoria}
               onChange={(e) => setCategoria(e.target.value)}
               disabled={bloqueado}
-              className="w-full rounded-none border border-white/10 bg-[var(--bg-panel)] px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/25 outline-none disabled:opacity-50"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-panel)] px-3 py-2.5 text-sm text-[var(--text-1)] placeholder:text-[var(--text-4)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/25 outline-none disabled:opacity-50"
             >
               <option value="">Todas las categorías</option>
               {categorias.map((c) => (
@@ -241,7 +241,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
           </label>
 
           <label className="block space-y-1.5">
-            <span className="text-xs font-medium text-white/70">Motivo</span>
+            <span className="text-xs font-medium text-[var(--text-2)]">Motivo</span>
             <select
               value={motivo}
               onChange={(e) => {
@@ -249,7 +249,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                 setMotivoError(false);
               }}
               disabled={bloqueado}
-              className="w-full rounded-none border border-white/10 bg-[var(--bg-panel)] px-3 py-2.5 text-sm text-white focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20 outline-none disabled:opacity-50"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-panel)] px-3 py-2.5 text-sm text-[var(--text-1)] focus:border-[var(--accent)] focus:ring-1 focus:ring-[var(--accent)]/20 outline-none disabled:opacity-50"
             >
               <option value="">Seleccionar motivo…</option>
               <option value="ROBO">Robo</option>
@@ -260,7 +260,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
               <option value="OTROS">Otros</option>
             </select>
             {motivoError && (
-              <span className="mt-1 block text-xs text-red-400">
+              <span className="mt-1 block text-xs text-[var(--state-red)]">
                 Seleccioná un motivo para la lista.
               </span>
             )}
@@ -268,11 +268,11 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
           </div>
 
           <div className="flex-1 min-h-0 flex flex-col">
-            <label className="block text-xs font-medium text-white/70 mb-1.5 uppercase tracking-wider">
+            <label className="block text-xs font-medium text-[var(--text-2)] mb-1.5 uppercase tracking-wider">
               Productos seleccionados
             </label>
             {seleccion.length > 0 ? (
-              <div className="flex-1 min-h-0 overflow-hidden rounded-none border border-white/10 bg-[var(--bg-panel)]">
+              <div className="flex-1 min-h-0 overflow-hidden rounded-none border border-[var(--border)] bg-[var(--bg-panel)]">
                 <div className="h-full max-h-full overflow-y-auto">
                   <table className="w-full text-sm">
                     <thead>
@@ -287,15 +287,15 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                       {seleccion.map((p) => (
                         <tr
                           key={p.id}
-                          className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]"
+                          className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]"
                         >
-                          <td className="px-4 py-3 text-white">
+                          <td className="px-4 py-3 text-[var(--text-1)]">
                             {p.nombre || `Producto #${p.id}`}
                           </td>
-                          <td className="px-4 py-3 text-center text-white/50">
+                          <td className="px-4 py-3 text-center text-[var(--text-3)]">
                             {p.unitAbbreviation || p.unidadMedida || "—"}
                           </td>
-                          <td className="px-4 py-3 text-right text-[var(--accent)] font-semibold tabular-nums">
+                          <td className="px-4 py-3 text-right text-[var(--accent-text)] font-semibold tabular-nums">
                             {Number.isFinite(Number(p.stockActual))
                               ? fmtCantidad(stockCantidad(p))
                               : "—"}
@@ -305,7 +305,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                               type="button"
                               onClick={() => toggleProducto(p)}
                               disabled={bloqueado}
-                              className="p-1 text-white/40 hover:text-red-400 transition-colors disabled:opacity-50"
+                              className="p-1 text-[var(--text-3)] hover:text-[var(--state-red)] transition-colors disabled:opacity-50"
                               title="Quitar"
                             >
                               <Trash2 className="w-4 h-4" />
@@ -318,7 +318,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
                 </div>
               </div>
             ) : (
-              <div className="flex-1 rounded-none border border-dashed border-white/10 px-4 py-6 text-center text-sm text-white/40">
+              <div className="flex-1 rounded-none border border-dashed border-[var(--border)] px-4 py-6 text-center text-sm text-[var(--text-3)]">
                 Todavía no agregaste productos a esta lista.
               </div>
             )}
@@ -327,7 +327,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
       </div>
 
       <div className="flex items-center justify-between gap-3 pt-1 shrink-0">
-        <span className="text-sm text-white/40">
+        <span className="text-sm text-[var(--text-3)]">
           {seleccion.length > 0
             ? `${seleccion.length} producto${seleccion.length !== 1 ? "s" : ""}`
             : "Ningún producto seleccionado"}
@@ -337,7 +337,7 @@ export default function AjusteStock({ productos, categorias, disabled, onGenerar
             type="button"
             disabled={bloqueado || seleccion.length === 0}
             onClick={limpiar}
-            className="rounded-none border border-white/10 bg-[var(--bg-panel)] px-4 py-2.5 text-sm font-medium text-[#b0b0c0] hover:bg-[#1a1a22] hover:text-white disabled:opacity-40 transition-colors"
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-panel)] px-4 py-2.5 text-sm font-medium text-[var(--text-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] disabled:opacity-40 transition-colors"
           >
             Limpiar
           </button>

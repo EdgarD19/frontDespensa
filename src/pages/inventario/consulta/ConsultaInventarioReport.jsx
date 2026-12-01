@@ -4,10 +4,10 @@ import Pagination from "../../../components/ui/Pagination";
 import { fmtCantidad } from "../../../utils/cantidad";
 
 const estadoStockConfig = {
-  normal: { label: "Normal", cls: "bg-[var(--accent-dim)] text-[var(--accent)]" },
-  bajo: { label: "Bajo", cls: "bg-amber-500/10 text-amber-400" },
-  sin: { label: "Sin stock", cls: "bg-red-500/10 text-red-400" },
-  desconocido: { label: "Desconocido", cls: "bg-white/10 text-white/40" },
+  normal: { label: "Normal", cls: "bg-[var(--accent-dim)] text-[var(--accent-text)]" },
+  bajo: { label: "Bajo", cls: "bg-[var(--state-amber-dim)] text-[var(--state-amber)]" },
+  sin: { label: "Sin stock", cls: "bg-[var(--state-red-dim)] text-[var(--state-red)]" },
+  desconocido: { label: "Desconocido", cls: "bg-[var(--bg-hover)] text-[var(--text-3)]" },
 };
 
 export default function ConsultaInventarioReport({
@@ -38,10 +38,10 @@ export default function ConsultaInventarioReport({
           <tbody>
             {loading && (
               Array.from({ length: 6 }).map((_, i) => (
-                <tr key={i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+                <tr key={i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                   {Array.from({ length: 6 }).map((_, j) => (
                     <td key={j} className="px-4 py-3">
-                      <div className="h-4 bg-white/10 rounded-none animate-pulse w-3/4" />
+                      <div className="h-4 bg-[var(--bg-hover)] rounded-none animate-pulse w-3/4" />
                     </td>
                   ))}
                 </tr>
@@ -50,7 +50,7 @@ export default function ConsultaInventarioReport({
 
             {!loading && count === 0 && (
               <tr>
-                <td colSpan={6} className="px-4 py-8 text-center text-white/30">
+                <td colSpan={6} className="px-4 py-8 text-center text-[var(--text-4)]">
                   No hay productos que coincidan con los filtros.
                 </td>
               </tr>
@@ -72,27 +72,27 @@ export default function ConsultaInventarioReport({
                 return (
                   <tr
                     key={p.id}
-                    className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]"
+                    className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]"
                   >
-                    <td className="px-4 py-3 text-white/40 font-mono text-xs">
+                    <td className="px-4 py-3 text-[var(--text-3)] font-mono text-xs">
                       {p.codigoBarras || "—"}
                     </td>
                     <td className="px-4 py-3">
-                      <p className="text-white font-medium truncate max-w-[14rem]" title={p.nombre}>
+                      <p className="text-[var(--text-1)] font-medium truncate max-w-[14rem]" title={p.nombre}>
                         {p.nombre}
                       </p>
                     </td>
                     <td className="px-4 py-3">
                       {p.categoria ? (
-                        <span className="inline-flex rounded-full bg-white/5 px-2.5 py-1 text-xs font-medium text-white/70 ring-1 ring-inset ring-white/10">
+                        <span className="inline-flex rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-2)] ring-1 ring-inset ring-[var(--border)]">
                           {p.categoria}
                         </span>
                       ) : (
-                        <span className="text-white/30">—</span>
+                        <span className="text-[var(--text-4)]">—</span>
                       )}
                     </td>
-                    <td className="px-4 py-3 text-white/70">{p.unidadMedida || "—"}</td>
-                    <td className="px-4 py-3 text-right text-white/80 tabular-nums">
+                    <td className="px-4 py-3 text-[var(--text-2)]">{p.unidadMedida || "—"}</td>
+                    <td className="px-4 py-3 text-right text-[var(--text-2)] tabular-nums">
                       {stockText}
                     </td>
                     <td className="px-4 py-3">

@@ -20,7 +20,7 @@ function formatPrecioVenta(p) {
 }
 
 const iconBtn =
-  "flex h-8 w-8 items-center justify-center rounded-none text-white/40 transition-colors";
+  "flex h-8 w-8 items-center justify-center rounded-none text-[var(--text-3)] transition-colors";
 
 /* ───────────── Componente principal ───────────── */
 
@@ -85,10 +85,10 @@ export default function ProductList({
           <tbody>
             {loading &&
               Array.from({ length: 5 }).map((_, i) => (
-                <tr key={i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+                <tr key={i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                   {Array.from({ length: 7 }).map((_, j) => (
                     <td key={j} className="px-4 py-3">
-                      <div className="h-4 w-3/4 animate-pulse rounded-none bg-white/10" />
+                      <div className="h-4 w-3/4 animate-pulse rounded-none bg-[var(--bg-hover)]" />
                     </td>
                   ))}
                 </tr>
@@ -97,8 +97,8 @@ export default function ProductList({
             {!loading && products.length === 0 && (
               <tr>
                 <td colSpan={7} className="px-4 py-12 text-center">
-                  <p className="text-white/60">No se encontraron productos.</p>
-                  <p className="mt-1 text-xs text-white/30">
+                  <p className="text-[var(--text-2)]">No se encontraron productos.</p>
+                  <p className="mt-1 text-xs text-[var(--text-4)]">
                     {search
                       ? "Probá con otro nombre o limpiá la búsqueda."
                       : "Agregá el primero con “Nuevo producto”."}
@@ -116,15 +116,15 @@ export default function ProductList({
                   <tr
                     key={p.id}
                     onClick={() => onSeleccionar?.(p)}
-                    className={`cursor-pointer border-b border-white/10 transition-colors
-                      last:border-0 hover:bg-white/[0.04] ${!activo ? "opacity-60" : ""}`}
+                    className={`cursor-pointer border-b border-[var(--border)] transition-colors
+                      last:border-0 hover:bg-[var(--bg-hover)] ${!activo ? "opacity-60" : ""}`}
                   >
-                    <td className="px-4 py-3 font-mono text-xs text-white/40">
+                    <td className="px-4 py-3 font-mono text-xs text-[var(--text-3)]">
                       {p.codigoBarras || "—"}
                     </td>
 
                     <td
-                      className="max-w-[14rem] truncate px-4 py-3 font-medium capitalize text-white"
+                      className="max-w-[14rem] truncate px-4 py-3 font-medium capitalize text-[var(--text-1)]"
                       title={p.nombre}
                     >
                       {p.nombre}
@@ -132,24 +132,24 @@ export default function ProductList({
 
                     <td className="px-4 py-3">
                       {p.categoria ? (
-                        <span className="inline-flex rounded-full bg-white/5 px-2.5 py-1 text-xs font-medium text-white/70 ring-1 ring-inset ring-white/10">
+                        <span className="inline-flex rounded-full bg-[var(--bg-subtle)] px-2.5 py-1 text-xs font-medium text-[var(--text-2)] ring-1 ring-inset ring-[var(--border)]">
                           {p.categoria}
                         </span>
                       ) : (
-                        <span className="text-white/30">—</span>
+                        <span className="text-[var(--text-4)]">—</span>
                       )}
                     </td>
 
-                    <td className="px-4 py-3 text-white/70">{p.unidadMedida || "—"}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)]">{p.unidadMedida || "—"}</td>
 
                     <td className="px-4 py-3 text-right tabular-nums">
                       {sinPrecioVenta ? (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-medium text-amber-300 ring-1 ring-inset ring-amber-500/20">
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--state-amber-dim)] px-2.5 py-1 text-xs font-medium text-[var(--state-amber)] ring-1 ring-inset ring-amber-500/20">
                           <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
                           Sin precio
                         </span>
                       ) : (
-                        <span className="font-semibold text-zinc-100">
+                        <span className="font-semibold text-[var(--text-1)]">
                           {formatPrecioVenta(p)}
                         </span>
                       )}
@@ -159,8 +159,8 @@ export default function ProductList({
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
                           activo
-                            ? "bg-[var(--accent-dim)] text-[var(--accent)]"
-                            : "bg-red-500/10 text-red-400"
+                            ? "bg-[var(--accent-dim)] text-[var(--accent-text)]"
+                            : "bg-[var(--state-red-dim)] text-[var(--state-red)]"
                         }`}
                       >
                         <span
@@ -181,7 +181,7 @@ export default function ProductList({
                             e.stopPropagation();
                             onSeleccionar?.(p);
                           }}
-                          className={`${iconBtn} hover:bg-sky-500/10 hover:text-sky-400`}
+                          className={`${iconBtn} hover:bg-[var(--state-sky-dim)] hover:text-[var(--state-sky)]`}
                           title="Editar producto"
                           aria-label="Editar producto"
                         >
@@ -195,8 +195,8 @@ export default function ProductList({
                             e.stopPropagation();
                             onPrecio?.(p);
                           }}
-                          className={`${iconBtn} hover:bg-[var(--accent-dim)] hover:text-[var(--accent)] ${
-                            sinPrecioVenta ? "!text-amber-400" : ""
+                          className={`${iconBtn} hover:bg-[var(--accent-dim)] hover:text-[var(--accent-text)] ${
+                            sinPrecioVenta ? "!text-[var(--state-amber)]" : ""
                           }`}
                           title={sinPrecioVenta ? "Definir precio de venta" : "Actualizar precio de venta"}
                           aria-label="Actualizar precio de venta"
@@ -213,8 +213,8 @@ export default function ProductList({
                           }}
                           className={`${iconBtn} ${
                             activo
-                              ? "hover:bg-red-500/10 hover:text-red-400"
-                              : "hover:bg-[var(--accent-dim)] hover:text-[var(--accent)]"
+                              ? "hover:bg-[var(--state-red-dim)] hover:text-[var(--state-red)]"
+                              : "hover:bg-[var(--accent-dim)] hover:text-[var(--accent-text)]"
                           }`}
                           title={activo ? "Desactivar producto" : "Activar producto"}
                           aria-label={activo ? "Desactivar producto" : "Activar producto"}

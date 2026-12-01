@@ -167,7 +167,7 @@ export default function ClientesABM() {
       <PageHeader backTo="/ventas" title="Agenda de clientes" />
 
             {error && (
-                <div className="mb-4 px-4 bg-red-500/10 border border-red-500/30 text-red-400 text-sm rounded-none py-3">
+                <div className="mb-4 px-4 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-sm rounded-none py-3">
                     {error}
                 </div>
             )}
@@ -200,33 +200,33 @@ export default function ClientesABM() {
             {/* Modal confirmar toggle activo/inactivo */}
             {toggleModal && (
                 <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-                    <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-md overflow-hidden shadow-2xl">
-                        <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
+                    <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-md overflow-hidden shadow-2xl">
+                        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
                             <div>
-                                <h2 className="text-lg font-semibold text-white">
+                                <h2 className="text-lg font-semibold text-[var(--text-1)]">
                                     {toggleModal.activo ? "Inactivar Cliente" : "Activar Cliente"}
                                 </h2>
-                                <p className="text-xs text-white/50 mt-0.5">
+                                <p className="text-xs text-[var(--text-3)] mt-0.5">
                                     {toggleModal.nombre}
                                 </p>
                             </div>
                             <button
                                 onClick={() => setToggleModal(null)}
-                                className="p-1 text-white/40 hover:text-white transition-colors"
+                                className="p-1 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
                             >
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
 
                         <div className="p-6 space-y-4">
-                            <p className="text-sm text-[#b0b0c0]">
+                            <p className="text-sm text-[var(--text-2)]">
                                 ¿{toggleModal.activo ? "Inactivar" : "Activar"} a <strong>{toggleModal.nombre}</strong>?
                             </p>
                             <div className="flex items-center justify-end gap-3 pt-1">
                                 <button
                                     type="button"
                                     onClick={() => setToggleModal(null)}
-                                    className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                                    className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
                                 >
                                     Cancelar
                                 </button>

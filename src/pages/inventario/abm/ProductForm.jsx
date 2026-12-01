@@ -3,14 +3,14 @@ import CantidadInput from "../../../components/ui/CantidadInput";
 import { unidadAdmiteDecimales } from "../../../utils/cantidad";
 
 const inputClass =
-  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-white placeholder:text-white/30 focus:border-[var(--accent)] outline-none transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-[var(--text-1)] placeholder:text-[var(--text-4)] focus:border-[var(--accent)] outline-none transition-colors";
 
 const selectClass =
-  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-white focus:border-[var(--accent)] outline-none cursor-pointer transition-colors";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-[var(--text-1)] focus:border-[var(--accent)] outline-none cursor-pointer transition-colors";
 
 const labelClass = "block space-y-0.5";
 
-const labelText = "text-[11px] text-white/50";
+const labelText = "text-[11px] text-[var(--text-3)]";
 
 /** Solo Kilogramo es "venta por peso"; Litro y Unidad se venden por unidad. */
 function esUnidadDePeso(unidad) {
@@ -90,15 +90,15 @@ export default function ProductForm({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-      <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-2xl flex flex-col shadow-2xl">
+      <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-2xl flex flex-col shadow-2xl">
 
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/10 shrink-0">
-          <h2 className="text-sm font-semibold text-white">
+        <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)] shrink-0">
+          <h2 className="text-sm font-semibold text-[var(--text-1)]">
             {isEditing ? "Editar Producto" : "Nuevo Producto"}
           </h2>
           <button type="button" onClick={onClose} disabled={guardando}
-            className="p-1 rounded-none text-white/40 hover:text-white hover:bg-[#1a1f2e] transition-colors disabled:opacity-40 disabled:pointer-events-none">
+            className="p-1 rounded-none text-[var(--text-3)] hover:text-[var(--text-1)] hover:bg-[var(--bg-hover)] transition-colors disabled:opacity-40 disabled:pointer-events-none">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -126,7 +126,7 @@ export default function ProductForm({
 
             <label className={labelClass}>
               <span className={labelText}>
-                Nombre <span className="text-red-400">*</span>
+                Nombre <span className="text-[var(--state-red)]">*</span>
               </span>
               <input
                 type="text"
@@ -213,7 +213,7 @@ export default function ProductForm({
 
                     className="accent-[var(--accent)]"
                   />
-                  <span className="text-xs text-white/70">Si</span>
+                  <span className="text-xs text-[var(--text-2)]">Si</span>
                 </label>
                 <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
@@ -225,7 +225,7 @@ export default function ProductForm({
 
                     className="accent-[var(--accent)]"
                   />
-                  <span className="text-xs text-white/70">No</span>
+                  <span className="text-xs text-[var(--text-2)]">No</span>
                 </label>
               </div>
             </div>
@@ -259,7 +259,7 @@ export default function ProductForm({
 
             <label className={labelClass}>
               <span className={labelText}>
-                Unidad de medida <span className="text-red-400">*</span>
+                Unidad de medida <span className="text-[var(--state-red)]">*</span>
               </span>
               <select
                 name="idUnidad"
@@ -284,7 +284,7 @@ export default function ProductForm({
           {/* Botones */}
           <div className="flex gap-2 pt-1">
             <button type="button" onClick={onClose} disabled={guardando}
-              className="flex-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm text-white/70 hover:text-white transition-colors disabled:cursor-not-allowed disabled:opacity-40">
+              className="flex-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm text-[var(--text-2)] hover:text-[var(--text-1)] transition-colors disabled:cursor-not-allowed disabled:opacity-40">
               Cancelar
             </button>
             <button type="submit" disabled={guardando || loading}

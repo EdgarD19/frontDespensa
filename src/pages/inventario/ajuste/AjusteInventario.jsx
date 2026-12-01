@@ -332,15 +332,15 @@ export default function AjusteInventario() {
   if (!puedeRegistrar) {
     return (
       <div className="max-w-xl mx-auto py-12 px-4 text-center space-y-3">
-        <ClipboardList className="w-10 h-10 text-white/40 mx-auto" aria-hidden />
-        <h1 className="text-lg font-semibold text-white">
+        <ClipboardList className="w-10 h-10 text-[var(--text-3)] mx-auto" aria-hidden />
+        <h1 className="text-lg font-semibold text-[var(--text-1)]">
           Ajuste de Stock
         </h1>
-        <p className="text-sm text-white/50">
+        <p className="text-sm text-[var(--text-3)]">
           No tenés permisos para acceder a los movimientos de stock. Solo
           usuarios con rol{" "}
-          <span className="text-white/70">ADMIN</span> o{" "}
-          <span className="text-white/70">ENCARGADO_INVENTARIO</span> pueden
+          <span className="text-[var(--text-2)]">ADMIN</span> o{" "}
+          <span className="text-[var(--text-2)]">ENCARGADO_INVENTARIO</span> pueden
           utilizar este módulo.
         </p>
       </div>
@@ -349,14 +349,14 @@ export default function AjusteInventario() {
 
   return (
     <div className="max-w-5xl mx-auto pb-10">
-      <div className="rounded-none border border-white/10 bg-[var(--bg-panel)] overflow-hidden">
+      <div className="rounded-none border border-[var(--border)] bg-[var(--bg-panel)] overflow-hidden">
         <header className="px-5 sm:px-6 pt-5 pb-4 flex items-center gap-3 flex-wrap">
-          <Link to="/inventario" className="p-2 rounded-none hover:bg-white/10 text-white/50 transition-colors" aria-label="Volver">
+          <Link to="/inventario" className="p-2 rounded-none hover:bg-[var(--bg-hover)] text-[var(--text-3)] transition-colors" aria-label="Volver">
             <ArrowLeft size={18} />
           </Link>
           <div className="flex-1 min-w-0 flex items-center justify-between flex-wrap gap-3">
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight flex items-center gap-2">
-              <ArrowLeftRight className="w-5 h-5 text-[var(--accent)]" />
+            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-1)] tracking-tight flex items-center gap-2">
+              <ArrowLeftRight className="w-5 h-5 text-[var(--accent-text)]" />
               Ajuste de Stock
             </h1>
           <button
@@ -375,7 +375,7 @@ export default function AjusteInventario() {
           {error ? (
             <div
               role="alert"
-              className="rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+              className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]"
             >
               {error}
             </div>
@@ -384,7 +384,7 @@ export default function AjusteInventario() {
           {rangoFechasInvalido ? (
             <div
               role="alert"
-              className="rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+              className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] px-4 py-3 text-sm text-[var(--state-amber)]"
             >
               La fecha "Desde" no puede ser posterior a la fecha "Hasta".
             </div>
@@ -393,7 +393,7 @@ export default function AjusteInventario() {
           {aviso ? (
             <div
               role="status"
-              className="rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-200"
+              className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] px-4 py-3 text-sm text-[var(--state-amber)]"
             >
               {aviso}
             </div>

@@ -39,20 +39,20 @@ export default function Sidebar() {
   return (
     <aside
       style={{ width: collapsed ? "92px" : "220px" }}
-      className="sticky top-0 h-screen overflow-hidden flex-shrink-0 flex flex-col bg-white/[0.03] text-white/50 border-r border-white/10 transition-all duration-300 ease-in-out"
+      className="sticky top-0 h-screen overflow-hidden flex-shrink-0 flex flex-col bg-[var(--bg-subtle)] text-[var(--text-3)] border-r border-[var(--border)] transition-all duration-300 ease-in-out"
     >
       {/* Logo */}
-      <div className="h-16 flex items-center border-b border-white/10 flex-shrink-0 px-4 overflow-hidden">
+      <div className="h-16 flex items-center border-b border-[var(--border)] flex-shrink-0 px-4 overflow-hidden">
         <div className="flex items-center gap-3 min-w-0">
           <div className="w-9 h-9 rounded-none bg-[var(--accent)]/10 border border-[var(--accent)]/20 flex items-center justify-center flex-shrink-0">
-            <Store className="w-5 h-5 text-[var(--accent)]" />
+            <Store className="w-5 h-5 text-[var(--accent-text)]" />
           </div>
           {!collapsed && (
             <div className="overflow-hidden min-w-0">
-              <p className="text-sm font-semibold text-white whitespace-nowrap leading-tight">
+              <p className="text-sm font-semibold text-[var(--text-1)] whitespace-nowrap leading-tight">
                 Despensa
               </p>
-              <p className="text-[10px] text-white/30 whitespace-nowrap leading-tight">
+              <p className="text-[10px] text-[var(--text-3)] whitespace-nowrap leading-tight">
                 Panel de control
               </p>
             </div>
@@ -63,7 +63,7 @@ export default function Sidebar() {
       {/* Nav: siempre visible, sin scroll */}
       <nav className="flex flex-col gap-2 p-3 flex-1">
         {!collapsed && (
-          <p className="text-[10px] font-semibold text-white/30 uppercase tracking-widest px-3 mb-1">
+          <p className="text-[10px] font-semibold text-[var(--text-3)] uppercase tracking-widest px-3 mb-1">
             Menu
           </p>
         )}
@@ -87,8 +87,8 @@ export default function Sidebar() {
                     ? "justify-center px-0 py-4"
                     : "gap-3.5 px-3 py-3",
                   active
-                    ? "bg-[var(--accent)]/10 text-[var(--accent)]"
-                    : "text-white/40 hover:bg-[#15151a] hover:text-[#b0b0c0]",
+                    ? "bg-[var(--accent)]/10 text-[var(--accent-text)]"
+                    : "text-[var(--text-3)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-2)]",
                 ].join(" ");
               }}
             >
@@ -105,22 +105,32 @@ export default function Sidebar() {
         })}
       </nav>
 
-      {/* Pie: modo claro/oscuro + collapse */}
-      <div className="p-3 border-t border-white/10 flex-shrink-0 flex items-stretch gap-2">
+      {/* Pie: modo claro/oscuro encima de colapsar */}
+      <div className="p-3 border-t border-[var(--border)] flex-shrink-0 flex flex-col gap-1.5">
         <button
           onClick={() => setTema(tema === "dark" ? "light" : "dark")}
           title={tema === "dark" ? "Modo claro" : "Modo oscuro"}
           aria-label={tema === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-          className="w-14 flex items-center justify-center rounded-none text-white/50 hover:bg-[#15151a] hover:text-white transition-all duration-200 overflow-hidden py-3"
+          className={[
+            "flex items-center rounded-none text-[var(--text-3)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] transition-all duration-200 overflow-hidden",
+            collapsed ? "justify-center px-0 py-2.5" : "gap-3.5 px-3 py-2.5",
+          ].join(" ")}
         >
-          {tema === "dark" ? <Sun className="w-5 h-5 flex-shrink-0" /> : <Moon className="w-5 h-5 flex-shrink-0" />}
+          {tema === "dark"
+            ? <Sun className="w-5 h-5 flex-shrink-0" />
+            : <Moon className="w-5 h-5 flex-shrink-0" />}
+          {!collapsed && (
+            <span className="text-[15px] font-medium whitespace-nowrap">
+              {tema === "dark" ? "Modo claro" : "Modo oscuro"}
+            </span>
+          )}
         </button>
         <button
           onClick={() => setCollapsed(!collapsed)}
           title={collapsed ? "Expandir" : "Colapsar"}
           aria-label={collapsed ? "Expandir menú" : "Colapsar menú"}
           className={[
-            "flex-1 flex items-center rounded-none text-white/50 hover:bg-[#15151a] hover:text-white transition-all duration-200 overflow-hidden",
+            "flex items-center rounded-none text-[var(--text-3)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] transition-all duration-200 overflow-hidden",
             collapsed ? "justify-center px-0 py-4" : "gap-3.5 px-3 py-3",
           ].join(" ")}
         >

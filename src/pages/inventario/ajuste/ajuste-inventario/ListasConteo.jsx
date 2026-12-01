@@ -41,10 +41,10 @@ function EstadoBadge({ estado }) {
     <span
       className={`inline-flex text-xs px-2 py-0.5 rounded-full font-medium ${
         confirmado
-          ? "bg-[var(--accent)]/10 text-[var(--accent)]"
+          ? "bg-[var(--accent)]/10 text-[var(--accent-text)]"
           : desactivada
-            ? "bg-[#5a5a6e]/10 text-[#8a8a9a]"
-            : "bg-yellow-500/10 text-yellow-400"
+            ? "bg-[#5a5a6e]/10 text-[var(--text-2)]"
+            : "bg-[var(--state-amber-dim)] text-[var(--state-amber)]"
       }`}
     >
       {confirmado ? "Confirmado" : desactivada ? "Desactivado" : "Borrador"}
@@ -108,7 +108,7 @@ export default function ListasConteo({
 
   if (total === 0) {
     return (
-      <div className="rounded-none border border-dashed border-white/10 bg-[var(--bg-panel)]/50 p-10 text-center text-sm text-white/40">
+      <div className="rounded-none border border-dashed border-[var(--border)] bg-[var(--bg-panel)]/50 p-10 text-center text-sm text-[var(--text-3)]">
         Aún no generaste listas de conteo. Usá el botón "Nueva lista" para
         crear la primera.
       </div>
@@ -117,18 +117,18 @@ export default function ListasConteo({
 
   return (
     <div className={TABLE_SHELL}>
-      <div className="px-5 py-4 border-b border-white/10">
+      <div className="px-5 py-4 border-b border-[var(--border)]">
         <div className="flex items-center gap-3 flex-wrap">
-          <ClipboardList className="w-5 h-5 text-[var(--accent)] shrink-0" aria-hidden />
-          <h2 className="text-base font-semibold text-white">Listas Generadas</h2>
-          <span className="ml-auto text-xs text-white/40 tabular-nums whitespace-nowrap">
+          <ClipboardList className="w-5 h-5 text-[var(--accent-text)] shrink-0" aria-hidden />
+          <h2 className="text-base font-semibold text-[var(--text-1)]">Listas Generadas</h2>
+          <span className="ml-auto text-xs text-[var(--text-3)] tabular-nums whitespace-nowrap">
             {total} lista{total !== 1 ? "s" : ""}
           </span>
         </div>
 
         <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-3">
           <label className="block space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-white/40">
+            <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-3)]">
               Estado
             </span>
             <select
@@ -137,7 +137,7 @@ export default function ListasConteo({
                 onFiltroEstadoChange?.(e.target.value);
                 setCurrentPage(0);
               }}
-              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-1)] focus:border-[var(--accent)] outline-none transition-colors"
             >
               <option value="">Todos</option>
               <option value="BORRADOR">Borradores</option>
@@ -147,7 +147,7 @@ export default function ListasConteo({
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-white/40">
+            <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-3)]">
               Motivo
             </span>
             <select
@@ -156,7 +156,7 @@ export default function ListasConteo({
                 onFiltroMotivoChange?.(e.target.value);
                 setCurrentPage(0);
               }}
-              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-1)] focus:border-[var(--accent)] outline-none transition-colors"
             >
               <option value="">Todos</option>
               {Object.entries(MOTIVO_LABELS).map(([code, label]) => (
@@ -168,7 +168,7 @@ export default function ListasConteo({
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-white/40">
+            <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-3)]">
               Desde
             </span>
             <input
@@ -178,12 +178,12 @@ export default function ListasConteo({
                 onFechaDesdeChange?.(e.target.value);
                 setCurrentPage(0);
               }}
-              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-1)] focus:border-[var(--accent)] outline-none transition-colors"
             />
           </label>
 
           <label className="block space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-white/40">
+            <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-3)]">
               Hasta
             </span>
             <input
@@ -193,13 +193,13 @@ export default function ListasConteo({
                 onFechaHastaChange?.(e.target.value);
                 setCurrentPage(0);
               }}
-              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-white focus:border-[var(--accent)] outline-none transition-colors"
+              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-1)] focus:border-[var(--accent)] outline-none transition-colors"
             />
           </label>
         </div>
 
         {rangoFechasInvalido ? (
-          <p role="alert" className="mt-3 text-xs text-amber-300">
+          <p role="alert" className="mt-3 text-xs text-[var(--state-amber)]">
             La fecha "Desde" no puede ser posterior a la fecha "Hasta".
           </p>
         ) : null}
@@ -214,7 +214,7 @@ export default function ListasConteo({
               onFechaHastaChange?.("");
               setCurrentPage(0);
             }}
-            className="mt-3 text-xs font-medium text-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+            className="mt-3 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)] transition-colors"
           >
             Limpiar filtros
           </button>
@@ -222,7 +222,7 @@ export default function ListasConteo({
       </div>
 
       {verPdf ? (
-        <div className="px-5 py-6 bg-white/[0.03]">
+        <div className="px-5 py-6 bg-[var(--bg-subtle)]">
           <PlanillaConteo
             sesion={verPdf}
             modo={verPdf.estado === "CONFIRMADO" ? "informe" : "conteo"}
@@ -245,7 +245,7 @@ export default function ListasConteo({
               <tbody>
                 {totalItems === 0 ? (
                   <tr>
-                    <td colSpan={5} className="px-4 py-8 text-center text-sm text-white/40">
+                    <td colSpan={5} className="px-4 py-8 text-center text-sm text-[var(--text-3)]">
                       {rangoFechasInvalido
                         ? "Corregí el rango de fechas para ver las listas."
                         : filtrosActivos
@@ -259,14 +259,14 @@ export default function ListasConteo({
                   const aplicado = s.estado === "CONFIRMADO";
                   const desactivada = s.estado === "DESACTIVADO";
                   return (
-                  <tr key={s.id} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 font-semibold text-white tabular-nums">
+                  <tr key={s.id} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 font-semibold text-[var(--text-1)] tabular-nums">
                       #{s.id}
                     </td>
-                    <td className="px-4 py-3 text-white/70 whitespace-nowrap">
+                    <td className="px-4 py-3 text-[var(--text-2)] whitespace-nowrap">
                       {fmtFechaHora(s.fechaHora)}
                     </td>
-                    <td className="px-4 py-3 text-white">
+                    <td className="px-4 py-3 text-[var(--text-1)]">
                       {nombreMotivo(s.motivo)}
                     </td>
                     <td className="px-4 py-3">
@@ -277,7 +277,7 @@ export default function ListasConteo({
                         <button
                           type="button"
                           onClick={() => setVerPdfId(s.id)}
-                          className="p-1.5 rounded-none text-white/40 hover:text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors"
+                          className="p-1.5 rounded-none text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--accent)]/10 transition-colors"
                           title="Planilla / PDF"
                           aria-label="Ver e imprimir la planilla de la lista"
                         >
@@ -287,7 +287,7 @@ export default function ListasConteo({
                           type="button"
                           onClick={() => setCargarId(s.id)}
                           disabled={desactivada}
-                          className="p-1.5 rounded-none text-white/40 hover:text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors disabled:opacity-25 disabled:pointer-events-none"
+                          className="p-1.5 rounded-none text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--accent)]/10 transition-colors disabled:opacity-25 disabled:pointer-events-none"
                           title={
                             aplicado
                               ? "Ver carga de stock"
@@ -303,7 +303,7 @@ export default function ListasConteo({
                           type="button"
                           onClick={() => setConfirmarId(s.id)}
                           disabled={aplicado || desactivada || !listo}
-                          className="p-1.5 rounded-none text-white/40 hover:text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors disabled:opacity-25 disabled:pointer-events-none"
+                          className="p-1.5 rounded-none text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--accent)]/10 transition-colors disabled:opacity-25 disabled:pointer-events-none"
                           title={
                             desactivada
                               ? "Lista desactivada"
@@ -319,7 +319,7 @@ export default function ListasConteo({
                           type="button"
                           onClick={() => setDesactivarId(s.id)}
                           disabled={aplicado || desactivada || desactivandoId === s.id}
-                          className="p-1.5 rounded-none text-white/40 hover:text-red-400 hover:bg-red-500/10 transition-colors disabled:opacity-25 disabled:pointer-events-none"
+                          className="p-1.5 rounded-none text-[var(--text-3)] hover:text-[var(--state-red)] hover:bg-[var(--state-red-dim)] transition-colors disabled:opacity-25 disabled:pointer-events-none"
                           title={
                             aplicado
                               ? "Un ajuste aplicado (confirmado) no se puede desactivar"
@@ -348,7 +348,7 @@ export default function ListasConteo({
               onPageChange={setCurrentPage}
               pageSize={ITEMS_PER_PAGE}
               totalItems={totalItems}
-              className="px-5 py-4 border-t border-white/10"
+              className="px-5 py-4 border-t border-[var(--border)]"
             />
           )}
         </>
@@ -357,13 +357,13 @@ export default function ListasConteo({
       {/* Modal: cargar stock físico (solo producto + stock a cargar) */}
       {cargar && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
+          <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-2xl max-h-[85vh] overflow-y-auto shadow-2xl">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
               <div>
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-[var(--text-1)]">
                   Cargar Stock Físico — Lista #{cargar.id}
                 </h2>
-                <p className="text-xs text-white/50 mt-0.5">
+                <p className="text-xs text-[var(--text-3)] mt-0.5">
                   {cargar.descripcion}
                   {cargar.motivo ? ` • ${cargar.motivo}` : ""}
                   {" • "}
@@ -372,7 +372,7 @@ export default function ListasConteo({
               </div>
               <button
                 onClick={() => setCargarId(null)}
-                className="p-1 text-white/40 hover:text-white transition-colors"
+                className="p-1 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -388,13 +388,13 @@ export default function ListasConteo({
                 </thead>
                 <tbody>
                   {cargar.items.map((it) => (
-                    <tr key={it.idProducto} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+                    <tr key={it.idProducto} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                       <td className="px-4 py-3 min-w-[12rem]">
-                        <span className="font-medium text-white block truncate">
+                        <span className="font-medium text-[var(--text-1)] block truncate">
                           {it.nombre}
                         </span>
                         {it.unidadMedida ? (
-                          <span className="text-xs text-white/40">
+                          <span className="text-xs text-[var(--text-3)]">
                             {it.unidadMedida}
                           </span>
                         ) : null}
@@ -421,7 +421,7 @@ export default function ListasConteo({
               </table>
 
               <div className="flex items-center justify-between pt-1">
-                <span className="text-sm text-white/40">
+                <span className="text-sm text-[var(--text-3)]">
                   {cargar.items.filter((it) => String(it.stockFisico ?? "").trim() !== "").length} de {cargar.items.length} producto{cargar.items.length !== 1 ? "s" : ""} cargado{cargar.items.length !== 1 ? "s" : ""}
                 </span>
                 <button
@@ -440,13 +440,13 @@ export default function ListasConteo({
       {/* Modal: resumen y confirmación del ajuste */}
       {confirmar && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
+          <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-3xl max-h-[85vh] overflow-y-auto shadow-2xl">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
               <div>
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-[var(--text-1)]">
                   Confirmar Ajuste — Lista #{confirmar.id}
                 </h2>
-                <p className="text-xs text-white/50 mt-0.5">
+                <p className="text-xs text-[var(--text-3)] mt-0.5">
                   {confirmar.descripcion}
                   {confirmar.motivo ? ` • ${confirmar.motivo}` : ""}
                   {" • "}
@@ -455,7 +455,7 @@ export default function ListasConteo({
               </div>
               <button
                 onClick={() => setConfirmarId(null)}
-                className="p-1 text-white/40 hover:text-white transition-colors"
+                className="p-1 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -465,7 +465,7 @@ export default function ListasConteo({
               {error && (
                 <div
                   role="alert"
-                  className="rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200"
+                  className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]"
                 >
                   {error}
                 </div>
@@ -488,28 +488,28 @@ export default function ListasConteo({
                         const diffValida = Number.isFinite(diff);
                         const diffCls =
                           !diffValida
-                            ? "text-[#6e6e80]"
+                            ? "text-[var(--text-2)]"
                             : diff > 0
-                              ? "text-[var(--accent)]"
+                              ? "text-[var(--accent-text)]"
                               : diff < 0
-                                ? "text-red-400"
-                                : "text-[#6e6e80]";
+                                ? "text-[var(--state-red)]"
+                                : "text-[var(--text-2)]";
                         return (
-                          <tr key={it.idProducto} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+                          <tr key={it.idProducto} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                             <td className="px-4 py-3 min-w-[12rem]">
-                              <span className="font-medium text-white block truncate">
+                              <span className="font-medium text-[var(--text-1)] block truncate">
                                 {it.nombre}
                               </span>
                               {it.unidadMedida ? (
-                                <span className="text-xs text-white/40">
+                                <span className="text-xs text-[var(--text-3)]">
                                   {it.unidadMedida}
                                 </span>
                               ) : null}
                             </td>
-                            <td className="px-4 py-3 text-right tabular-nums text-white whitespace-nowrap">
+                            <td className="px-4 py-3 text-right tabular-nums text-[var(--text-1)] whitespace-nowrap">
                               {fmtCantidad(it.stockSistema)}
                             </td>
-                            <td className="px-4 py-3 text-right tabular-nums text-white whitespace-nowrap">
+                            <td className="px-4 py-3 text-right tabular-nums text-[var(--text-1)] whitespace-nowrap">
                               {fmtCantidad(parseConteo(it.stockFisico))}
                             </td>
                             <td
@@ -532,7 +532,7 @@ export default function ListasConteo({
               <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
                 {confirmar.estado === "CONFIRMADO" ? (
                   <>
-                    <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
+                    <span className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent-text)]">
                       Lista aplicada.
                     </span>
                     <button
@@ -545,7 +545,7 @@ export default function ListasConteo({
                   </>
                 ) : (
                   <>
-                    <span className="text-sm text-white/40">
+                    <span className="text-sm text-[var(--text-3)]">
                       Al confirmar, el stock se actualiza al conteo físico.
                     </span>
                     <button
@@ -567,34 +567,34 @@ export default function ListasConteo({
     {/* Modal: confirmar desactivación de una lista pendiente */}
       {desactivar && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[var(--bg-panel)] border border-white/10 rounded-none w-full max-w-md overflow-hidden shadow-2xl">
-            <div className="flex items-center justify-between px-6 py-4 border-b border-white/5">
+          <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-md overflow-hidden shadow-2xl">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--border)]">
               <div>
-                <h2 className="text-lg font-semibold text-white">
+                <h2 className="text-lg font-semibold text-[var(--text-1)]">
                   Desactivar Lista #{desactivar.id}
                 </h2>
-                <p className="text-xs text-white/50 mt-0.5">
+                <p className="text-xs text-[var(--text-3)] mt-0.5">
                   {desactivar.descripcion}
                   {desactivar.motivo ? ` • ${desactivar.motivo}` : ""}• {fmtFechaHora(desactivar.fechaHora)}
                 </p>
               </div>
               <button
                 onClick={() => setDesactivarId(null)}
-                className="p-1 text-white/40 hover:text-white transition-colors"
+                className="p-1 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="p-6 space-y-4">
-              <p className="text-sm text-[#b0b0c0]">
+              <p className="text-sm text-[var(--text-2)]">
                 ¿Desactivar esta lista pendiente? No se aplicará al stock.
               </p>
               <div className="flex items-center justify-end gap-3 pt-1 flex-wrap">
                 <button
                   type="button"
                   onClick={() => setDesactivarId(null)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--bg-panel)] hover:bg-[#1a1a22] text-[#b0b0c0] font-medium rounded-none transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 bg-[var(--bg-panel)] hover:bg-[var(--bg-hover)] text-[var(--text-2)] font-medium rounded-none transition-colors"
                 >
                   Cancelar
                 </button>

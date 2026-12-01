@@ -7,11 +7,11 @@ import { getSesion, resumenSesion, getHistorialCierres } from "./mock";
 function KpiCard({ icon: Icon, label, value, tone = "" }) {
   return (
     <div className={`${CARD} p-4`}>
-      <div className="flex items-center gap-2 text-white/50">
+      <div className="flex items-center gap-2 text-[var(--text-3)]">
         <Icon className="h-4 w-4" aria-hidden />
         <span className="text-[11px] font-medium uppercase tracking-[0.14em]">{label}</span>
       </div>
-      <p className={`mt-2 text-xl font-semibold tabular-nums ${tone || "text-white"}`}>{value}</p>
+      <p className={`mt-2 text-xl font-semibold tabular-nums ${tone || "text-[var(--text-1)]"}`}>{value}</p>
     </div>
   );
 }
@@ -41,20 +41,20 @@ export default function DashboardFinanciero() {
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
             <KpiCard icon={Wallet} label="Efectivo esperado" value={formatMoney(resumen.esperado)} />
             <KpiCard icon={Wallet} label="Monto inicial" value={formatMoney(resumen.sesion.montoInicial)} />
-            <KpiCard icon={ArrowUpCircle} label="Ingresos del día" value={formatMoney(resumen.ingresos)} tone="text-[var(--accent)]" />
-            <KpiCard icon={ArrowDownCircle} label="Egresos del día" value={formatMoney(resumen.egresos)} tone="text-red-400" />
+            <KpiCard icon={ArrowUpCircle} label="Ingresos del día" value={formatMoney(resumen.ingresos)} tone="text-[var(--accent-text)]" />
+            <KpiCard icon={ArrowDownCircle} label="Egresos del día" value={formatMoney(resumen.egresos)} tone="text-[var(--state-red)]" />
           </div>
 
-          <div className={`${CARD} space-y-1 p-4 text-xs text-white/40`}>
+          <div className={`${CARD} space-y-1 p-4 text-xs text-[var(--text-3)]`}>
             Caja abierta el {fmtHora(resumen.sesion.fechaApertura)} · {resumen.movimientos.length} movimiento{resumen.movimientos.length === 1 ? "" : "s"} registrado{resumen.movimientos.length === 1 ? "" : "s"}.
           </div>
         </>
       ) : (
         <div className={`${CARD} flex flex-col items-center gap-2 p-8 text-center`}>
-          <Inbox className="h-8 w-8 text-white/30" aria-hidden />
-          <p className="text-sm text-white/60">No hay caja abierta.</p>
-          <p className="text-xs text-white/40">
-            Abrí la caja en <span className="text-white/70">Apertura y Cierre</span> para ver el resumen financiero del día.
+          <Inbox className="h-8 w-8 text-[var(--text-4)]" aria-hidden />
+          <p className="text-sm text-[var(--text-2)]">No hay caja abierta.</p>
+          <p className="text-xs text-[var(--text-3)]">
+            Abrí la caja en <span className="text-[var(--text-2)]">Apertura y Cierre</span> para ver el resumen financiero del día.
           </p>
         </div>
       )}
@@ -75,20 +75,20 @@ export default function DashboardFinanciero() {
           <tbody>
             {historial.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-white/40">
+                <td colSpan={7} className="px-4 py-8 text-center text-[var(--text-3)]">
                   Sin cierres registrados todavía.
                 </td>
               </tr>
             ) : (
               historial.map((h, idx) => (
-                <tr key={`${h.fechaCierre}-${idx}`} className="border-b border-white/10 last:border-0 transition-colors hover:bg-white/[0.02]">
-                  <td className="px-4 py-3 tabular-nums text-white/60">{fmtFecha(h.fecha)} · {fmtHora(h.fechaCierre)}</td>
+                <tr key={`${h.fechaCierre}-${idx}`} className="border-b border-[var(--border)] last:border-0 transition-colors hover:bg-[var(--bg-subtle)]">
+                  <td className="px-4 py-3 tabular-nums text-[var(--text-2)]">{fmtFecha(h.fecha)} · {fmtHora(h.fechaCierre)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{formatMoney(h.montoInicial)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-[var(--accent)]">{formatMoney(h.ingresos)}</td>
-                  <td className="px-4 py-3 text-right tabular-nums text-red-400">{formatMoney(h.egresos)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums text-[var(--accent-text)]">{formatMoney(h.ingresos)}</td>
+                  <td className="px-4 py-3 text-right tabular-nums text-[var(--state-red)]">{formatMoney(h.egresos)}</td>
                   <td className="px-4 py-3 text-right tabular-nums">{formatMoney(h.esperado)}</td>
-                  <td className="px-4 py-3 text-right font-medium tabular-nums text-white">{formatMoney(h.contado)}</td>
-                  <td className={`px-4 py-3 text-right font-medium tabular-nums ${h.diferencia === 0 ? "text-white/50" : h.diferencia < 0 ? "text-red-400" : "text-amber-400"}`}>
+                  <td className="px-4 py-3 text-right font-medium tabular-nums text-[var(--text-1)]">{formatMoney(h.contado)}</td>
+                  <td className={`px-4 py-3 text-right font-medium tabular-nums ${h.diferencia === 0 ? "text-[var(--text-3)]" : h.diferencia < 0 ? "text-[var(--state-red)]" : "text-[var(--state-amber)]"}`}>
                     {h.diferencia === 0 ? "—" : formatMoney(h.diferencia)}
                   </td>
                 </tr>

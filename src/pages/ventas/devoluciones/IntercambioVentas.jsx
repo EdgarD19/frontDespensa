@@ -37,10 +37,10 @@ const claveMotivo = (m) => String(m || "").toUpperCase().trim();
 function motivoBadge(m) {
   const k = claveMotivo(m);
   const cls =
-    k === "DEFECTUOSO" ? "bg-red-500/15 text-red-400"
-    : k === "MERMA" ? "bg-amber-500/15 text-amber-400"
-    : k === "OTROS" ? "bg-sky-500/15 text-sky-400"
-    : "bg-white/10 text-white/70";
+    k === "DEFECTUOSO" ? "bg-red-500/15 text-[var(--state-red)]"
+    : k === "MERMA" ? "bg-[var(--state-amber-dim)] text-[var(--state-amber)]"
+    : k === "OTROS" ? "bg-[var(--state-sky-dim)] text-[var(--state-sky)]"
+    : "bg-[var(--bg-hover)] text-[var(--text-2)]";
   return (
     <span className={`inline-flex whitespace-nowrap rounded-none px-2 py-0.5 text-xs font-medium ${cls}`}>
       {etiquetaMotivo(m)}
@@ -53,18 +53,18 @@ function fmtCant(n, um) {
   return `${c} ${unidadCorta({ unidadMedida: um })}`;
 }
 
-const labelClass = "block text-xs text-white/50 mb-1";
+const labelClass = "block text-xs text-[var(--text-3)] mb-1";
 
 const fieldClass =
-  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white " +
-  "placeholder:text-white/30 outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-1)] " +
+  "placeholder:text-[var(--text-4)] outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 const iconBtn = "flex h-8 w-8 items-center justify-center rounded-none transition-colors";
 
 const PAGE_SIZE = 10;
 
-const modalShell = "w-full rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl flex flex-col";
+const modalShell = "w-full rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl flex flex-col";
 
 /* El back no vincula intercambios de venta a facturas; el número se guarda
    como texto en `observaciones` ("Factura: 001-001-0000042"). Este helper lo
@@ -182,12 +182,12 @@ export default function IntercambioVentas() {
       />
 
       {error && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {error}
         </div>
       )}
       {aviso && (
-        <div className="flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-3 text-sm text-[var(--accent)]">
+        <div className="flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-3 text-sm text-[var(--accent-text)]">
           <CheckCircle className="h-5 w-5 shrink-0" /> {aviso}
         </div>
       )}
@@ -202,7 +202,7 @@ export default function IntercambioVentas() {
           wrapperClass="relative min-w-[200px] flex-1"
         />
         <div className="w-full sm:w-44">
-          <label className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40" htmlFor="intercambio-desde">
+          <label className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]" htmlFor="intercambio-desde">
             Desde
           </label>
           <input
@@ -210,11 +210,11 @@ export default function IntercambioVentas() {
             type="date"
             value={desde}
             onChange={(e) => setDesde(e.target.value)}
-            className="mt-1 w-full rounded-none border border-white/10 bg-white/5 px-3 py-2 text-sm text-white outline-none transition-colors focus:border-[var(--accent)]"
+            className="mt-1 w-full rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-1)] outline-none transition-colors focus:border-[var(--accent)]"
           />
         </div>
         <div className="w-full sm:w-44">
-          <label className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40" htmlFor="intercambio-hasta">
+          <label className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]" htmlFor="intercambio-hasta">
             Hasta
           </label>
           <input
@@ -222,39 +222,39 @@ export default function IntercambioVentas() {
             type="date"
             value={hasta}
             onChange={(e) => setHasta(e.target.value)}
-            className="mt-1 w-full rounded-none border border-white/10 bg-white/5 px-3 py-2 text-sm text-white outline-none transition-colors focus:border-[var(--accent)]"
+            className="mt-1 w-full rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-1)] outline-none transition-colors focus:border-[var(--accent)]"
           />
         </div>
         {(texto || desde || hasta) && (
           <button
             type="button"
             onClick={() => { setTexto(""); setDesde(""); setHasta(""); }}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
           >
             <X size={14} /> Limpiar
           </button>
         )}
       </div>
 
-      <div className="overflow-hidden border border-white/10 bg-[var(--bg-panel)] shadow-lg shadow-black/20">
+      <div className="overflow-hidden border border-[var(--border)] bg-[var(--bg-panel)] shadow-lg shadow-black/20">
         {loading ? (
           <div className="grid grid-cols-5 gap-4 px-4 py-6">
             {Array.from({ length: 5 }).map((_, i) => (
-              <div key={i} className="h-4 bg-white/10 rounded-none animate-pulse" />
+              <div key={i} className="h-4 bg-[var(--bg-hover)] rounded-none animate-pulse" />
             ))}
           </div>
         ) : intercambiosFiltrados.length === 0 ? (
           <div className="space-y-2 px-4 py-14 text-center">
-            <ArrowLeftRight className="mx-auto h-10 w-10 text-white/15" />
+            <ArrowLeftRight className="mx-auto h-10 w-10 text-[var(--text-4)]" />
             {intercambios.length === 0 ? (
               <>
-                <p className="text-sm text-white/50">Aún no hay intercambios registrados</p>
-                <p className="text-xs text-white/40">Empezá con “Nuevo intercambio”.</p>
+                <p className="text-sm text-[var(--text-3)]">Aún no hay intercambios registrados</p>
+                <p className="text-xs text-[var(--text-3)]">Empezá con “Nuevo intercambio”.</p>
               </>
             ) : (
               <>
-                <p className="text-sm text-white/50">No se encontraron intercambios con esos filtros</p>
-                <p className="text-xs text-white/40">Probá con otro cliente o rango de fechas.</p>
+                <p className="text-sm text-[var(--text-3)]">No se encontraron intercambios con esos filtros</p>
+                <p className="text-xs text-[var(--text-3)]">Probá con otro cliente o rango de fechas.</p>
               </>
             )}
           </div>
@@ -272,18 +272,18 @@ export default function IntercambioVentas() {
               </thead>
               <tbody>
                 {intercambiosPagina.map((it) => (
-                  <tr key={it.idIntercambioVenta} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="whitespace-nowrap px-4 py-3 text-white/60">{fmtFecha(it.fechaCreacion)}</td>
-                    <td className="px-4 py-3 text-white/70">
+                  <tr key={it.idIntercambioVenta} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="whitespace-nowrap px-4 py-3 text-[var(--text-2)]">{fmtFecha(it.fechaCreacion)}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)]">
                       {it.nombreCliente || (it.idCliente ? "—" : "Sin Nombre")}
                     </td>
                     {/* El back aún no expone idFacturaVenta; el número viaja en
                         `observaciones` ("Factura: ...") y se recupera acá.
                         Cuando el back agregue numeroFacturaVenta, gana el primero. */}
-                    <td className="whitespace-nowrap px-4 py-3 font-medium tabular-nums text-white">
+                    <td className="whitespace-nowrap px-4 py-3 font-medium tabular-nums text-[var(--text-1)]">
                       {it.numeroFacturaVenta || it.numeroFactura || extraerFacturaDeObs(it.observaciones) || "—"}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/80">
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">
                       {it.cantidadItems ?? (Array.isArray(it.detalles) ? it.detalles.length : 0)}
                     </td>
                     <td className="px-4 py-3">
@@ -293,7 +293,7 @@ export default function IntercambioVentas() {
                           onClick={() => setDetalleSel(it)}
                           title="Ver detalle del intercambio"
                           aria-label="Ver detalle del intercambio"
-                          className={`${iconBtn} text-white/40 hover:bg-sky-500/10 hover:text-sky-400`}
+                          className={`${iconBtn} text-[var(--text-3)] hover:bg-[var(--state-sky-dim)] hover:text-[var(--state-sky)]`}
                         >
                           <Eye className="h-4 w-4" />
                         </button>
@@ -317,7 +317,7 @@ export default function IntercambioVentas() {
             totalItems={hayFiltroLocal ? undefined : totalElements}
           />
           {hayFiltroLocal && (
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-[var(--text-3)]">
               Los filtros se aplican sobre la página actual (el back todavía no
               soporta filtros en este listado). Usá "Limpiar" para ver las páginas completas.
             </p>
@@ -616,25 +616,25 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
           label="Buscar ticket"
           autoFocus
         />
-        <p className="mt-1 text-xs text-white/40">
+        <p className="mt-1 text-xs text-[var(--text-3)]">
           Mostrá todas las facturas de venta. Elegí el ticket con la mercadería a intercambiar.
         </p>
       </div>
 
       <div className="flex items-center justify-between gap-3 text-xs">
-        <p className="text-white/40">
+        <p className="text-[var(--text-3)]">
           {cargandoFacturas ? "Cargando…" : `${facturas.length} ticket(s)`}
         </p>
       </div>
 
       {errorFacturas && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {errorFacturas}
         </div>
       )}
 
       <div className={TABLE_SHELL}>
-        <div className="max-h-[45vh] overflow-y-auto [color-scheme:dark] [scrollbar-color:#2a2a32_transparent] [scrollbar-width:thin]">
+        <div className="max-h-[45vh] overflow-y-auto [color-scheme:dark] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
           <table className="w-full text-sm">
             <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
               <tr className={THEAD_ROW}>
@@ -647,7 +647,7 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
             <tbody>
               {!cargandoFacturas && facturas.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-4 py-10 text-center text-white/30">
+                  <td colSpan={4} className="px-4 py-10 text-center text-[var(--text-4)]">
                     No hay tickets con esa búsqueda.
                   </td>
                 </tr>
@@ -659,12 +659,12 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
                   tabIndex={0}
                   onClick={() => elegirFactura(f)}
                   onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegirFactura(f); } }}
-                  className="cursor-pointer border-b border-white/10 transition-colors last:border-b-0 focus:outline-none focus-visible:bg-white/[0.06] hover:bg-white/[0.04]"
+                  className="cursor-pointer border-b border-[var(--border)] transition-colors last:border-b-0 focus:outline-none focus-visible:bg-[var(--bg-hover)] hover:bg-[var(--bg-hover)]"
                 >
-                  <td className="whitespace-nowrap px-4 py-3 font-medium tabular-nums text-white">{f.numeroFactura || "—"}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-white/60">{fmtFecha(f.fechaEmision || f.fechaCreacion)}</td>
-                  <td className="px-4 py-3 text-white/70">{f.nombreCliente || "Sin Nombre"}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white">{fmtMoneda(f.totalGeneral)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 font-medium tabular-nums text-[var(--text-1)]">{f.numeroFactura || "—"}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-[var(--text-2)]">{fmtFecha(f.fechaEmision || f.fechaCreacion)}</td>
+                  <td className="px-4 py-3 text-[var(--text-2)]">{f.nombreCliente || "Sin Nombre"}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-1)]">{fmtMoneda(f.totalGeneral)}</td>
                 </tr>
               ))}
             </tbody>
@@ -688,23 +688,23 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
           </thead>
           <tbody>
             {filas.length === 0 && (
-              <tr><td colSpan={3} className="px-4 py-8 text-center text-white/30">El ticket no tiene productos.</td></tr>
+              <tr><td colSpan={3} className="px-4 py-8 text-center text-[var(--text-4)]">El ticket no tiene productos.</td></tr>
             )}
             {filas.map((fl) => {
               const max = maxFila(fl);
               const sinStock = fl.stock != null && fl.stock <= 0;
               return (
-                <tr key={fl.key} className="border-b border-white/10 last:border-0">
-                  <td className="px-4 py-2.5 font-medium text-white">
+                <tr key={fl.key} className="border-b border-[var(--border)] last:border-0">
+                  <td className="px-4 py-2.5 font-medium text-[var(--text-1)]">
                     {fl.nombre}
                     {fl.inactivo && (
-                      <span className="ml-2 rounded-none bg-red-500/15 px-1.5 py-0.5 text-[10px] font-medium text-red-400">inactivo</span>
+                      <span className="ml-2 rounded-none bg-red-500/15 px-1.5 py-0.5 text-[10px] font-medium text-[var(--state-red)]">inactivo</span>
                     )}
                     {sinStock && (
-                      <span className="ml-2 rounded-none bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-400">sin stock</span>
+                      <span className="ml-2 rounded-none bg-[var(--state-amber-dim)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--state-amber)]">sin stock</span>
                     )}
                   </td>
-                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums text-white/70">
+                  <td className="whitespace-nowrap px-4 py-2.5 text-right tabular-nums text-[var(--text-2)]">
                     {fmtCant(fl.cantidadTicket, fl.unidad)}
                   </td>
                   <td className="px-4 py-2.5">
@@ -729,7 +729,7 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
       </div>
 
       <div>
-        <p className="mb-1 flex items-center gap-1.5 text-xs text-amber-300">
+        <p className="mb-1 flex items-center gap-1.5 text-xs text-[var(--state-amber)]">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           Todo intercambio se registra por producto defectuoso.
         </p>
@@ -749,12 +749,12 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
       </div>
 
       {errorFormulario && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {errorFormulario}
         </div>
       )}
       {errorOperacion && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {errorOperacion}
         </div>
       )}
@@ -773,16 +773,16 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
             className={`${modalShell} max-w-4xl max-h-[90vh]`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
               <div>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <ArrowLeftRight className="h-4 w-4 text-[var(--accent)]" />
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+                  <ArrowLeftRight className="h-4 w-4 text-[var(--accent-text)]" />
                   Nuevo intercambio
                 </h2>
-                <p className="mt-0.5 text-xs text-white/50">Elegí el ticket (factura) a intercambiar.</p>
+                <p className="mt-0.5 text-xs text-[var(--text-3)]">Elegí el ticket (factura) a intercambiar.</p>
               </div>
               <button type="button" onClick={onCerrar} aria-label="Cerrar"
-                className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+                className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -803,13 +803,13 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
             className={`${modalShell} max-w-4xl max-h-[90vh]`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
               <div>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <ArrowLeftRight className="h-4 w-4 text-white/50" />
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+                  <ArrowLeftRight className="h-4 w-4 text-[var(--text-3)]" />
                   Productos a intercambiar
                 </h2>
-                <p className="mt-0.5 text-xs text-white/50">
+                <p className="mt-0.5 text-xs text-[var(--text-3)]">
                   Factura <span className="whitespace-nowrap tabular-nums">{facturaSel?.numeroFactura || "—"}</span> ·{" "}
                   {facturaSel?.nombreCliente || "Sin Nombre"} · {fmtFecha(facturaSel?.fechaEmision || facturaSel?.fechaCreacion)}
                 </p>
@@ -818,23 +818,23 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
                 type="button"
                 onClick={() => { setFacturaSel(null); setErrorFormulario(null); }}
                 aria-label="Volver a elegir ticket"
-                className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white"
+                className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto [color-scheme:dark] [scrollbar-color:#2a2a32_transparent] [scrollbar-width:thin]">
+            <div className="flex-1 overflow-y-auto [color-scheme:dark] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
               {renderDetalle()}
             </div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] px-5 py-3.5">
               <div className="flex-1" />
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => { setFacturaSel(null); setErrorFormulario(null); }}
-                  className="flex items-center gap-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+                  className="flex items-center gap-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
                 >
                   Volver
                 </button>
@@ -873,34 +873,34 @@ function DetalleIntercambioModal({ intercambio, onCerrar }) {
         className={`${modalShell} max-w-3xl max-h-[90vh]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <FileText className="h-4 w-4 text-sky-400" /> Factura del intercambio{" "}
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+            <FileText className="h-4 w-4 text-[var(--state-sky)]" /> Factura del intercambio{" "}
             <span className="whitespace-nowrap tabular-nums">
               {intercambio.numeroFacturaVenta || extraerFacturaDeObs(intercambio.observaciones) || "—"}
             </span>
           </h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+            className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="flex-1 space-y-4 overflow-y-auto p-5 [color-scheme:dark] [scrollbar-color:#2a2a32_transparent] [scrollbar-width:thin]">
+        <div className="flex-1 space-y-4 overflow-y-auto p-5 [color-scheme:dark] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
           {/* Datos del intercambio (mismo patrón que VerFacturaModal de compras) */}
-          <div className="grid grid-cols-2 gap-4 rounded-none border border-white/10 bg-white/[0.02] p-4 text-sm lg:grid-cols-3">
+          <div className="grid grid-cols-2 gap-4 rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4 text-sm lg:grid-cols-3">
             <div>
-              <p className="text-xs text-white/40">Factura de venta</p>
-              <p className="whitespace-nowrap tabular-nums text-white">
+              <p className="text-xs text-[var(--text-3)]">Factura de venta</p>
+              <p className="whitespace-nowrap tabular-nums text-[var(--text-1)]">
                 {intercambio.numeroFacturaVenta || extraerFacturaDeObs(intercambio.observaciones) || "—"}
               </p>
             </div>
             <div>
-              <p className="text-xs text-white/40">Cliente</p>
-              <p className="text-white">{intercambio.nombreCliente || "Sin Nombre"}</p>
+              <p className="text-xs text-[var(--text-3)]">Cliente</p>
+              <p className="text-[var(--text-1)]">{intercambio.nombreCliente || "Sin Nombre"}</p>
             </div>
             <div>
-              <p className="text-xs text-white/40">Motivo</p>
+              <p className="text-xs text-[var(--text-3)]">Motivo</p>
               {motivoBadge(intercambio.motivo)}
             </div>
           </div>
@@ -918,19 +918,19 @@ function DetalleIntercambioModal({ intercambio, onCerrar }) {
               </thead>
               <tbody>
                 {detalles.length === 0 && (
-                  <tr><td colSpan={5} className="px-4 py-8 text-center text-white/30">Sin detalles</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-8 text-center text-[var(--text-4)]">Sin detalles</td></tr>
                 )}
                 {detalles.map((d) => (
-                  <tr key={d.idDetalle ?? `${d.idProductoReemplazo}-${d.nombreProductoReemplazo}`} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 text-white/70">
-                      <span className={d.nombreProductoDefectuoso ? "" : "italic text-white/30"}>
+                  <tr key={d.idDetalle ?? `${d.idProductoReemplazo}-${d.nombreProductoReemplazo}`} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 text-[var(--text-2)]">
+                      <span className={d.nombreProductoDefectuoso ? "" : "italic text-[var(--text-4)]"}>
                         {d.nombreProductoDefectuoso || "Sin producto defectuoso"}
                       </span>
                     </td>
-                    <td className="px-4 py-3 font-medium text-white">{d.nombreProductoReemplazo || `Producto #${d.idProductoReemplazo}`}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-center tabular-nums text-white/70">{Number(d.cantidad)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/70">{fmtMoneda(d.precioUnitario)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-white">
+                    <td className="px-4 py-3 font-medium text-[var(--text-1)]">{d.nombreProductoReemplazo || `Producto #${d.idProductoReemplazo}`}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{Number(d.cantidad)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">{fmtMoneda(d.precioUnitario)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-[var(--text-1)]">
                       {fmtMoneda((Number(d.cantidad) || 0) * (Number(d.precioUnitario) || 0))}
                     </td>
                   </tr>
@@ -939,9 +939,9 @@ function DetalleIntercambioModal({ intercambio, onCerrar }) {
             </table>
           </div>
 
-          <div className="flex justify-end border-t border-white/10 pt-3">
-            <p className="text-sm text-white">Total del intercambio:{" "}
-              <span className="text-lg font-bold tabular-nums text-[var(--accent)]">
+          <div className="flex justify-end border-t border-[var(--border)] pt-3">
+            <p className="text-sm text-[var(--text-1)]">Total del intercambio:{" "}
+              <span className="text-lg font-bold tabular-nums text-[var(--accent-text)]">
                 {fmtMoneda(detalles.reduce((sum, d) => sum + (Number(d.cantidad) || 0) * (Number(d.precioUnitario) || 0), 0))}
               </span>
             </p>
@@ -950,20 +950,20 @@ function DetalleIntercambioModal({ intercambio, onCerrar }) {
           {/* Observaciones del usuario: sin la marca "Factura: X" (esa data ya
               figura en su fila propia). Si al limpiar no queda nada, no se muestra. */}
           {obsSinMarcaDeFactura(intercambio.observaciones) && (
-            <div className="rounded-none border border-white/10 bg-white/[0.02] p-4">
-              <p className="text-xs text-white/40">Observaciones</p>
-              <p className="mt-1 whitespace-pre-wrap break-words text-sm text-white/80">
+            <div className="rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+              <p className="text-xs text-[var(--text-3)]">Observaciones</p>
+              <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[var(--text-2)]">
                 {obsSinMarcaDeFactura(intercambio.observaciones)}
               </p>
             </div>
           )}
         </div>
 
-        <div className="flex justify-end border-t border-white/10 px-5 py-3.5">
+        <div className="flex justify-end border-t border-[var(--border)] px-5 py-3.5">
           <button
             type="button"
             onClick={onCerrar}
-            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
           >
             Cerrar
           </button>

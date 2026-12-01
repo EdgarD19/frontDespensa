@@ -1,8 +1,8 @@
 import { Search, X } from "lucide-react";
 
-const fieldClass = "flex items-center gap-2 rounded-none px-3 py-2 bg-white/[0.03] border border-white/10";
-const inputClass = "flex-1 bg-transparent border-none outline-none w-full text-white placeholder:text-white/30 focus:ring-0 text-sm";
-const selectClass = "w-full bg-transparent border-none outline-none text-white focus:ring-0 cursor-pointer text-sm";
+const fieldClass = "flex items-center gap-2 rounded-none px-3 py-2 bg-[var(--bg-subtle)] border border-[var(--border)]";
+const inputClass = "flex-1 bg-transparent border-none outline-none w-full text-[var(--text-1)] placeholder:text-[var(--text-4)] focus:ring-0 text-sm";
+const selectClass = "w-full bg-transparent border-none outline-none text-[var(--text-1)] focus:ring-0 cursor-pointer text-sm";
 
 const stockOptions = [
   { value: "todos",  label: "Todos los estados" },
@@ -27,7 +27,7 @@ export default function ConsultaInventarioFilters({
   return (
     <div className="flex items-center gap-3">
       <div className={`${fieldClass} flex-[2] relative`}>
-        <Search className="w-4 h-4 text-white/30 flex-shrink-0" />
+        <Search className="w-4 h-4 text-[var(--text-4)] flex-shrink-0" />
         <input
           type="text"
           value={search}
@@ -42,7 +42,7 @@ export default function ConsultaInventarioFilters({
             onClick={() => setSearch("")}
             title="Limpiar búsqueda"
             aria-label="Limpiar búsqueda"
-            className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-none text-white/40 hover:text-white hover:bg-white/10 transition-colors"
+            className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 rounded-none text-[var(--text-3)] hover:text-[var(--text-1)] hover:bg-[var(--bg-hover)] transition-colors"
           >
             <X className="w-3.5 h-3.5" />
           </button>

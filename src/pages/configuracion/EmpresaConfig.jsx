@@ -11,11 +11,11 @@ import {
 } from "../../api/configuracionEmpresaApi";
 import { apiErrorMessage } from "../../api/errors";
 
-const LABEL = "text-[11px] font-medium uppercase tracking-[0.14em] text-white/50";
+const LABEL = "text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--text-3)]";
 const INPUT =
-  "h-11 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
+  "h-11 w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 text-sm text-[var(--text-1)] outline-none placeholder:text-[var(--text-4)] focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
 const TEXTAREA =
-  "min-h-[88px] w-full resize-y rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2.5 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
+  "min-h-[88px] w-full resize-y rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2.5 text-sm text-[var(--text-1)] outline-none placeholder:text-[var(--text-4)] focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
 const BTN_PRIMARIO =
   "flex items-center gap-2 rounded-none bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-40";
 
@@ -118,9 +118,9 @@ function Campo({ id, label, error, children, hint }) {
       <label htmlFor={id} className={LABEL}>{label}</label>
       {children}
       {error ? (
-        <p className="text-xs text-red-400">{error}</p>
+        <p className="text-xs text-[var(--state-red)]">{error}</p>
       ) : hint ? (
-        <p className="text-xs text-white/30">{hint}</p>
+        <p className="text-xs text-[var(--text-3)]">{hint}</p>
       ) : null}
     </div>
   );
@@ -215,34 +215,34 @@ export default function EmpresaConfig() {
       />
 
       {aviso && (
-        <div className={`${CARD} mb-4 flex items-center gap-2 p-3 text-sm text-[var(--accent)]`}>
+        <div className={`${CARD} mb-4 flex items-center gap-2 p-3 text-sm text-[var(--accent-text)]`}>
           <Check className="h-4 w-4" /> {aviso}
         </div>
       )}
 
       {error && (
-        <div ref={bannerErrorRef} className={`${CARD} mb-4 flex items-center gap-2 border-red-500/30 bg-red-500/[0.06] p-3 text-sm text-red-400`}>
+        <div ref={bannerErrorRef} className={`${CARD} mb-4 flex items-center gap-2 border-red-500/30 bg-red-500/[0.06] p-3 text-sm text-[var(--state-red)]`}>
           <AlertTriangle className="h-4 w-4" /> {error}
         </div>
       )}
 
       {cargando ? (
-        <div className={`${CARD} flex items-center justify-center gap-2 px-6 py-16 text-sm text-white/50`}>
+        <div className={`${CARD} flex items-center justify-center gap-2 px-6 py-16 text-sm text-[var(--text-3)]`}>
           <Loader2 className="h-4 w-4 animate-spin" /> Cargando configuración…
         </div>
       ) : (
         <form onSubmit={guardar} className={`${CARD} space-y-5 p-5`}>
-          <div className="flex items-start gap-3 border-b border-white/10 pb-4">
-            <div className="flex h-10 w-10 items-center justify-center border border-white/10 bg-white/[0.04] text-white/60">
+          <div className="flex items-start gap-3 border-b border-[var(--border)] pb-4">
+            <div className="flex h-10 w-10 items-center justify-center border border-[var(--border)] bg-[var(--bg-hover)] text-[var(--text-2)]">
               <Building2 className="h-5 w-5" aria-hidden />
             </div>
             <div className="min-w-0 flex-1 space-y-1">
-              <p className="text-sm font-medium text-white">Identidad comercial</p>
-              <p className="text-xs text-white/40">
+              <p className="text-sm font-medium text-[var(--text-1)]">Identidad comercial</p>
+              <p className="text-xs text-[var(--text-3)]">
                 Estos datos se usan al emitir el ticket de factura de venta.
               </p>
               {meta?.fechaActualizacion && (
-                <p className="text-[11px] text-white/30">
+                <p className="text-[11px] text-[var(--text-3)]">
                   Última actualización: {fmtFechaHora(meta.fechaActualizacion)}
                 </p>
               )}
@@ -285,11 +285,11 @@ export default function EmpresaConfig() {
                   placeholder="1234567"
                   aria-label="Número de RUC (sin dígito verificador)"
                 />
-                <span className="text-white/40 font-mono">-</span>
+                <span className="text-[var(--text-3)] font-mono">-</span>
                 <input
                   id="ruc-dv"
                   aria-label="Dígito verificador del RUC"
-                  className="h-11 w-12 shrink-0 rounded-none border border-[var(--border)] bg-[var(--bg-field)] text-center px-2 text-sm text-white outline-none transition-colors focus:border-[var(--accent)]"
+                  className="h-11 w-12 shrink-0 rounded-none border border-[var(--border)] bg-[var(--bg-field)] text-center px-2 text-sm text-[var(--text-1)] outline-none transition-colors focus:border-[var(--accent)]"
                   inputMode="numeric"
                   value={form.rucDv}
                   onChange={(e) => set("rucDv", e.target.value.replace(/\D/g, "").slice(0, 1))}
@@ -302,7 +302,7 @@ export default function EmpresaConfig() {
             <Campo id="telefono" label="Teléfono" error={errores.telefono}>
               <div className="flex items-center gap-2">
                 <span
-                  className="flex h-11 shrink-0 select-none items-center rounded-none border border-white/10 bg-white/[0.06] px-2.5 text-sm text-white"
+                  className="flex h-11 shrink-0 select-none items-center rounded-none border border-[var(--border)] bg-[var(--bg-hover)] px-2.5 text-sm text-[var(--text-1)]"
                   aria-hidden
                 >
                   021
@@ -393,17 +393,7 @@ export default function EmpresaConfig() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-            <label className="flex cursor-pointer items-center gap-3">
-              <input
-                type="checkbox"
-                checked={Boolean(form.activo)}
-                onChange={(e) => set("activo", e.target.checked)}
-                disabled={guardando}
-                className="h-4 w-4 accent-[var(--accent)]"
-              />
-              <span className="text-sm text-white/80">Configuración activa</span>
-            </label>
+          <div className="flex items-center justify-end gap-3 border-t border-[var(--border)] pt-4">
             <button type="submit" disabled={guardando} className={BTN_PRIMARIO}>
               {guardando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Check className="h-4 w-4" />}
               {guardando ? "Guardando…" : "Guardar"}

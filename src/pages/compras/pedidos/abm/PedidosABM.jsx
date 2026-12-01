@@ -42,9 +42,9 @@ function normEstado(e) {
 
 // Clases completas para que Tailwind las detecte.
 const ESTADO_STYLES = {
-  solicitado: { label: "Solicitado", badge: "bg-amber-500/10 text-amber-300", dot: "bg-amber-400" },
-  recibido: { label: "Recibido", badge: "bg-[var(--accent-dim)] text-[var(--accent)]", dot: "bg-[var(--accent)]" },
-  cancelado: { label: "Cancelado", badge: "bg-red-500/10 text-red-400", dot: "bg-red-400" },
+  solicitado: { label: "Solicitado", badge: "bg-[var(--state-amber-dim)] text-[var(--state-amber)]", dot: "bg-amber-400" },
+  recibido: { label: "Recibido", badge: "bg-[var(--accent-dim)] text-[var(--accent-text)]", dot: "bg-[var(--accent)]" },
+  cancelado: { label: "Cancelado", badge: "bg-[var(--state-red-dim)] text-[var(--state-red)]", dot: "bg-red-400" },
 };
 
 function EstadoBadge({ estado }) {
@@ -64,8 +64,8 @@ const thClass = "px-4 py-3 font-medium";
 const actionBase = "flex h-8 w-8 items-center justify-center rounded-none transition-colors";
 
 const fieldClass =
-  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2.5 text-sm text-white " +
-  "placeholder:text-white/30 outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15";
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2.5 text-sm text-[var(--text-1)] " +
+  "placeholder:text-[var(--text-4)] outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15";
 
 /* ───────────── Página ───────────── */
 
@@ -215,7 +215,7 @@ export default function PedidosABM() {
       <PageHeader backTo="/compras" title="Pedidos" subtitle="Seguimiento de pedidos a proveedores" />
 
       {error && !sinBackend && (
-        <div className="rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</div>
+        <div className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">{error}</div>
       )}
 
       {/* Barra superior: filtro de estado + acción principal */}
@@ -231,8 +231,8 @@ export default function PedidosABM() {
                 onClick={() => { setFiltroEstado(opt.value); setPage(0); }}
                 className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
                   activo
-                    ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 font-medium text-[var(--accent)]"
-                    : "border-white/10 bg-[var(--bg-panel)] text-white/60 hover:border-[#3a3a44] hover:text-white"
+                    ? "border-[var(--accent)]/40 bg-[var(--accent)]/10 font-medium text-[var(--accent-text)]"
+                    : "border-[var(--border)] bg-[var(--bg-panel)] text-[var(--text-2)] hover:border-[#3a3a44] hover:text-[var(--text-1)]"
                 }`}
               >
                 {opt.label}
@@ -269,10 +269,10 @@ export default function PedidosABM() {
             <tbody>
               {loading &&
                 Array.from({ length: 5 }).map((_, i) => (
-                  <tr key={i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+                  <tr key={i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                     {Array.from({ length: 6 }).map((_, j) => (
                       <td key={j} className="px-4 py-3">
-                        <div className="h-4 w-3/4 animate-pulse rounded-none bg-white/10" />
+                        <div className="h-4 w-3/4 animate-pulse rounded-none bg-[var(--bg-hover)]" />
                       </td>
                     ))}
                   </tr>
@@ -283,15 +283,15 @@ export default function PedidosABM() {
                   <td colSpan={6} className="px-4 py-12 text-center">
                     {sinBackend ? (
                       <>
-                        <p className="text-white/60">No se pudieron cargar los pedidos.</p>
-                        <p className="mt-1 text-xs text-white/30">{error}</p>
+                        <p className="text-[var(--text-2)]">No se pudieron cargar los pedidos.</p>
+                        <p className="mt-1 text-xs text-[var(--text-4)]">{error}</p>
                       </>
                     ) : (
                       <>
-                        <p className="text-white/60">
+                        <p className="text-[var(--text-2)]">
                           No hay pedidos{filtroEstado ? ` con estado "${ESTADO_STYLES[filtroEstado].label.toLowerCase()}"` : ""}.
                         </p>
-                        <p className="mt-1 text-xs text-white/30">
+                        <p className="mt-1 text-xs text-[var(--text-4)]">
                           {filtroEstado
                             ? "Probá con otro estado o mirá todos los pedidos."
                             : "Creá el primero con “Generar pedido”."}
@@ -312,18 +312,18 @@ export default function PedidosABM() {
                 return (
                   <tr
                     key={p.idPedido}
-                    className={`border-b border-white/10 transition-colors last:border-0 hover:bg-white/[0.04] ${
+                    className={`border-b border-[var(--border)] transition-colors last:border-0 hover:bg-[var(--bg-hover)] ${
                       e === "cancelado" ? "opacity-60" : ""
                     }`}
                   >
-                    <td className="px-4 py-3 font-mono text-xs text-white/50">#{p.idPedido}</td>
-                    <td className="px-4 py-3 font-medium text-white">{nombrePedidoProveedor(p)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-white/60">{fmtFecha(p.fechaCreacion)}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-[var(--text-3)]">#{p.idPedido}</td>
+                    <td className="px-4 py-3 font-medium text-[var(--text-1)]">{nombrePedidoProveedor(p)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-[var(--text-2)]">{fmtFecha(p.fechaCreacion)}</td>
                     <td className="px-4 py-3">
                       <EstadoBadge estado={p.estado} />
                     </td>
                     <td
-                      className="max-w-[220px] truncate px-4 py-3 text-xs text-white/50"
+                      className="max-w-[220px] truncate px-4 py-3 text-xs text-[var(--text-3)]"
                       title={p.observaciones || undefined}
                     >
                       {p.observaciones || "—"}
@@ -336,7 +336,7 @@ export default function PedidosABM() {
                             onClick={() => abrirRecepcion(p)}
                             title="Recepcionar pedido"
                             aria-label="Recepcionar pedido"
-                            className={`${actionBase} bg-[var(--accent)]/10 text-[var(--accent)] hover:bg-[var(--accent)]/20`}
+                            className={`${actionBase} bg-[var(--accent)]/10 text-[var(--accent-text)] hover:bg-[var(--accent)]/20`}
                           >
                             <PackageCheck className="h-4 w-4" />
                           </button>
@@ -347,7 +347,7 @@ export default function PedidosABM() {
                             onClick={() => abrirEditar(p.idPedido)}
                             title="Editar pedido"
                             aria-label="Editar pedido"
-                            className={`${actionBase} text-white/40 hover:bg-sky-500/10 hover:text-sky-400`}
+                            className={`${actionBase} text-[var(--text-3)] hover:bg-[var(--state-sky-dim)] hover:text-[var(--state-sky)]`}
                           >
                             <PenLine className="h-4 w-4" />
                           </button>
@@ -358,12 +358,12 @@ export default function PedidosABM() {
                             onClick={() => setCancelarSel(p)}
                             title="Cancelar pedido"
                             aria-label="Cancelar pedido"
-                            className={`${actionBase} text-white/40 hover:bg-red-500/10 hover:text-red-400`}
+                            className={`${actionBase} text-[var(--text-3)] hover:bg-[var(--state-red-dim)] hover:text-[var(--state-red)]`}
                           >
                             <XCircle className="h-4 w-4" />
                           </button>
                         )}
-                        {sinAcciones && <span className="pr-2 text-xs text-white/40">—</span>}
+                        {sinAcciones && <span className="pr-2 text-xs text-[var(--text-3)]">—</span>}
                       </div>
                     </td>
                   </tr>
@@ -432,25 +432,25 @@ export default function PedidosABM() {
 
       {cancelarSel && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-sm space-y-4 rounded-none border border-white/10 bg-[var(--bg-panel)] p-5 shadow-2xl">
+          <div className="w-full max-w-sm space-y-4 rounded-none border border-[var(--border)] bg-[var(--bg-panel)] p-5 shadow-2xl">
             <div className="flex items-center gap-3">
-              <div className="rounded-full bg-red-500/10 p-2 text-red-400">
+              <div className="rounded-full bg-[var(--state-red-dim)] p-2 text-[var(--state-red)]">
                 <XCircle className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-white">Cancelar pedido</h3>
-                <p className="text-sm text-white/50">
+                <h3 className="text-base font-semibold text-[var(--text-1)]">Cancelar pedido</h3>
+                <p className="text-sm text-[var(--text-3)]">
                   {nombrePedidoProveedor(cancelarSel) || `Pedido #${cancelarSel.idPedido}`}
                 </p>
               </div>
             </div>
-            <p className="text-sm text-white/70">
+            <p className="text-sm text-[var(--text-2)]">
               ¿Cancelar el pedido a {nombrePedidoProveedor(cancelarSel) || `#${cancelarSel.idPedido}`}?
               No se modificará el stock.
             </p>
             <div className="flex justify-end gap-2">
               <button type="button" onClick={() => setCancelarSel(null)} disabled={cancelando}
-                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white disabled:opacity-40">
+                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)] disabled:opacity-40">
                 No
               </button>
               <button type="button" onClick={confirmarCancelar} disabled={cancelando}
@@ -565,30 +565,30 @@ function PedidoModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
-      <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-2xl">
+      <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl">
 
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
-          <h2 className="text-sm font-semibold text-white">
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
+          <h2 className="text-sm font-semibold text-[var(--text-1)]">
             {esEditar ? `Editar pedido #${pedido?.idPedido}` : "Generar pedido"}
           </h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+            className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="space-y-4 p-5">
           {mensajeError && (
-            <div className="rounded-none border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm text-red-300">
+            <div className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-2 text-sm text-[var(--state-red)]">
               {mensajeError}
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label className="block space-y-1">
-              <span className="text-xs text-white/50">
-                Proveedor <span className="text-red-400">*</span>
+              <span className="text-xs text-[var(--text-3)]">
+                Proveedor <span className="text-[var(--state-red)]">*</span>
               </span>
               <select
                 value={form.idProveedor}
@@ -608,7 +608,7 @@ function PedidoModal({
             </label>
 
             <label className="block space-y-1">
-              <span className="text-xs text-white/50">Observación</span>
+              <span className="text-xs text-[var(--text-3)]">Observación</span>
               <input
                 value={form.observaciones}
                 onChange={(e) => setForm({ ...form, observaciones: e.target.value })}
@@ -620,7 +620,7 @@ function PedidoModal({
 
           {/* Buscador de productos */}
           <div className="space-y-1">
-            <span className="text-xs text-white/50">Productos</span>
+            <span className="text-xs text-[var(--text-3)]">Productos</span>
             <div ref={prodRef} className="relative">
               <SearchField
                 value={prodSearch}
@@ -630,9 +630,9 @@ function PedidoModal({
                 ariaLabel="Buscar producto por nombre"
               />
               {showProd && (
-                <div className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-none border border-white/10 bg-[var(--bg-panel)] shadow-xl shadow-black/40">
+                <div className="absolute z-20 mt-1 max-h-56 w-full overflow-y-auto rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-xl shadow-black/40">
                   {prodResults.length === 0 ? (
-                    <p className="px-3 py-3 text-sm text-white/40">No se encontraron productos.</p>
+                    <p className="px-3 py-3 text-sm text-[var(--text-3)]">No se encontraron productos.</p>
                   ) : prodResults.map((p) => {
                     const um = p.unitAbbreviation || p.unidadMedida;
                     return (
@@ -640,11 +640,11 @@ function PedidoModal({
                         key={p.id}
                         type="button"
                         onClick={() => agregarLinea(p)}
-                        className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-white transition-colors hover:bg-white/5"
+                        className="flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm text-[var(--text-1)] transition-colors hover:bg-[var(--bg-subtle)]"
                       >
                         <span className="truncate">{p.name || p.nombre}</span>
                         {um && (
-                          <span className="shrink-0 rounded-full border border-white/10 px-2 py-0.5 text-[11px] text-white/50">
+                          <span className="shrink-0 rounded-full border border-[var(--border)] px-2 py-0.5 text-[11px] text-[var(--text-3)]">
                             {um}
                           </span>
                         )}
@@ -659,7 +659,7 @@ function PedidoModal({
                       onPageChange={setProdPage}
                       pageSize={8}
                       totalItems={prodTotalItems}
-                      className="border-t border-white/10 px-3 py-1.5"
+                      className="border-t border-[var(--border)] px-3 py-1.5"
                     />
                   )}
                 </div>
@@ -681,9 +681,9 @@ function PedidoModal({
                 </thead>
                 <tbody>
                   {lineas.map((l) => (
-                    <tr key={l.idProducto} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                      <td className="px-4 py-3 font-medium text-white">{l.nombre || `Producto #${l.idProducto}`}</td>
-                      <td className="px-4 py-3 text-center text-white/50">{l.unidadMedida || "—"}</td>
+                    <tr key={l.idProducto} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                      <td className="px-4 py-3 font-medium text-[var(--text-1)]">{l.nombre || `Producto #${l.idProducto}`}</td>
+                      <td className="px-4 py-3 text-center text-[var(--text-3)]">{l.unidadMedida || "—"}</td>
                       <td className="px-4 py-3">
                         <CantidadInput
                           unidadMedida={l.unidadMedida}
@@ -698,7 +698,7 @@ function PedidoModal({
                           onClick={() => eliminarLinea(l.idProducto)}
                           title="Quitar producto"
                           aria-label="Quitar producto"
-                          className="flex h-8 w-8 items-center justify-center rounded-none text-white/40 transition-colors hover:bg-red-500/10 hover:text-red-400"
+                          className="flex h-8 w-8 items-center justify-center rounded-none text-[var(--text-3)] transition-colors hover:bg-[var(--state-red-dim)] hover:text-[var(--state-red)]"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -709,15 +709,15 @@ function PedidoModal({
               </table>
             </div>
           ) : (
-            <div className="rounded-none border border-dashed border-white/10 px-4 py-8 text-center">
-              <p className="text-sm text-white/60">Todavía no agregaste productos a este pedido.</p>
-              <p className="mt-1 text-xs text-white/40">Buscá un producto arriba para sumarlo.</p>
+            <div className="rounded-none border border-dashed border-[var(--border)] px-4 py-8 text-center">
+              <p className="text-sm text-[var(--text-2)]">Todavía no agregaste productos a este pedido.</p>
+              <p className="mt-1 text-xs text-[var(--text-3)]">Buscá un producto arriba para sumarlo.</p>
             </div>
           )}
 
           {/* Pie */}
-          <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-            <span className="text-sm text-white/40">
+          <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+            <span className="text-sm text-[var(--text-3)]">
               {lineas.length > 0
                 ? `${lineas.length} producto${lineas.length !== 1 ? "s" : ""}`
                 : "Ningún producto seleccionado"}
@@ -726,7 +726,7 @@ function PedidoModal({
               <button
                 type="button"
                 onClick={onCerrar}
-                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white"
+                className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
               >
                 Cancelar
               </button>
