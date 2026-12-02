@@ -1,13 +1,14 @@
-/* Fuentes del diseño de registro de venta */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* Fuentes del proyecto */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 /*activa tailwind en todo el proyecto*/
 @import "tailwindcss";
 
-/* Fondo oscuro global */
+/* Fondo oscuro global + tipografía base del proyecto */
 html, body {
   background-color: #0b0f14;
   color: #e8ecf0;
+  font-family: var(--font-body);
 }
 
 /* Dropdown nativo (select) en dark mode: fondo y texto oscuros */
@@ -67,8 +68,8 @@ input[type="number"] {
   --text-1: #e8ecf0;
   --text-2: #9aa4b0;
   --text-3: #4a5568;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Tokens semánticos del tema (usar estos en componentes nuevos; son los que
