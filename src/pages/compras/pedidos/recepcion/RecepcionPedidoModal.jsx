@@ -32,6 +32,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
   const [lineas, setLineas] = useState([]);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState(null);
+  const [errores, setErrores] = useState({}); // validación pegada a cada campo
   const [exito, setExito] = useState(null);
 
   const prodRef = useRef(null);
@@ -206,24 +207,30 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
   const totalIva = iva5 + iva10;
 
   const handleSubmit = async () => {
-    if (!timbradoId) { setError("Seleccioná el timbrado del proveedor"); return; }
-    if (timbradoBloqueado) { setError(estadoTimbradoSel.msg); return; }
-    if (!numeroComprobante.match(/^\d{3}-\d{3}-\d{7}$/)) {
-      setError("El número de factura debe tener el formato 000-000-0000000"); return;
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaEmision)) { setError("Indicá la fecha de emisión"); return; }
-    if (fechaEmision > hoyAsuncion()) { setError("La fecha de emisión no puede ser futura"); return; }
-    if (lineas.length === 0) { setError("Agregá al menos un producto"); return; }
+    // Errores pegados a cada campo (igual que Nueva compra) + foco al primero.
+    const e = {};
+    if (!timbradoId) e.timbrado = "Seleccioná el timbrado del proveedor";
+    if (timbradoBloqueado) e.timbrado = estadoTimbradoSel.msg;
+    if (!numeroComprobante.match(/^\d{3}-\d{3}-\d{7}$/)) e.factura = "Formato: 000-000-0000000";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaEmision)) e.fecha = "Indicá la fecha de emisión";
+    else if (fechaEmision > hoyAsuncion()) e.fecha = "La fecha de emisión no puede ser futura";
+    if (lineas.length === 0) e.productos = "Agregá al menos un producto";
     for (const l of lineas) {
       const precio = Number(l.precioUnitario);
       const cant = Number(l.cantidad);
       const min = esPesable(l.producto) ? CANTIDAD_MINIMA_KG : 1;
-      if (!Number.isFinite(precio) || precio <= 0) { setError(`Indicá el precio de costo de "${l.producto.nombre}"`); return; }
-      if (!Number.isFinite(cant) || cant < min) {
-        setError(`La cantidad de "${l.producto.nombre}" debe ser al menos ${min}`);
-        return;
-      }
+      if (!Number.isFinite(precio) || precio <= 0) e.productos = `Indicá el precio de costo de "${l.producto.nombre}"`;
+      else if (!Number.isFinite(cant) || cant < min) e.productos = `La cantidad de "${l.producto.nombre}" debe ser al menos ${min}`;
     }
+    setErrores(e);
+    const focoError = (selector) => {
+      const el = document.querySelector(selector);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus({ preventScroll: true }); }
+    };
+    if (e.timbrado) { focoError("#rc-timbrado"); return; }
+    if (e.factura) { focoError("#rc-factura"); return; }
+    if (e.fecha) { focoError("#rc-fecha"); return; }
+    if (e.productos) { focoError(e.costoLinea || "#rc-productos"); return; }
     setGuardando(true);
     setError(null);
     try {
@@ -333,7 +340,7 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
               <select
                 id="rc-timbrado"
                 value={timbradoId}
-                onChange={(e) => setTimbradoId(e.target.value)}
+                onChange={(e) => { setTimbradoId(e.target.value); setErrores((er) => ({ ...er, timbrado: null })); }}
                 disabled={cargandoTimbrados}
                 className={`${S.field} mt-1 appearance-none`}
               >
@@ -378,6 +385,9 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                   <Settings2 size={13} /> Gestionar timbrados
                 </button>
               )}
+              {errores.timbrado && (
+                <p className="mt-1 text-[11px] text-[var(--state-red)]">{errores.timbrado}</p>
+              )}
             </div>
 
             <div>
@@ -389,11 +399,14 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                 <input
                   id="rc-factura"
                   value={numeroComprobante}
-                  onChange={(e) => setNumeroComprobante(formatoFactura(e.target.value))}
+                  onChange={(e) => { setNumeroComprobante(formatoFactura(e.target.value)); setErrores((er) => ({ ...er, factura: null })); }}
                   placeholder="000-000-0000000"
                   maxLength={15}
                   className={`${S.fieldMono} pl-[2.2rem]`}
                 />
+                {errores.factura && (
+                  <p className="mt-1 text-[11px] text-[var(--state-red)]">{errores.factura}</p>
+                )}
               </div>
             </div>
 
@@ -418,19 +431,25 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                   id="rc-fecha"
                   type="date"
                   value={fechaEmision}
-                  onChange={(e) => setFechaEmision(e.target.value)}
+                  onChange={(e) => { setFechaEmision(e.target.value); setErrores((er) => ({ ...er, fecha: null })); }}
                   className={`${S.field} pr-[2.2rem]`}
                 />
                 <span className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--text-3)]">
                   <Calendar size={14} />
                 </span>
               </div>
+              {errores.fecha && (
+                <p className="mt-1 text-[11px] text-[var(--state-red)]">{errores.fecha}</p>
+              )}
             </div>
           </div>
 
           {/* Productos precargados del pedido */}
           <div className="mt-1" ref={prodRef}>
             <label className={S.eyebrow}>Productos</label>
+            {errores.productos && (
+              <p className="mt-1 text-[11px] text-[var(--state-red)]">{errores.productos}</p>
+            )}
             <div className="relative mt-1">
               <SearchField
                 value={prodSearch}
@@ -532,8 +551,9 @@ export default function RecepcionPedidoModal({ pedido, onClose, onCambio }) {
                       type="number"
                       min="0"
                       step="1"
+                      id={`costo-${l.producto.id}`}
                       value={l.precioUnitario}
-                      onChange={(e) => actualizarPrecio(l.producto.id, e.target.value)}
+                      onChange={(e) => { actualizarPrecio(l.producto.id, e.target.value); setErrores((er) => ({ ...er, productos: null })); }}
                       className="w-28 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2 py-1 text-right text-sm font-mono text-[var(--text-1)] outline-none transition-colors focus:border-[var(--accent)]"
                     />
                   </div>

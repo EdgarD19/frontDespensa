@@ -39,6 +39,15 @@ export default function ClientesModal({
   const [form, setForm] = useState(FORM_INICIAL);
   const [errores, setErrores] = useState({});
   const formRef = useRef(null);
+  // Foco al primer campo al abrir (igual que Nuevo proveedor): el operador
+  // escribe el nombre apenas se abre el formulario.
+  useEffect(() => {
+    if (!abierto) return;
+    const el = formRef.current?.querySelector("[name=\"firstName\"]")
+      || formRef.current?.querySelector("input, select");
+    el?.focus({ preventScroll: true });
+  }, [abierto]);
+
   // Carga cognitiva: al fallar el guardado, saltar al PRIMER campo con error
   // (el usuario no debe buscar qué campo falló). Solo funciona si ese campo
   // existe en el formulario; el mensaje también está pegado al campo.
@@ -213,9 +222,8 @@ export default function ClientesModal({
   }
 
   const esJuridica = form.tipoCliente === "JURIDICA";
-  const puedeGuardar = esJuridica
-    ? form.razonSocial.trim() !== ""
-    : form.firstName.trim() !== "";
+  // (puedeGuardar ya no se usa: el botón Guardar queda siempre habilitado y
+  // la validación salta al primer campo con error, igual que Nuevo proveedor.)
 
   if (!abierto) return null;
 
@@ -519,7 +527,7 @@ export default function ClientesModal({
               className="flex-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] py-1.5 text-sm text-[var(--text-2)] hover:text-[var(--text-1)] transition-colors">
               Cancelar
             </button>
-            <button type="submit" disabled={guardando || !puedeGuardar}
+            <button type="submit" disabled={guardando}
               className="flex-1 rounded-none bg-[var(--accent)] py-1.5 text-sm font-semibold text-black hover:bg-[var(--accent-hover)] disabled:opacity-40 transition-colors">
               {guardando ? "Guardando..." : clienteEdit ? "Guardar cambios" : "Agregar cliente"}
             </button>

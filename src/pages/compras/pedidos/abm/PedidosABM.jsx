@@ -474,6 +474,7 @@ function PedidoModal({
   const esEditar = modo === "editar";
   const prodRef = useRef(null);
   const [formError, setFormError] = useState(null);
+  const [errores, setErrores] = useState({});
 
   useEffect(() => {
     const handler = (e) => {
@@ -545,14 +546,23 @@ function PedidoModal({
 
   const handleSubmit = () => {
     setFormError(null);
-    if (!form.idProveedor) return setFormError("Seleccioná un proveedor.");
-    if (lineas.length === 0) return setFormError("Agregá al menos un producto.");
+    setErrores({});
+    const focoError = (selector) => {
+      const el = document.querySelector(selector);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus({ preventScroll: true }); }
+    };
+    const e = {};
+    if (!form.idProveedor) e.proveedor = "Seleccioná un proveedor";
+    if (lineas.length === 0) e.productos = "Agregá al menos un producto";
     for (const l of lineas) {
       const cant = Number(l.cantidad);
       const min = esPesable(l) ? CANTIDAD_MINIMA_KG : 1;
-      if (!Number.isFinite(cant) || cant < min) {
-        return setFormError(`La cantidad de "${l.nombre}" debe ser al menos ${min}.`);
-      }
+      if (!Number.isFinite(cant) || cant < min) e.productos = `La cantidad de "${l.nombre}" debe ser al menos ${min}`;
+    }
+    if (Object.keys(e).length > 0) {
+      setErrores(e);
+      if (e.proveedor) return focoError("#pedido-proveedor");
+      return focoError("#pedido-productos");
     }
     onGuardar({
       idProveedor: Number(form.idProveedor),
@@ -591,8 +601,9 @@ function PedidoModal({
                 Proveedor <span className="text-[var(--state-red)]">*</span>
               </span>
               <select
+                id="pedido-proveedor"
                 value={form.idProveedor}
-                onChange={(e) => { setForm({ ...form, idProveedor: e.target.value }); setFormError(null); }}
+                onChange={(e) => { setForm({ ...form, idProveedor: e.target.value }); setFormError(null); setErrores((er) => ({ ...er, proveedor: null })); }}
                 className={`${fieldClass} cursor-pointer`}
               >
                 <option value="" className="bg-[var(--bg-panel)]">Seleccionar proveedor</option>
@@ -605,6 +616,9 @@ function PedidoModal({
                   <option key={p.id ?? p.idProveedor} value={p.id ?? p.idProveedor} className="bg-[var(--bg-panel)]">{p.tipoPersona === "FISICA" ? [p.nombre, p.apellido].filter(Boolean).join(" ") : p.nombre}</option>
                 ))}
               </select>
+              {errores.proveedor && (
+                <p className="text-[11px] text-[var(--state-red)]">{errores.proveedor}</p>
+              )}
             </label>
 
             <label className="block space-y-1">
@@ -622,9 +636,13 @@ function PedidoModal({
           <div className="space-y-1">
             <span className="text-xs text-[var(--text-3)]">Productos</span>
             <div ref={prodRef} className="relative">
+              {errores.productos && (
+                <p className="text-[11px] text-[var(--state-red)]">{errores.productos}</p>
+              )}
               <SearchField
+                id="pedido-productos"
                 value={prodSearch}
-                onChange={(v) => { setProdSearch(v); setProdPage(0); setShowProd(true); }}
+                onChange={(v) => { setProdSearch(v); setProdPage(0); setShowProd(true); setErrores((er) => ({ ...er, productos: null })); }}
                 onFocus={() => { setProdPage(0); setShowProd(true); }}
                 placeholder="Buscar producto por nombre..."
                 ariaLabel="Buscar producto por nombre"
