@@ -316,7 +316,7 @@ export default function PedidosABM() {
                       e === "cancelado" ? "opacity-60" : ""
                     }`}
                   >
-                    <td className="px-4 py-3 font-mono text-xs text-[var(--text-3)]">#{p.idPedido}</td>
+                    <td className="px-4 py-3 font-mono text-xs text-[var(--text-2)]">#{p.idPedido}</td>
                     <td className="px-4 py-3 font-medium text-[var(--text-1)]">{nombrePedidoProveedor(p)}</td>
                     <td className="whitespace-nowrap px-4 py-3 text-[var(--text-2)]">{fmtFecha(p.fechaCreacion)}</td>
                     <td className="px-4 py-3">

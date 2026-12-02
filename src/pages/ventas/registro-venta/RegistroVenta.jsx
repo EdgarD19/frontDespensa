@@ -1150,7 +1150,7 @@ export default function RegistroVenta() {
                         ? "border-[var(--state-amber-dim)] bg-[var(--state-amber-dim)] text-[var(--state-amber)]"
                         : cambio > 0
                           ? "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent-text)]"
-                          : "border-[var(--border)] bg-[var(--bg-field)] text-[var(--text-4)]"
+                          : "border-[var(--border)] bg-[var(--bg-field)] text-[var(--text-3)]"
                     }`}
                     style={MONO}>
                     {formatMoney(faltante > 0 ? faltante : cambio)}
