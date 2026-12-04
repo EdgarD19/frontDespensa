@@ -58,17 +58,17 @@ const unidad = (p) => unidadDe(p.unidadMedida);
 /* ───────── Piezas de UI ───────── */
 
 function Skeleton({ className = "" }) {
-  return <div className={`animate-pulse bg-white/[0.06] ${className}`} />;
+  return <div className={`animate-pulse bg-[var(--bg-hover)] ${className}`} />;
 }
 
 function SectionHeader({ icon: Icon, iconClass, title, hint }) {
   return (
-    <div className="flex shrink-0 items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+    <div className="flex shrink-0 items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3.5">
+      <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
         <Icon className={`h-4 w-4 ${iconClass}`} aria-hidden="true" />
         {title}
       </h2>
-      <span className="text-xs text-white/45">{hint}</span>
+      <span className="text-xs text-[var(--text-3)]">{hint}</span>
     </div>
   );
 }
@@ -76,21 +76,21 @@ function SectionHeader({ icon: Icon, iconClass, title, hint }) {
 function EmptyState({ icon: Icon, title, text }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 py-14 text-center">
-      <Icon className="h-8 w-8 text-white/15" aria-hidden="true" />
-      <p className="text-sm font-medium text-white/70">{title}</p>
-      <p className="max-w-xs text-xs text-white/40">{text}</p>
+      <Icon className="h-8 w-8 text-[var(--text-4)]" aria-hidden="true" />
+      <p className="text-sm font-medium text-[var(--text-2)]">{title}</p>
+      <p className="max-w-xs text-xs text-[var(--text-3)]">{text}</p>
     </div>
   );
 }
 
-function Kpi({ label, value, tone = "text-white", sub }) {
+function Kpi({ label, value, tone = "text-[var(--text-1)]", sub }) {
   return (
     <div className="px-5 py-4">
-      <p className="text-xs text-white/50">{label}</p>
+      <p className="text-xs text-[var(--text-3)]">{label}</p>
       <p className={`mt-1.5 truncate text-xl font-semibold tracking-tight sm:text-2xl ${tone}`} style={MONO}>
         {value}
       </p>
-      {sub && <p className="mt-0.5 truncate text-xs text-white/35">{sub}</p>}
+      {sub && <p className="mt-0.5 truncate text-xs text-[var(--text-4)]">{sub}</p>}
     </div>
   );
 }
@@ -99,7 +99,7 @@ function DashboardSkeleton() {
   return (
     <div className="space-y-4" aria-busy="true" aria-live="polite">
       <span className="sr-only">Cargando dashboard…</span>
-      <div className={`${CARD} grid grid-cols-2 divide-x divide-white/10`}>
+      <div className={`${CARD} grid grid-cols-2 divide-x divide-[var(--border)]`}>
         {[0, 1].map((i) => (
           <div key={i} className="space-y-3 px-5 py-4">
             <Skeleton className="h-3 w-20" />
@@ -230,14 +230,14 @@ export default function DashboardVentas() {
       {error && (
         <div
           role="alert"
-          className={`${CARD} flex flex-wrap items-center gap-3 border-red-500/30 bg-red-500/[0.06] p-3 text-sm text-red-300`}
+          className={`${CARD} flex flex-wrap items-center gap-3 border-red-500/30 bg-red-500/[0.06] p-3 text-sm text-[var(--state-red)]`}
         >
           <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span className="min-w-0 flex-1">{error}</span>
           <button
             type="button"
             onClick={() => setReintento((n) => n + 1)}
-            className={`rounded-none border border-red-400/40 px-3 py-1 text-xs font-medium text-red-200 transition-colors hover:bg-red-500/20 ${FOCUS}`}
+            className={`rounded-none border border-red-400/40 px-3 py-1 text-xs font-medium text-[var(--state-red)] transition-colors hover:bg-red-500/20 ${FOCUS}`}
           >
             Reintentar
           </button>
@@ -251,18 +251,18 @@ export default function DashboardVentas() {
           {/* ── Resumen de stock: una sola franja con lo accionable ── */}
           <section
             aria-label="Resumen de stock"
-            className={`${CARD} grid grid-cols-2 divide-x divide-white/10`}
+            className={`${CARD} grid grid-cols-2 divide-x divide-[var(--border)]`}
           >
             <Kpi
               label="Para reponer"
               value={stockBajo?.length ?? 0}
-              tone={(stockBajo?.length ?? 0) > 0 ? "text-orange-300" : "text-white/50"}
+              tone={(stockBajo?.length ?? 0) > 0 ? "text-orange-300" : "text-[var(--text-3)]"}
               sub="productos en o bajo su mínimo"
             />
             <Kpi
               label="Agotados"
               value={agotados}
-              tone={agotados > 0 ? "text-red-300" : "text-white"}
+              tone={agotados > 0 ? "text-[var(--state-red)]" : "text-[var(--text-1)]"}
               sub={agotados > 0 ? "sin stock" : "ninguno"}
             />
           </section>
@@ -291,8 +291,8 @@ export default function DashboardVentas() {
                   onClick={() => setSoloAgotados((v) => !v)}
                   className={`h-9 shrink-0 border px-2.5 text-xs font-medium transition-colors ${FOCUS} ${
                     soloAgotados
-                      ? "border-red-400/50 bg-red-500/15 text-red-200"
-                      : "border-white/10 text-white/55 hover:bg-white/[0.04] hover:text-white"
+                      ? "border-red-400/50 bg-red-500/15 text-[var(--state-red)]"
+                      : "border-[var(--border)] text-[var(--text-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
                   }`}
                 >
                   Solo agotados
@@ -320,19 +320,19 @@ export default function DashboardVentas() {
                   />
                 )
               ) : (
-                <ul className="max-h-[28rem] divide-y divide-white/10 overflow-y-auto">
+                <ul className="max-h-[28rem] divide-y divide-[var(--border)] overflow-y-auto">
                   {stockBajoFiltrado.map((p) => {
                     const stock = Number(p.stockActual) || 0;
                     const critico = stock <= 0;
                     return (
-                      <li key={p.id} className="px-5 py-3 transition-colors hover:bg-white/[0.03]">
+                      <li key={p.id} className="px-5 py-3 transition-colors hover:bg-[var(--bg-subtle)]">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="truncate text-sm text-white/85">{p.nombre}</p>
+                            <p className="truncate text-sm text-[var(--text-2)]">{p.nombre}</p>
                           </div>
                           <div className="shrink-0 text-right">
                             <p
-                              className={`inline-flex items-center gap-1 text-sm font-semibold ${critico ? "text-red-300" : "text-white"}`}
+                              className={`inline-flex items-center gap-1 text-sm font-semibold ${critico ? "text-[var(--state-red)]" : "text-[var(--text-1)]"}`}
                               style={MONO}
                             >
                               {critico && <AlertTriangle className="h-3 w-3" aria-hidden="true" />}
@@ -365,7 +365,7 @@ export default function DashboardVentas() {
                 <div
                   role="group"
                   aria-label="Período de más vendidos"
-                  className="grid grid-cols-4 divide-x divide-white/10 border border-white/10"
+                  className="grid grid-cols-4 divide-x divide-[var(--border)] border border-[var(--border)]"
                 >
                   {RANGOS.map((r) => {
                     const activo = rango === r.id;
@@ -377,8 +377,8 @@ export default function DashboardVentas() {
                         onClick={() => setRango(r.id)}
                         className={`px-1 py-1.5 text-xs font-medium transition-colors ${FOCUS} ${
                           activo
-                            ? "bg-[var(--accent-dim)] text-[var(--accent)]"
-                            : "text-white/55 hover:bg-white/[0.04] hover:text-white"
+                            ? "bg-[var(--accent-dim)] text-[var(--accent-text)]"
+                            : "text-[var(--text-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
                         }`}
                       >
                         {r.label}
@@ -422,7 +422,7 @@ export default function DashboardVentas() {
                 )
               ) : (
                 <ol
-                  className={`flex-1 divide-y divide-white/10 transition-opacity ${cargando ? "opacity-50" : "opacity-100"}`}
+                  className={`flex-1 divide-y divide-[var(--border)] transition-opacity ${cargando ? "opacity-50" : "opacity-100"}`}
                 >
                   {masVendidosFiltrado.map((p, i) => {
                     const primero = i === 0;
@@ -431,17 +431,17 @@ export default function DashboardVentas() {
                         <div className="flex items-baseline justify-between gap-3">
                           <p className="flex min-w-0 items-baseline gap-2 text-sm">
                             <span
-                              className={`w-4 shrink-0 text-xs ${primero ? "font-semibold text-amber-400" : "text-white/35"}`}
+                              className={`w-4 shrink-0 text-xs ${primero ? "font-semibold text-[var(--state-amber)]" : "text-[var(--text-4)]"}`}
                               style={MONO}
                             >
                               {i + 1}
                             </span>
-                            <span className={`truncate ${primero ? "font-medium text-white" : "text-white/80"}`}>
+                            <span className={`truncate ${primero ? "font-medium text-[var(--text-1)]" : "text-[var(--text-2)]"}`}>
                               {p.nombre}
                             </span>
                           </p>
-                          <p className="shrink-0 text-sm text-emerald-400" style={MONO}>
-                            {fmtNumero(p.unidades)} <span className="font-normal text-white/45">{p.unidad}</span>
+                          <p className="shrink-0 text-sm text-[var(--state-emerald)]" style={MONO}>
+                            {fmtNumero(p.unidades)} <span className="font-normal text-[var(--text-3)]">{p.unidad}</span>
                           </p>
                         </div>
                       </li>

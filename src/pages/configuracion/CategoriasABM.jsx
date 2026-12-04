@@ -8,11 +8,11 @@ import { CategoriasProvider, SeccionCategorias, SeccionSubcategorias } from "../
 function AccordionSection({ titulo, defaultOpen = false, children }) {
   const [open, setOpen] = useState(defaultOpen);
   return (
-    <div className="border border-white/10 rounded-none overflow-hidden">
+    <div className="border border-[var(--border)] rounded-none overflow-hidden">
       <button onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-3.5 bg-white/[0.03] hover:bg-white/[0.06] transition-colors text-left">
-        <h3 className="text-white font-medium text-sm">{titulo}</h3>
-        <ChevronDown className={`w-4 h-4 text-white/40 transition-transform ${open ? "" : "-rotate-90"}`} />
+        className="w-full flex items-center justify-between px-5 py-3.5 bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] transition-colors text-left">
+        <h3 className="text-[var(--text-1)] font-medium text-sm">{titulo}</h3>
+        <ChevronDown className={`w-4 h-4 text-[var(--text-3)] transition-transform ${open ? "" : "-rotate-90"}`} />
       </button>
       {open && <div className="p-4">{children}</div>}
     </div>

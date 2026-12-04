@@ -1,14 +1,11 @@
 import { useState } from "react";
 import { Lock, LockOpen, Wallet, Loader2 } from "lucide-react";
 import PageHeader from "../../components/ui/PageHeader";
-import { CARD, LABEL, BTN_PRIMARIO, BTN_SECUNDARIO, THEAD_ROW } from "../../components/ui/styles";
+import { CARD, LABEL, BTN_PRIMARIO, BTN_SECUNDARIO, THEAD_ROW, INPUT } from "../../components/ui/styles";
 import { formatMoney, soloDigitos } from "../ventas/registro-venta/utils";
 import {
   getSesion, getUltimaCerrada, resumenSesion, abrirCaja, cerrarCaja,
 } from "./mock";
-
-const INPUT =
-  "h-11 w-full rounded-none border border-white/10 bg-white/[0.03] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
 
 // MOCK: pantalla de demostración mientras el back no exponga la API de caja.
 export default function AperturaCierre() {
@@ -71,25 +68,25 @@ export default function AperturaCierre() {
       <PageHeader backTo="/caja" title="Apertura y cierre de caja" />
 
       {error && (
-        <p className="rounded-none border border-red-500/20 bg-red-500/5 px-3 py-2 text-sm text-red-300">{error}</p>
+        <p className="rounded-none border border-red-500/20 bg-[var(--state-red-dim)] px-3 py-2 text-sm text-[var(--state-red)]">{error}</p>
       )}
 
       {!sesion ? (
         <div className={`${CARD} max-w-md space-y-4 p-5`}>
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-none border border-[var(--accent)]/15 bg-[var(--accent)]/8 text-[var(--accent)]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-none border border-[var(--accent)]/15 bg-[var(--accent)]/8 text-[var(--accent-text)]">
               <LockOpen className="h-5 w-5" />
             </div>
             <div>
-              <h2 className="text-sm font-semibold text-white">Abrir caja</h2>
-              <p className="text-xs text-white/40">Efectivo con el que inicia el día.</p>
+              <h2 className="text-sm font-semibold text-[var(--text-1)]">Abrir caja</h2>
+              <p className="text-xs text-[var(--text-3)]">Efectivo con el que inicia el día.</p>
             </div>
           </div>
           {ultimaCerrada && (
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-[var(--text-3)]">
               Último cierre: {fmtHora(ultimaCerrada.fechaCierre)} — contado {formatMoney(ultimaCerrada.contado)}
               {ultimaCerrada.diferencia !== 0 && (
-                <span className={ultimaCerrada.diferencia < 0 ? "text-red-400" : "text-amber-400"}>
+                <span className={ultimaCerrada.diferencia < 0 ? "text-[var(--state-red)]" : "text-[var(--state-amber)]"}>
                   {" "}· diferencia {formatMoney(ultimaCerrada.diferencia)}
                 </span>
               )}
@@ -120,12 +117,12 @@ export default function AperturaCierre() {
           <div className={`${CARD} space-y-4 p-5`}>
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-none border border-[var(--accent)]/15 bg-[var(--accent)]/8 text-[var(--accent)]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-none border border-[var(--accent)]/15 bg-[var(--accent)]/8 text-[var(--accent-text)]">
                   <Lock className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-white">Caja abierta</h2>
-                  <p className="text-xs text-white/40">Apertura: {fmtHora(sesion.fechaApertura)}</p>
+                  <h2 className="text-sm font-semibold text-[var(--text-1)]">Caja abierta</h2>
+                  <p className="text-xs text-[var(--text-3)]">Apertura: {fmtHora(sesion.fechaApertura)}</p>
                 </div>
               </div>
               {!mostrarCierre && (
@@ -144,11 +141,11 @@ export default function AperturaCierre() {
                 </tr>
               </thead>
               <tbody>
-                <tr className="border-b border-white/10 last:border-0">
+                <tr className="border-b border-[var(--border)] last:border-0">
                   <td className="px-4 py-2 tabular-nums">{formatMoney(resumen.sesion.montoInicial)}</td>
-                  <td className="px-4 py-2 tabular-nums text-[var(--accent)]">{formatMoney(resumen.ingresos)}</td>
-                  <td className="px-4 py-2 tabular-nums text-red-400">{formatMoney(resumen.egresos)}</td>
-                  <td className="px-4 py-2 text-right font-semibold tabular-nums text-white">{formatMoney(resumen.esperado)}</td>
+                  <td className="px-4 py-2 tabular-nums text-[var(--accent-text)]">{formatMoney(resumen.ingresos)}</td>
+                  <td className="px-4 py-2 tabular-nums text-[var(--state-red)]">{formatMoney(resumen.egresos)}</td>
+                  <td className="px-4 py-2 text-right font-semibold tabular-nums text-[var(--text-1)]">{formatMoney(resumen.esperado)}</td>
                 </tr>
               </tbody>
             </table>
@@ -156,7 +153,7 @@ export default function AperturaCierre() {
 
           {mostrarCierre && (
             <div className={`${CARD} max-w-md space-y-4 p-5`}>
-              <h2 className="text-sm font-semibold text-white">Cerrar caja</h2>
+              <h2 className="text-sm font-semibold text-[var(--text-1)]">Cerrar caja</h2>
               <form onSubmit={handleCerrar} className="space-y-4">
                 <div>
                   <label htmlFor="caja-monto-contado" className={LABEL}>Efectivo contado (Gs.)</label>
@@ -172,7 +169,7 @@ export default function AperturaCierre() {
                     className={`${INPUT} mt-1`}
                   />
                   {esperadoDeCierre !== null && (
-                    <p className={`mt-1 text-xs ${esperadoDeCierre === 0 ? "text-white/40" : esperadoDeCierre < 0 ? "text-red-400" : "text-amber-400"}`}>
+                    <p className={`mt-1 text-xs ${esperadoDeCierre === 0 ? "text-[var(--text-3)]" : esperadoDeCierre < 0 ? "text-[var(--state-red)]" : "text-[var(--state-amber)]"}`}>
                       {esperadoDeCierre === 0
                         ? "Coincide con lo esperado."
                         : `${esperadoDeCierre < 0 ? "Faltan" : "Sobran"} ${formatMoney(Math.abs(esperadoDeCierre))} respecto a lo esperado.`}

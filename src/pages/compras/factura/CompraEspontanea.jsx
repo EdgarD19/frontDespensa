@@ -81,6 +81,7 @@ export default function CompraEspontanea({ onVolver }) {
   const [lineas, setLineas] = useState([]);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState(null);
+  const [errores, setErrores] = useState({}); // errores de validación pegados a cada campo
   const [exito, setExito] = useState(null);
 
   const provRef = useRef(null);
@@ -162,6 +163,7 @@ export default function CompraEspontanea({ onVolver }) {
     } else {
       let costo = Number(prod.precioCompra);
       if (!(costo > 0)) costo = await getPrecioCompraVigente(prod.id);
+      setErrores((er) => ({ ...er, productos: null }));
       setLineas((prev) => [...prev, {
         producto: prod,
         cantidad: esPesable(prod) ? 1.0 : 1,
@@ -216,25 +218,35 @@ export default function CompraEspontanea({ onVolver }) {
   const totalIva = iva5 + iva10;
 
   const handleSubmit = async () => {
-    if (!proveedorSel) { setError("Seleccioná un proveedor"); return; }
-    if (!timbradoId) { setError("Seleccioná el timbrado del proveedor"); return; }
-    if (timbradoBloqueado) { setError(estadoTimbradoSel.msg); return; }
-    if (!numeroComprobante.match(/^\d{3}-\d{3}-\d{7}$/)) {
-      setError("El número de factura debe tener el formato 000-000-0000000"); return;
-    }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaEmision)) { setError("Indicá la fecha de emisión"); return; }
-    if (fechaEmision > hoyAsuncion()) { setError("La fecha de emisión no puede ser futura"); return; }
-    if (lineas.length === 0) { setError("Agregá al menos un producto"); return; }
+    // Errores pegados a cada campo (como en Nuevo proveedor) + foco al primero.
+    const e = {};
+    if (!proveedorSel) e.proveedor = "Seleccioná un proveedor";
+    if (!timbradoId) e.timbrado = "Seleccioná el timbrado del proveedor";
+    if (timbradoBloqueado) e.timbrado = estadoTimbradoSel.msg;
+    if (!numeroComprobante.match(/^\d{3}-\d{3}-\d{7}$/)) e.factura = "Formato: 000-000-0000000";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fechaEmision)) e.fecha = "Indicá la fecha de emisión";
+    else if (fechaEmision > hoyAsuncion()) e.fecha = "La fecha de emisión no puede ser futura";
+    if (lineas.length === 0) e.productos = "Agregá al menos un producto";
     for (const l of lineas) {
       const precio = Number(l.precioUnitario);
       const cant = Number(l.cantidad);
       const min = esPesable(l.producto) ? CANTIDAD_MINIMA_KG : 1;
-      if (!Number.isFinite(precio) || precio <= 0) { setError(`Indicá el precio de costo de "${l.producto.nombre}"`); return; }
-      if (!Number.isFinite(cant) || cant < min) {
-        setError(`La cantidad de "${l.producto.nombre}" debe ser al menos ${min}`);
-        return;
+      if (!Number.isFinite(precio) || precio <= 0) {
+        e.productos = `Indicá el precio de costo de "${l.producto.nombre}"`;
+        e.costoLinea = `#costo-${l.producto.id}`;
       }
+      else if (!Number.isFinite(cant) || cant < min) e.productos = `La cantidad de "${l.producto.nombre}" debe ser al menos ${min}`;
     }
+    setErrores(e);
+    const focoError = (selector) => {
+      const el = document.querySelector(selector);
+      if (el) { el.scrollIntoView({ behavior: "smooth", block: "center" }); el.focus({ preventScroll: true }); }
+    };
+    if (e.proveedor) { focoError("#proveedor"); return; }
+    if (e.timbrado) { focoError("#timbrado"); return; }
+    if (e.factura) { focoError("#factura"); return; }
+    if (e.fecha) { focoError("#fecha"); return; }
+    if (e.productos) { focoError(e.costoLinea || "#buscar"); return; }
     setGuardando(true);
     setError(null);
     try {
@@ -274,7 +286,7 @@ export default function CompraEspontanea({ onVolver }) {
     return (
       /* Resumen como modal, con cabecera alineada a la pantalla ("Nueva compra") */
       <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div className="bg-[#0c0c0e] border border-white/10 rounded-none w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+        <div className="bg-[var(--bg-panel)] border border-[var(--border)] rounded-none w-full max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
         <ResumenCompraExito
         titulo="Factura registrada correctamente"
         datos={[
@@ -294,7 +306,7 @@ export default function CompraEspontanea({ onVolver }) {
         {onVolver && (
           <button
             onClick={onVolver}
-            className="px-5 py-3 bg-white/5 text-white border border-white/10 text-sm font-medium hover:bg-white/10 transition-colors rounded-none"
+            className="px-5 py-3 bg-[var(--bg-subtle)] text-[var(--text-1)] border border-[var(--border)] text-sm font-medium hover:bg-[var(--bg-hover)] transition-colors rounded-none"
           >
             Volver
           </button>
@@ -309,23 +321,24 @@ export default function CompraEspontanea({ onVolver }) {
     <div className="space-y-0">
       {/* Error */}
       {error && (
-        <div className="rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300 mb-5">
+        <div className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)] mb-5">
           {error}
         </div>
       )}
 
       {/* Panel principal */}
-      <section className="rounded-none border border-white/10 bg-[#0c0c0e] p-4 sm:p-5">
+      <section className="rounded-none border border-[var(--border)] bg-[var(--bg-panel)] p-4 sm:p-5">
         {/* Proveedor */}
         <label className={S.eyebrow} htmlFor="proveedor">Proveedor *</label>
         <div className="relative mt-1" ref={provRef}>
-          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+          <span className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--text-3)]">
             <Truck size={16} />
           </span>
           <input
             id="proveedor"
+            autoFocus
             value={proveedorSearch}
-            onChange={(e) => { setProveedorSearch(e.target.value); setProveedorSel(null); setShowProveedores(true); }}
+            onChange={(e) => { setProveedorSearch(e.target.value); setProveedorSel(null); setShowProveedores(true); setErrores((er) => ({ ...er, proveedor: null })); }}
             onFocus={() => setShowProveedores(true)}
             placeholder="Buscar proveedor..."
             className={`${S.field} pl-[2.5rem]`}
@@ -333,7 +346,7 @@ export default function CompraEspontanea({ onVolver }) {
           {showProveedores && (
             <div className={S.dropdown}>
               {proveedores.length === 0 ? (
-                <div className="px-2.5 py-1.5 text-sm italic text-white/40">Sin resultados</div>
+                <div className="px-2.5 py-1.5 text-sm italic text-[var(--text-3)]">Sin resultados</div>
               ) : proveedores.map((p) => {
                 const id = p.id ?? p.idProveedor;
                 return (
@@ -349,25 +362,28 @@ export default function CompraEspontanea({ onVolver }) {
             </div>
           )}
         </div>
+        {errores.proveedor && (
+          <p className="mt-1 text-[11px] text-[var(--state-red)]">{errores.proveedor}</p>
+        )}
 
         {/* Info proveedor */}
         {proveedorSel && !showProveedores && (
-          <dl className="mt-2.5 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1.5 rounded-none border border-white/10 bg-white/[0.03] p-3.5">
+          <dl className="mt-2.5 grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-1.5 rounded-none border border-[var(--border)] bg-[var(--bg-field)] p-3.5">
             <div>
               <dt className={S.eyebrow}>RUC / Doc.</dt>
-              <dd className="text-[0.8125rem] font-medium text-white">{proveedorSel.numeroDocumento || "—"}</dd>
+              <dd className="text-[0.8125rem] font-medium text-[var(--text-1)]">{proveedorSel.numeroDocumento || "—"}</dd>
             </div>
             <div>
               <dt className={S.eyebrow}>Razón social</dt>
-              <dd className="text-[0.8125rem] font-medium text-white">{proveedorSel.tipoPersona !== "JURIDICA" ? [proveedorSel.nombre, proveedorSel.apellido].filter(Boolean).join(" ") : (proveedorSel.nombreRazonSocial || proveedorSel.nombre || "—")}</dd>
+              <dd className="text-[0.8125rem] font-medium text-[var(--text-1)]">{proveedorSel.tipoPersona !== "JURIDICA" ? [proveedorSel.nombre, proveedorSel.apellido].filter(Boolean).join(" ") : (proveedorSel.nombreRazonSocial || proveedorSel.nombre || "—")}</dd>
             </div>
             <div>
               <dt className={S.eyebrow}>Dirección</dt>
-              <dd className="text-[0.8125rem] font-medium text-white">{proveedorSel.direccion || "—"}</dd>
+              <dd className="text-[0.8125rem] font-medium text-[var(--text-1)]">{proveedorSel.direccion || "—"}</dd>
             </div>
             <div>
               <dt className={S.eyebrow}>Celular</dt>
-              <dd className="text-[0.8125rem] font-medium text-white">{proveedorSel.celular || proveedorSel.telefono || "—"}</dd>
+              <dd className="text-[0.8125rem] font-medium text-[var(--text-1)]">{proveedorSel.celular || proveedorSel.telefono || "—"}</dd>
             </div>
           </dl>
         )}
@@ -381,7 +397,7 @@ export default function CompraEspontanea({ onVolver }) {
               <select
                 id="timbrado"
                 value={timbradoId}
-                onChange={(e) => setTimbradoId(e.target.value)}
+                onChange={(e) => { setTimbradoId(e.target.value); setErrores((er) => ({ ...er, timbrado: null })); }}
                 disabled={!proveedorSel || cargandoTimbrados}
                 className={`${S.field} appearance-none pr-8`}
               >
@@ -408,14 +424,14 @@ export default function CompraEspontanea({ onVolver }) {
 
               {/* Aviso visual de timbrado no vigente */}
               {timbradoSel && estadoTimbradoSel && estadoTimbradoSel.tipo !== "vigente" && (
-                <p className="mt-1.5 rounded-none border border-red-500/30 bg-red-500/10 px-2.5 py-1.5 text-xs text-red-300">
+                <p className="mt-1.5 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-2.5 py-1.5 text-xs text-[var(--state-red)]">
                   {estadoTimbradoSel.msg}
                 </p>
               )}
               {proveedorSel && timbrados.length === 0 && !cargandoTimbrados && (
                 <button
                   onClick={() => setShowTimbradosModal(true)}
-                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:text-[var(--accent)] transition-colors"
+                  className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)] transition-colors"
                   type="button"
                 >
                   <Plus size={13} /> Registrar timbrado
@@ -425,7 +441,7 @@ export default function CompraEspontanea({ onVolver }) {
             {proveedorSel && timbrados.length > 0 && (
               <button
                 onClick={() => setShowTimbradosModal(true)}
-                className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-white/40 hover:text-white transition-colors"
+                className="mt-1.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
                 type="button"
               >
                 <Settings2 size={13} /> Gestionar timbrados
@@ -437,17 +453,20 @@ export default function CompraEspontanea({ onVolver }) {
           <div>
             <label className={S.eyebrow} htmlFor="factura">N° factura *</label>
             <div className="relative mt-1">
-              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+              <span className="absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--text-3)]">
                 <FileText size={14} />
               </span>
               <input
                 id="factura"
                 value={numeroComprobante}
-                onChange={(e) => setNumeroComprobante(formatoFactura(e.target.value))}
+                onChange={(e) => { setNumeroComprobante(formatoFactura(e.target.value)); setErrores((er) => ({ ...er, factura: null })); }}
                 placeholder="XXX-XXX-XXXXXXX"
                 maxLength={15}
                 className={`${S.fieldMono} pl-[2.2rem]`}
               />
+              {errores.factura && (
+                <p className="mt-1 text-[11px] text-[var(--state-red)]">{errores.factura}</p>
+              )}
             </div>
           </div>
 
@@ -474,24 +493,30 @@ export default function CompraEspontanea({ onVolver }) {
                 id="fecha"
                 type="date"
                 value={fechaEmision}
-                onChange={(e) => setFechaEmision(e.target.value)}
+                onChange={(e) => { setFechaEmision(e.target.value); setErrores((er) => ({ ...er, fecha: null })); }}
                 className={`${S.field} pr-[2.2rem]`}
               />
-              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-white/40">
+              <span className="absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[var(--text-3)]">
                 <Calendar size={14} />
               </span>
             </div>
+            {errores.fecha && (
+              <p className="mt-1 text-[11px] text-[var(--state-red)]">{errores.fecha}</p>
+            )}
           </div>
         </div>
 
         {/* Productos */}
         <div className="mt-4" ref={prodRef}>
           <label className={S.eyebrow} htmlFor="buscar">Productos</label>
+          {errores.productos && (
+            <p className="mt-1 text-[11px] text-[var(--state-red)]">{errores.productos}</p>
+          )}
           <div className="relative mt-1">
             <SearchField
               id="buscar"
             value={prodSearch}
-            onChange={(v) => { setProdSearch(v); setShowProductos(true); }}
+            onChange={(v) => { setProdSearch(v); setShowProductos(true); setErrores((er) => ({ ...er, productos: null })); }}
             onEnter={(e) => { e.preventDefault(); buscarPorCodigo(prodSearch); }}
             onFocus={() => setShowProductos(true)}
             placeholder="Escanear código de barras o buscar por nombre..."
@@ -504,7 +529,7 @@ export default function CompraEspontanea({ onVolver }) {
                   onClick={() => setProdSearch("")}
                   title="Limpiar búsqueda"
                   aria-label="Limpiar búsqueda"
-                  className="p-1.5 text-white/40 hover:text-white transition-colors"
+                  className="p-1.5 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
                 >
                   <X size={16} />
                 </button>
@@ -515,7 +540,7 @@ export default function CompraEspontanea({ onVolver }) {
                   onClick={() => buscarPorCodigo(prodSearch)}
                   title="Buscar por código"
                   aria-label="Buscar por código de barras"
-                  className="p-1.5 text-white/40 hover:text-white transition-colors"
+                  className="p-1.5 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
                 >
                   <Barcode size={16} />
                 </button>
@@ -526,14 +551,14 @@ export default function CompraEspontanea({ onVolver }) {
             {showProductos && (
               <div className={S.dropdown}>
                 {productos.length === 0 ? (
-                  <div className="px-2.5 py-1.5 text-sm italic text-white/40">Sin resultados</div>
+                  <div className="px-2.5 py-1.5 text-sm italic text-[var(--text-3)]">Sin resultados</div>
                 ) : productos.map((p) => (
                   <button
                     key={p.id} type="button" onClick={() => agregarLinea(p)}
                     className={`${S.dropdownItem} flex items-center justify-between`}
                   >
                     <span>{p.nombre}</span>
-                    <span className="text-xs text-white/40">
+                    <span className="text-xs text-[var(--text-3)]">
                       {Number(p.precioCompra) > 0
                         ? money(p.precioCompra)
                         : "Sin costo registrado"}
@@ -550,33 +575,33 @@ export default function CompraEspontanea({ onVolver }) {
         <div className="mt-3 max-h-[26vh] overflow-y-auto rounded-none">
           <div className="w-full grid grid-cols-[1fr_80px_90px_64px_120px_120px_36px] gap-x-2 gap-y-1 items-center">
             {/* Headers */}
-            <div className="pb-1 pl-3 text-left text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Producto</div>
-            <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">U.M.</div>
-            <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Cantidad</div>
-            <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">IVA %</div>
-            <div className="pb-1 text-right text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Precio costo</div>
-            <div className="pb-1 pr-3 text-right text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Importe</div>
+            <div className="pb-1 pl-3 text-left text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Producto</div>
+            <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">U.M.</div>
+            <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Cantidad</div>
+            <div className="pb-1 text-center text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">IVA %</div>
+            <div className="pb-1 text-right text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Precio costo</div>
+            <div className="pb-1 pr-3 text-right text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Importe</div>
             <div className="pb-1"></div>
 
             {/* Filas */}
             {lineas.length === 0 ? (
-              <div className="col-span-7 text-center py-6 text-sm text-white/40 border border-dashed border-white/10 rounded-none">
+              <div className="col-span-7 text-center py-6 text-sm text-[var(--text-3)] border border-dashed border-[var(--border)] rounded-none">
                 Todavía no agregaste productos a esta factura.
               </div>
             ) : lineas.map((l) => (
               <React.Fragment key={l.producto.id}>
                 {/* Producto */}
-                <div className="py-1.5 pl-3 text-sm font-medium text-white bg-white/[0.03] rounded-l-none">
+                <div className="py-1.5 pl-3 text-sm font-medium text-[var(--text-1)] bg-[var(--bg-subtle)] rounded-l-none">
                   {l.producto.nombre}
                 </div>
                 {/* U.M. */}
-                <div className="py-1.5 text-center text-sm text-white bg-white/[0.03]">
-                  <span className="rounded-none px-1.5 py-0.5 text-xs bg-white/10 text-white/40">
+                <div className="py-1.5 text-center text-sm text-[var(--text-1)] bg-[var(--bg-subtle)]">
+                  <span className="rounded-none px-1.5 py-0.5 text-xs bg-[var(--bg-hover)] text-[var(--text-3)]">
                     {l.producto.unitAbbreviation || l.producto.unidadMedida || "UNI"}
                   </span>
                 </div>
                 {/* Cantidad */}
-                <div className="py-1.5 text-right bg-white/[0.03]">
+                <div className="py-1.5 text-right bg-[var(--bg-subtle)]">
                   <CantidadInput
                 unidadMedida={l.producto.unidadMedida}
                 value={l.cantidad}
@@ -585,31 +610,32 @@ export default function CompraEspontanea({ onVolver }) {
               />
                 </div>
                 {/* IVA % */}
-                <div className="py-1.5 text-center text-sm text-white bg-white/[0.03]">
-                  <span className="rounded-none px-1.5 py-0.5 text-xs bg-white/10 text-white/40">
+                <div className="py-1.5 text-center text-sm text-[var(--text-1)] bg-[var(--bg-subtle)]">
+                  <span className="rounded-none px-1.5 py-0.5 text-xs bg-[var(--bg-hover)] text-[var(--text-3)]">
                     {l.producto.iva != null ? `${l.producto.iva}%` : "10%"}
                   </span>
                 </div>
                 {/* Precio costo */}
-                <div className="py-1.5 text-right bg-white/[0.03]">
+                <div className="py-1.5 text-right bg-[var(--bg-subtle)]">
                   <input
                     type="number"
                     min="0"
                     step="1"
+                    id={`costo-${l.producto.id}`}
                     value={l.precioUnitario}
                     onChange={(e) => actualizarPrecio(l.producto.id, e.target.value)}
-                    className="w-28 bg-white/5 border border-white/10 rounded-none px-2 py-1 text-right text-sm font-mono text-white outline-none transition-colors focus:border-[var(--accent)]"
+                    className="w-28 bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2 py-1 text-right text-sm font-mono text-[var(--text-1)] outline-none transition-colors focus:border-[var(--accent)]"
                   />
                 </div>
                 {/* Subtotal */}
-                <div className="py-1.5 pr-3 text-right font-semibold font-mono text-sm text-white bg-white/[0.03]">
+                <div className="py-1.5 pr-3 text-right font-semibold font-mono text-sm text-[var(--text-1)] bg-[var(--bg-subtle)]">
                   {money(subtotalLinea(l))}
                 </div>
                 {/* Eliminar */}
-                <div className="py-1.5 pr-3 text-right bg-white/[0.03] rounded-r-none">
+                <div className="py-1.5 pr-3 text-right bg-[var(--bg-subtle)] rounded-r-none">
                   <button
                     onClick={() => eliminarLinea(l.producto.id)}
-                    className="rounded-none p-1 text-white/40 hover:bg-red-500/15 hover:text-red-400 transition-colors"
+                    className="rounded-none p-1 text-[var(--text-3)] hover:bg-red-500/15 hover:text-[var(--state-red)] transition-colors"
                     aria-label={`Quitar ${l.producto.nombre}`}
                   >
                     <Trash2 size={14} />
@@ -621,32 +647,32 @@ export default function CompraEspontanea({ onVolver }) {
         </div>
 
         {/* Totales + Acciones */}
-        <div className="mt-3 border-t border-white/10 pt-3">
+        <div className="mt-3 border-t border-[var(--border)] pt-3">
           {/* Liquidación IVA + Total factura — misma estructura que el detalle de
               /compras/consultas/facturas. En sm+ van en una sola línea: el total
               no rompe y los botones nunca bajan por un monto largo. */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm">
-              <span className="border border-white/15 bg-white/5 px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/80">Liquidación IVA</span>
+              <span className="border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[var(--text-2)]">Liquidación IVA</span>
               {iva5 > 0 && (
-                <span className="text-white/70">
-                  <span className="text-white/40">5%: </span>{money(iva5)}
+                <span className="text-[var(--text-2)]">
+                  <span className="text-[var(--text-3)]">5%: </span>{money(iva5)}
                 </span>
               )}
               {iva10 > 0 && (
-                <span className="text-white/70">
-                  <span className="text-white/40">10%: </span>{money(iva10)}
+                <span className="text-[var(--text-2)]">
+                  <span className="text-[var(--text-3)]">10%: </span>{money(iva10)}
                 </span>
               )}
-              <span className="text-white/90 font-semibold">
-                <span className="text-white/40">Total IVA: </span>{money(totalIva)}
+              <span className="text-[var(--text-2)] font-semibold">
+                <span className="text-[var(--text-3)]">Total IVA: </span>{money(totalIva)}
               </span>
             </div>
 
             <div className="flex shrink-0 items-center gap-x-4 whitespace-nowrap">
               <div className="text-right">
-                <p className="text-xs text-white/40 uppercase tracking-[0.12em]">Total factura</p>
-                <p className="font-mono text-2xl font-bold tracking-tight tabular-nums text-[var(--accent)] sm:text-3xl">
+                <p className="text-xs text-[var(--text-3)] uppercase tracking-[0.12em]">Total factura</p>
+                <p className="font-mono text-2xl font-bold tracking-tight tabular-nums text-[var(--accent-text)] sm:text-3xl">
                   {money(total)}
                 </p>
               </div>
@@ -655,14 +681,14 @@ export default function CompraEspontanea({ onVolver }) {
                 {onVolver && (
                   <button
                     onClick={onVolver}
-                    className="px-4 py-2 bg-white/5 text-white border border-white/10 text-sm font-medium rounded-none hover:bg-white/10 transition-colors"
+                    className="px-4 py-2 bg-[var(--bg-subtle)] text-[var(--text-1)] border border-[var(--border)] text-sm font-medium rounded-none hover:bg-[var(--bg-hover)] transition-colors"
                   >
                     Cancelar
                   </button>
                 )}
                 <button
                   onClick={handleSubmit}
-                  disabled={guardando || timbradoBloqueado || !proveedorSel || !numeroComprobante.trim() || lineas.length === 0}
+                  disabled={guardando || timbradoBloqueado}
                   className="inline-flex items-center justify-center gap-2 px-5 py-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-black text-sm font-semibold rounded-none transition-colors"
                 >
                   <ShoppingCart size={16} />

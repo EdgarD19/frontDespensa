@@ -1,13 +1,14 @@
-/* Fuentes del diseño de registro de venta */
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+/* Fuentes del proyecto */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 /*activa tailwind en todo el proyecto*/
 @import "tailwindcss";
 
-/* Fondo oscuro global */
+/* Fondo oscuro global + tipografía base del proyecto */
 html, body {
   background-color: #0b0f14;
   color: #e8ecf0;
+  font-family: var(--font-body);
 }
 
 /* Dropdown nativo (select) en dark mode: fondo y texto oscuros */
@@ -65,11 +66,96 @@ input[type="number"] {
   --orange: #f97316;
   --red: #ef4444;
   --text-1: #e8ecf0;
-  --text-2: #7a8599;
+  --text-2: #9aa4b0;
   --text-3: #4a5568;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Inter', system-ui, sans-serif;
+  --font-display: 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Tokens semánticos del tema (usar estos en componentes nuevos; son los que
+     el modo light va a redefinir). Mapean las clases que antes se repetían
+     duras: white/10, white/[0.03], #0c0c0e, text-white/50… */
+  --bg-panel: #0c0c0e;                          /* paneles, modales, tablas */
+  --bg-field: rgba(255, 255, 255, 0.03);        /* fondos de input / fila de filtros */
+  --bg-subtle: rgba(255, 255, 255, 0.03);       /* thead, footer de tabla, filas destacadas */
+  --bg-hover: rgba(255, 255, 255, 0.06);        /* hover de filas y botones secundarios */
+  --border: rgba(255, 255, 255, 0.10);          /* bordes hairline */
+  --text-1: #e8ecf0;                            /* texto principal */
+  --text-2: #a1a1aa;                            /* texto secundario (white/60) */
+  --text-3: rgba(255, 255, 255, 0.5);           /* etiquetas (white/50) */
+  --text-4: rgba(255, 255, 255, 0.45);          /* placeholders y avisos tenues */
+
+  /* Colores de estado (texto de badges/avisos) y sus fondos tenues. */
+  --state-emerald: #6ee7b7;
+  --state-amber: #fbbf24;
+  --state-red: #fca5a5;
+  --state-sky: #38bdf8;
+  --state-emerald-dim: rgba(16, 185, 129, 0.10);
+  --state-amber-dim: rgba(245, 158, 11, 0.10);
+  --state-red-dim: rgba(239, 68, 68, 0.10);
+  --state-sky-dim: rgba(14, 165, 233, 0.15);
+  --accent-text: #4ade80;                       /* verde de acento usado como TEXTO */
+  --shadow-panel: 0 25px 50px -12px rgba(0, 0, 0, 0.6);   /* modales */
+  --shadow-hover-card: 0 10px 30px rgba(0, 0, 0, 0.45);   /* hover de cards */
+  --shadow-ticket: 0 12px 28px rgba(0, 0, 0, 0.7);        /* ticket POS */
+}
+
+/* MODO LIGHT — dormido: se activa poniendo data-theme="light" en <html>.
+   Definido con los mismos tokens para que el cambio sea solo de valores. */
+[data-theme="light"] {
+  --bg-main: #f4f5f7;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-input: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-field: rgba(0, 0, 0, 0.03);
+  --bg-subtle: rgba(0, 0, 0, 0.03);
+  --bg-hover: rgba(0, 0, 0, 0.06);
+  --border: rgba(0, 0, 0, 0.12);
+  --text-primary: #111827;
+  --text-1: #111827;
+  --text-2: #4b5563;
+  --text-3: rgba(0, 0, 0, 0.55);
+  --text-4: rgba(0, 0, 0, 0.6);
+  --surface-0: #f4f5f7;
+  --surface-1: #ffffff;
+  --surface-2: #eef0f3;
+  --surface-3: #e2e5ea;
+  --accent-dim: rgba(22, 163, 74, 0.12);
+  --accent-glow: rgba(22, 163, 74, 0.15);
+
+  /* Estados con contraste sobre fondo claro */
+  --state-emerald: #047857;
+  --state-amber: #7c2d12;
+  --state-red: #b91c1c;
+  --state-sky: #0369a1;
+  --state-emerald-dim: rgba(4, 120, 87, 0.12);
+  --state-amber-dim: rgba(180, 83, 9, 0.12);
+  --state-red-dim: rgba(185, 28, 28, 0.10);
+  --state-sky-dim: rgba(3, 105, 161, 0.12);
+  --accent-text: #166534;
+  --shadow-panel: 0 20px 45px -15px rgba(0, 0, 0, 0.18);
+  --shadow-hover-card: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --shadow-ticket: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="light"], html[data-theme="light"] body {
+  background-color: #f4f5f7;
+  color: #111827;
+}
+
+/* Filas atenuadas (anuladas/pendientes): en ambos temas la opacidad es más
+   suave que 0.6 para que badges y textos queden dentro del contraste mínimo. */
+html[data-theme="dark"] .opacity-60 {
+  opacity: 0.85;
+}
+html[data-theme="light"] .opacity-60 {
+  opacity: 1;
+}
+
+html[data-theme="light"] select option {
+  background-color: #ffffff;
+  color: #111827;
 }
 
 /* Comprobante de venta: al imprimir, ocultar el resto de la UI */

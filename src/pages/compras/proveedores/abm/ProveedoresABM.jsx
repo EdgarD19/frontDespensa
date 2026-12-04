@@ -150,7 +150,7 @@ export default function ProveedoresABM() {
       <PageHeader backTo="/compras" title="Proveedores" />
 
       {error && (
-        <div className="mb-4 px-4 bg-red-500/10 border border-red-500/30 text-red-400 text-sm rounded-none py-3">{error}</div>
+        <div className="mb-4 px-4 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-sm rounded-none py-3">{error}</div>
       )}
 
       <ProveedoresTabla

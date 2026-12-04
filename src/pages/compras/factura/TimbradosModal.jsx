@@ -22,19 +22,19 @@ const fmtFecha = (iso) => {
 
 const S = {
   field:
-    "w-full bg-white/[0.03] border border-white/10 rounded-none px-2.5 py-1.5 text-sm text-white " +
-    "placeholder:text-white/30 outline-none transition-colors duration-150 focus:border-[var(--accent)]",
+    "w-full bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2.5 py-1.5 text-sm text-[var(--text-1)] " +
+    "placeholder:text-[var(--text-4)] outline-none transition-colors duration-150 focus:border-[var(--accent)]",
   fieldMono:
-    "w-full bg-white/[0.03] border border-white/10 rounded-none px-2.5 py-1.5 text-sm font-mono text-white " +
-    "placeholder:text-white/30 outline-none transition-colors duration-150 focus:border-[var(--accent)]",
-  eyebrow: "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40",
+    "w-full bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2.5 py-1.5 text-sm font-mono text-[var(--text-1)] " +
+    "placeholder:text-[var(--text-4)] outline-none transition-colors duration-150 focus:border-[var(--accent)]",
+  eyebrow: "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]",
 };
 
 const estado = (t) => {
-  if (!t.activo) return { label: "Inactivo", cls: "bg-white/10 text-[#8b8b9e]" };
-  if (t.esVigente) return { label: "Vigente", cls: "bg-[var(--accent)]/15 text-[var(--accent)]" };
-  if (t.estaVencido) return { label: "Vencido", cls: "bg-red-500/15 text-red-400" };
-  return { label: "Pendiente", cls: "bg-white/10 text-[#8b8b9e]" };
+  if (!t.activo) return { label: "Inactivo", cls: "bg-[var(--bg-hover)] text-[var(--text-2)]" };
+  if (t.esVigente) return { label: "Vigente", cls: "bg-[var(--accent)]/15 text-[var(--accent-text)]" };
+  if (t.estaVencido) return { label: "Vencido", cls: "bg-red-500/15 text-[var(--state-red)]" };
+  return { label: "Pendiente", cls: "bg-[var(--bg-hover)] text-[var(--text-2)]" };
 };
 
 export default function TimbradosModal({ proveedor, onClose, onCambio }) {
@@ -146,15 +146,15 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
         className="absolute inset-0 bg-black/60 backdrop-blur-sm"
         onClick={onClose}
       />
-      <div className="relative w-full max-w-2xl rounded-none border border-white/10 bg-[#0c0c0e] p-5 shadow-2xl">
+      <div className="relative w-full max-w-2xl rounded-none border border-[var(--border)] bg-[var(--bg-panel)] p-5 shadow-2xl">
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-lg font-semibold text-white">Timbrados del proveedor</h3>
-            <p className="text-sm text-white/40">{proveedor?.tipoPersona === "FISICA" ? [proveedor?.nombre, proveedor?.apellido].filter(Boolean).join(" ") : proveedor?.nombre || ""}</p>
+            <h3 className="text-lg font-semibold text-[var(--text-1)]">Timbrados del proveedor</h3>
+            <p className="text-sm text-[var(--text-3)]">{proveedor?.tipoPersona === "FISICA" ? [proveedor?.nombre, proveedor?.apellido].filter(Boolean).join(" ") : proveedor?.nombre || ""}</p>
           </div>
           <button
             onClick={onClose}
-            className="rounded-none p-2 text-white/40 hover:bg-white/5 hover:text-white transition-colors"
+            className="rounded-none p-2 text-[var(--text-3)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)] transition-colors"
             aria-label="Cerrar"
           >
             <X size={18} />
@@ -162,7 +162,7 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
         </div>
 
         {error && (
-          <div className="rounded-none border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300 mb-4">
+          <div className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-2.5 text-sm text-[var(--state-red)] mb-4">
             {error}
           </div>
         )}
@@ -170,12 +170,12 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1.1fr] gap-5">
           {/* Lista */}
           <div>
-            <p className="mb-2 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">Registrados</p>
+            <p className="mb-2 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Registrados</p>
             <div className="max-h-[38vh] overflow-y-auto space-y-2 pr-1">
               {cargando ? (
-                <p className="text-sm italic text-white/40">Cargando...</p>
+                <p className="text-sm italic text-[var(--text-3)]">Cargando...</p>
               ) : timbrados.length === 0 ? (
-                <p className="text-sm italic text-white/40">
+                <p className="text-sm italic text-[var(--text-3)]">
                   Este proveedor no tiene timbrados registrados.
                 </p>
               ) : (
@@ -184,11 +184,11 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
                   return (
                     <div
                       key={t.idTimbrado}
-                      className="flex items-center justify-between gap-2 rounded-none border border-white/10 bg-white/[0.03] px-3 py-2"
+                      className="flex items-center justify-between gap-2 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-2"
                     >
                       <div className="min-w-0">
-                        <p className="font-mono text-sm font-semibold text-white">{t.numeroTimbrado}</p>
-                        <p className="text-xs text-white/40">
+                        <p className="font-mono text-sm font-semibold text-[var(--text-1)]">{t.numeroTimbrado}</p>
+                        <p className="text-xs text-[var(--text-3)]">
                           {fmtFecha(t.fechaInicio)} → {fmtFecha(t.fechaVencimiento)}
                         </p>
                         <span className={`inline-block mt-1 rounded-full px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-wide ${st.cls}`}>
@@ -198,14 +198,14 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
                       <div className="flex items-center gap-1 shrink-0">
                         <button
                           onClick={() => setEditando(t)}
-                          className="rounded-none p-1.5 text-white/40 hover:bg-white/5 hover:text-white transition-colors"
+                          className="rounded-none p-1.5 text-[var(--text-3)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)] transition-colors"
                           title="Editar"
                         >
                           <Pencil size={14} />
                         </button>
                         <button
                           onClick={() => handleToggle(t)}
-                          className={`rounded-none p-1.5 transition-colors ${t.activo ? "text-[var(--accent)]" : "text-white/40"} hover:bg-white/5`}
+                          className={`rounded-none p-1.5 transition-colors ${t.activo ? "text-[var(--accent-text)]" : "text-[var(--text-3)]"} hover:bg-[var(--bg-subtle)]`}
                           title={t.activo ? "Desactivar" : "Activar"}
                         >
                           <Power size={14} />
@@ -226,7 +226,7 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="inline-flex items-center gap-1 text-xs text-white/40 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1 text-xs text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
                 >
                   <Plus size={13} /> Limpiar
                 </button>
@@ -267,7 +267,7 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-sm text-white cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-sm text-[var(--text-1)] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={activo}
@@ -296,7 +296,7 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="px-4 py-2 bg-white/5 text-white border border-white/10 text-sm font-medium rounded-none hover:bg-white/10 transition-colors"
+                  className="px-4 py-2 bg-[var(--bg-subtle)] text-[var(--text-1)] border border-[var(--border)] text-sm font-medium rounded-none hover:bg-[var(--bg-hover)] transition-colors"
                 >
                   Cancelar edición
                 </button>
@@ -305,14 +305,14 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
           </form>
         </div>
 
-        <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-          <p className="text-xs text-white/40">
+        <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-3">
+          <p className="text-xs text-[var(--text-3)]">
             {timbrados.length} timbrado{timbrados.length === 1 ? "" : "s"} · {" "}
             {timbrados.filter((t) => t.esVigente).length} vigente(s)
           </p>
           <button
             onClick={onClose}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-white/5 text-white border border-white/10 text-sm font-medium rounded-none hover:bg-white/10 transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-[var(--bg-subtle)] text-[var(--text-1)] border border-[var(--border)] text-sm font-medium rounded-none hover:bg-[var(--bg-hover)] transition-colors"
           >
             <Check size={15} /> Cerrar
           </button>

@@ -33,6 +33,17 @@ function diasDesdeEmision(f) {
   return Math.floor((new Date().getTime() - fecha.getTime()) / 86400000);
 }
 
+// La anulación automática por descarte agrega el motivo del operador tras
+// dos puntos ("Transferencia descartada: obs"): la columna muestra el motivo
+// corto y el detalle completo queda en el modal de anulación. Los motivos
+// manuales se muestran completos.
+function motivoAnulacion(motivo) {
+  const m = String(motivo || "").trim();
+  if (!m) return "—";
+  if (m.startsWith("Transferencia descartada")) return "Transferencia descartada";
+  return m;
+}
+
 function fmtCantidad(n) {
   const v = Number(n);
   if (!Number.isFinite(v)) return "—";
@@ -54,18 +65,18 @@ function fmtFechaHora(valor) {
   return d.toLocaleString("es-PY", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 }
 
-const labelClass = "block text-xs text-white/50 mb-1";
+const labelClass = "block text-xs text-[var(--text-3)] mb-1";
 
 const fieldClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white " +
-  "placeholder:text-white/30 outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-1)] " +
+  "placeholder:text-[var(--text-4)] outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 const iconBtn = "flex h-8 w-8 items-center justify-center rounded-none transition-colors";
 
 const PAGE_SIZE = 10;
 
-const modalShell = "w-full rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl flex flex-col";
+const modalShell = "w-full rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl flex flex-col";
 
 const esAnulada = (f) => {
   const raw = String(f?.estado || "").toUpperCase();
@@ -170,12 +181,12 @@ export default function AnulacionVentas() {
       />
 
       {error && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {error}
         </div>
       )}
       {aviso && (
-        <div className="flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-3 text-sm text-[var(--accent)]">
+        <div className="flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-3 text-sm text-[var(--accent-text)]">
           <CheckCircle className="h-5 w-5 shrink-0" /> {aviso}
         </div>
       )}
@@ -190,7 +201,7 @@ export default function AnulacionVentas() {
           wrapperClass="relative min-w-[200px] flex-1"
         />
         <div className="w-full sm:w-44">
-          <label className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40" htmlFor="anulacion-desde">
+          <label className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]" htmlFor="anulacion-desde">
             Desde
           </label>
           <input
@@ -198,11 +209,11 @@ export default function AnulacionVentas() {
             type="date"
             value={desde}
             onChange={(e) => setDesde(e.target.value)}
-            className="mt-1 w-full rounded-none border border-white/10 bg-white/5 px-3 py-2 text-sm text-white outline-none transition-colors focus:border-[var(--accent)]"
+            className="mt-1 w-full rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-1)] outline-none transition-colors focus:border-[var(--accent)]"
           />
         </div>
         <div className="w-full sm:w-44">
-          <label className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40" htmlFor="anulacion-hasta">
+          <label className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]" htmlFor="anulacion-hasta">
             Hasta
           </label>
           <input
@@ -210,39 +221,39 @@ export default function AnulacionVentas() {
             type="date"
             value={hasta}
             onChange={(e) => setHasta(e.target.value)}
-            className="mt-1 w-full rounded-none border border-white/10 bg-white/5 px-3 py-2 text-sm text-white outline-none transition-colors focus:border-[var(--accent)]"
+            className="mt-1 w-full rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-2 text-sm text-[var(--text-1)] outline-none transition-colors focus:border-[var(--accent)]"
           />
         </div>
         {(texto || desde || hasta) && (
           <button
             type="button"
             onClick={() => { setTexto(""); setDesde(""); setHasta(""); }}
-            className="flex items-center gap-1.5 whitespace-nowrap rounded-none border border-white/10 bg-white/[0.03] px-4 py-2 text-sm text-white/70 transition-colors hover:text-white"
+            className="flex items-center gap-1.5 whitespace-nowrap rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
           >
             <X size={14} /> Limpiar
           </button>
         )}
       </div>
 
-      <div className="overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-lg shadow-black/20">
+      <div className="overflow-hidden border border-[var(--border)] bg-[var(--bg-panel)] shadow-lg shadow-black/20">
         {loading ? (
           <div className="grid grid-cols-6 gap-4 px-4 py-6">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="h-4 bg-white/10 rounded-none animate-pulse" />
+              <div key={i} className="h-4 bg-[var(--bg-hover)] rounded-none animate-pulse" />
             ))}
           </div>
         ) : anulacionesFiltradas.length === 0 ? (
           <div className="space-y-2 px-4 py-14 text-center">
-            <Ban className="mx-auto h-10 w-10 text-white/15" />
+            <Ban className="mx-auto h-10 w-10 text-[var(--text-4)]" />
             {anulaciones.length === 0 ? (
               <>
-                <p className="text-sm text-white/50">Aún no hay anulaciones registradas</p>
-                <p className="text-xs text-white/40">Empezá con “Nueva anulación”.</p>
+                <p className="text-sm text-[var(--text-3)]">Aún no hay anulaciones registradas</p>
+                <p className="text-xs text-[var(--text-3)]">Empezá con “Nueva anulación”.</p>
               </>
             ) : (
               <>
-                <p className="text-sm text-white/50">No se encontraron anulaciones con esos filtros</p>
-                <p className="text-xs text-white/40">Probá con otro cliente, N° factura o rango de fechas.</p>
+                <p className="text-sm text-[var(--text-3)]">No se encontraron anulaciones con esos filtros</p>
+                <p className="text-xs text-[var(--text-3)]">Probá con otro cliente, N° factura o rango de fechas.</p>
               </>
             )}
           </div>
@@ -261,12 +272,12 @@ export default function AnulacionVentas() {
               </thead>
               <tbody>
                 {anulacionesPagina.map((an) => (
-                  <tr key={an.idAnulacion} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="whitespace-nowrap px-4 py-3 text-white/60">{fmtFechaHora(an.fechaAnulacion)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-white">{an.numeroFactura || "—"}</td>
-                    <td className="px-4 py-3 text-white/70">{an.clienteNombre || "Sin Nombre"}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white">{fmtMoneda(an.totalGeneral)}</td>
-                    <td className="px-4 py-3 text-white/60">{an.motivo || "—"}</td>
+                  <tr key={an.idAnulacion} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="whitespace-nowrap px-4 py-3 text-[var(--text-2)]">{fmtFechaHora(an.fechaAnulacion)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 tabular-nums text-[var(--text-1)]">{an.numeroFactura || "—"}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)]">{an.clienteNombre || "Sin Nombre"}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-1)]">{fmtMoneda(an.totalGeneral)}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)]">{motivoAnulacion(an.motivo)}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-1">
                         <button
@@ -274,7 +285,7 @@ export default function AnulacionVentas() {
                           onClick={() => setDetalleSel(an)}
                           title="Ver detalle de la anulación"
                           aria-label="Ver detalle de la anulación"
-                          className={`${iconBtn} text-white/40 hover:bg-sky-500/10 hover:text-sky-400`}
+                          className={`${iconBtn} text-[var(--text-3)] hover:bg-[var(--state-sky-dim)] hover:text-[var(--state-sky)]`}
                         >
                           <Eye className="h-4 w-4" />
                         </button>
@@ -298,7 +309,7 @@ export default function AnulacionVentas() {
             totalItems={hayFiltroLocal ? undefined : totalElements}
           />
           {hayFiltroLocal && (
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-[var(--text-3)]">
               Los filtros se aplican sobre la página actual (el back todavía no
               soporta filtros en este listado). Usá "Limpiar" para ver las páginas completas.
             </p>
@@ -430,27 +441,27 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
           label="Buscar factura a anular"
           autoFocus
         />
-        <p className="mt-1 text-xs text-white/40">
+        <p className="mt-1 text-xs text-[var(--text-3)]">
           Escribí al menos 2 caracteres para buscar; vacío muestra las facturas más recientes. Solo se anula la factura completa.
         </p>
       </div>
 
       <div className="flex items-center justify-between gap-3 text-xs">
-        <p className="text-white/40">
+        <p className="text-[var(--text-3)]">
           {cargandoFacturas ? "Buscando…" : `${facturas.length} factura(s) anulables`}
         </p>
       </div>
 
       {errorFacturas && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {errorFacturas}
         </div>
       )}
 
       <div className={TABLE_SHELL}>
-        <div className="max-h-[45vh] overflow-y-auto [color-scheme:dark] [scrollbar-color:#2a2a32_transparent] [scrollbar-width:thin]">
+        <div className="max-h-[45vh] overflow-y-auto [color-scheme:dark] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
           <table className="w-full text-sm">
-            <thead className="sticky top-0 z-10 bg-[#0c0c0e]">
+            <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
               <tr className={THEAD_ROW}>
                 <th className="whitespace-nowrap px-4 py-3 font-medium">N° Factura</th>
                 <th className="whitespace-nowrap px-4 py-3 font-medium">Fecha</th>
@@ -461,7 +472,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
             <tbody>
               {!cargandoFacturas && facturas.length === 0 && (
                 <tr>
-                  <td colSpan={4} className="px-4 py-10 text-center text-white/30">
+                  <td colSpan={4} className="px-4 py-10 text-center text-[var(--text-4)]">
                     No hay facturas anulables con esa búsqueda.
                   </td>
                 </tr>
@@ -479,22 +490,22 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
                     aria-disabled={fueraDePlazo || undefined}
                     onClick={fueraDePlazo ? undefined : () => setFacturaSel(f)}
                     onKeyDown={fueraDePlazo ? undefined : (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setFacturaSel(f); } }}
-                    className={`${fueraDePlazo ? "cursor-not-allowed opacity-45" : "cursor-pointer"} border-b border-white/10 transition-colors last:border-b-0 focus:outline-none focus-visible:bg-white/[0.06] ${fueraDePlazo ? "" : "hover:bg-white/[0.04]"}`}
+                    className={`${fueraDePlazo ? "cursor-not-allowed opacity-45" : "cursor-pointer"} border-b border-[var(--border)] transition-colors last:border-b-0 focus:outline-none focus-visible:bg-[var(--bg-hover)] ${fueraDePlazo ? "" : "hover:bg-[var(--bg-hover)]"}`}
                   >
-                    <td className="whitespace-nowrap px-4 py-3 font-medium tabular-nums text-white">
+                    <td className="whitespace-nowrap px-4 py-3 font-medium tabular-nums text-[var(--text-1)]">
                       <span className="flex flex-col">
                         <span>{f.numeroFactura || "—"}</span>
                         {fueraDePlazo && (
-                          <span className="flex items-center gap-1 text-[10px] font-medium text-red-400">
+                          <span className="flex items-center gap-1 text-[10px] font-medium text-[var(--state-red)]">
                             <AlertTriangle className="h-3 w-3" aria-hidden />
                             Fuera de plazo ({dias} días)
                           </span>
                         )}
                       </span>
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-white/60">{fmtFechaHora(f.fechaEmision || f.fechaCreacion)}</td>
-                    <td className="px-4 py-3 text-white/70">{f.nombreCliente || "Sin Nombre"}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white">{fmtMoneda(f.totalGeneral)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-[var(--text-2)]">{fmtFechaHora(f.fechaEmision || f.fechaCreacion)}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)]">{f.nombreCliente || "Sin Nombre"}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-1)]">{fmtMoneda(f.totalGeneral)}</td>
                   </tr>
                 );
               })}
@@ -509,8 +520,8 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
   const renderDetalle = () => (
     <div className="space-y-4 p-5">
       <div className="space-y-3 rounded-none border border-red-500/20 bg-red-500/[0.03] p-4">
-        <h3 className="flex items-center gap-2 text-sm font-semibold text-white">
-          <Ban className="h-4 w-4 text-red-400" />
+        <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+          <Ban className="h-4 w-4 text-[var(--state-red)]" />
           Anulación total de la factura
         </h3>
         {resumen && (
@@ -524,9 +535,9 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
               </thead>
               <tbody>
                 {resumen.map((r) => (
-                  <tr key={r.tasa} className="border-b border-white/10 last:border-0">
-                    <td className="px-4 py-2.5 text-white/80">{r.nombres.join(", ")}</td>
-                    <td className="px-4 py-2.5 text-right tabular-nums text-white/80">{fmtMoneda(r.total)}</td>
+                  <tr key={r.tasa} className="border-b border-[var(--border)] last:border-0">
+                    <td className="px-4 py-2.5 text-[var(--text-2)]">{r.nombres.join(", ")}</td>
+                    <td className="px-4 py-2.5 text-right tabular-nums text-[var(--text-2)]">{fmtMoneda(r.total)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -551,7 +562,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
       </div>
 
       {errorOperacion && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {errorOperacion}
         </div>
       )}
@@ -570,16 +581,16 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
             className={`${modalShell} max-w-4xl max-h-[90vh]`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
               <div>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <Ban className="h-4 w-4 text-white/50" />
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+                  <Ban className="h-4 w-4 text-[var(--text-3)]" />
                   Nueva anulación
                 </h2>
-                <p className="mt-0.5 text-xs text-white/50">Buscá la factura de venta a anular.</p>
+                <p className="mt-0.5 text-xs text-[var(--text-3)]">Buscá la factura de venta a anular.</p>
               </div>
               <button type="button" onClick={onCerrar} aria-label="Cerrar"
-                className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+                className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -600,13 +611,13 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
             className={`${modalShell} max-w-4xl max-h-[90vh]`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
               <div>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  <ShieldAlert className="h-4 w-4 text-red-400" />
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+                  <ShieldAlert className="h-4 w-4 text-[var(--state-red)]" />
                   Confirmar anulación
                 </h2>
-                <p className="mt-0.5 text-xs text-white/50">
+                <p className="mt-0.5 text-xs text-[var(--text-3)]">
                   Factura <span className="whitespace-nowrap tabular-nums">{facturaSel?.numeroFactura || "—"}</span> · {facturaSel?.nombreCliente || "Sin Nombre"}
                 </p>
               </div>
@@ -614,7 +625,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
                   type="button"
                   onClick={() => { setFacturaSel(null); setMotivo(""); setErrorOperacion(null); }}
                   aria-label="Cerrar"
-                  className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white"
+                  className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -622,9 +633,9 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
 
             <div className="flex-1 overflow-y-auto">{renderDetalle()}</div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] px-5 py-3.5">
               <div className="flex flex-1 items-start gap-2 text-xs">
-                <p className="text-white/40">
+                <p className="text-[var(--text-3)]">
                   La anulación reintegra al inventario todos los productos de la factura y no se puede deshacer.
                 </p>
               </div>
@@ -632,7 +643,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
                 <button
                   type="button"
                   onClick={() => { setFacturaSel(null); setMotivo(""); setErrorOperacion(null); }}
-                  className="flex items-center gap-1 rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+                  className="flex items-center gap-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
                 >
                   Volver
                 </button>
@@ -698,37 +709,37 @@ function DetalleAnulacionModal({ anulacion, onCerrar }) {
         className={`${modalShell} max-w-3xl max-h-[90vh]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-white">
-            <FileText className="h-4 w-4 text-sky-400" /> Factura anulada{" "}
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+          <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+            <FileText className="h-4 w-4 text-[var(--state-sky)]" /> Factura anulada{" "}
             <span className="whitespace-nowrap tabular-nums">{numeroFactura || "—"}</span>
-            <span className="text-white/30">·</span>
-            <span className="font-medium text-white/70">{cliente || "Sin Nombre"}</span>
+            <span className="text-[var(--text-4)]">·</span>
+            <span className="font-medium text-[var(--text-2)]">{cliente || "Sin Nombre"}</span>
           </h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+            className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
           {/* Datos de la factura (mismo patrón que VerFacturaModal de compras) */}
-          <div className="grid grid-cols-2 gap-4 rounded-none border border-white/10 bg-white/[0.02] p-4 text-sm lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4 text-sm lg:grid-cols-4">
             <div>
-              <p className="text-xs text-white/40">N° timbrado</p>
-              <p className="whitespace-nowrap tabular-nums text-white">{timbrado || "—"}</p>
+              <p className="text-xs text-[var(--text-3)]">N° timbrado</p>
+              <p className="whitespace-nowrap tabular-nums text-[var(--text-1)]">{timbrado || "—"}</p>
             </div>
             <div>
-              <p className="text-xs text-white/40">Fecha de emisión</p>
-              <p className="text-white">{cargandoFactura ? "…" : fmtFechaHora(factura?.fechaEmision || factura?.fechaCreacion)}</p>
+              <p className="text-xs text-[var(--text-3)]">Fecha de emisión</p>
+              <p className="text-[var(--text-1)]">{cargandoFactura ? "…" : fmtFechaHora(factura?.fechaEmision || factura?.fechaCreacion)}</p>
             </div>
             <div>
-              <p className="text-xs text-white/40">Fecha de anulación</p>
-              <p className="text-white">{fmtFechaHora(anulacion.fechaAnulacion)}</p>
+              <p className="text-xs text-[var(--text-3)]">Fecha de anulación</p>
+              <p className="text-[var(--text-1)]">{fmtFechaHora(anulacion.fechaAnulacion)}</p>
             </div>
             <div>
-              <p className="text-xs text-white/40">Estado</p>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-none border border-red-500/40 bg-red-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-red-300">
+              <p className="text-xs text-[var(--text-3)]">Estado</p>
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-none border border-red-500/40 bg-[var(--state-red-dim)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--state-red)]">
                 <Ban className="h-3 w-3" /> Anulada
               </span>
             </div>
@@ -747,25 +758,25 @@ function DetalleAnulacionModal({ anulacion, onCerrar }) {
               <tbody>
                 {cargandoFactura && (
                   <tr>
-                    <td colSpan={4} className="px-3 py-6 text-center text-white/40">Cargando productos…</td>
+                    <td colSpan={4} className="px-3 py-6 text-center text-[var(--text-3)]">Cargando productos…</td>
                   </tr>
                 )}
                 {!cargandoFactura && errorFactura && (
                   <tr>
-                    <td colSpan={4} className="px-3 py-6 text-center text-red-300">{errorFactura}</td>
+                    <td colSpan={4} className="px-3 py-6 text-center text-[var(--state-red)]">{errorFactura}</td>
                   </tr>
                 )}
                 {!cargandoFactura && !errorFactura && detalles.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="px-3 py-6 text-center text-white/30">La factura no tiene productos</td>
+                    <td colSpan={4} className="px-3 py-6 text-center text-[var(--text-4)]">La factura no tiene productos</td>
                   </tr>
                 )}
                 {!cargandoFactura && !errorFactura && detalles.map((d, i) => (
-                  <tr key={d.idDetalle ?? i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 text-white/80">{d.nombreProducto || `Producto #${d.idProducto}`}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-center tabular-nums text-white/70">{fmtCantidad(d.cantidad)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/70">{fmtMoneda(d.precioUnitario)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white">
+                  <tr key={d.idDetalle ?? i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 text-[var(--text-2)]">{d.nombreProducto || `Producto #${d.idProducto}`}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{fmtCantidad(d.cantidad)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">{fmtMoneda(d.precioUnitario)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-1)]">
                       {fmtMoneda(d.subtotal ?? (Number(d.cantidad) || 0) * (Number(d.precioUnitario) || 0))}
                     </td>
                   </tr>
@@ -774,15 +785,15 @@ function DetalleAnulacionModal({ anulacion, onCerrar }) {
             </table>
           </div>
 
-          <div className="flex justify-end border-t border-white/10 pt-3">
-            <p className="text-sm text-white">Total de la factura anulada:{" "}
-              <span className="text-lg font-bold tabular-nums text-red-400">{fmtMoneda(totalFactura)}</span>
+          <div className="flex justify-end border-t border-[var(--border)] pt-3">
+            <p className="text-sm text-[var(--text-1)]">Total de la factura anulada:{" "}
+              <span className="text-lg font-bold tabular-nums text-[var(--state-red)]">{fmtMoneda(totalFactura)}</span>
             </p>
           </div>
 
-          <div className="rounded-none border border-white/10 bg-white/[0.02] p-4">
-            <p className="text-xs text-white/40">Motivo de la anulación</p>
-            <p className="mt-1 whitespace-pre-wrap break-words text-sm text-white/80">
+          <div className="rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+            <p className="text-xs text-[var(--text-3)]">Motivo de la anulación</p>
+            <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[var(--text-2)]">
               {anulacion.motivo?.trim() ? anulacion.motivo : "Sin motivo registrado."}
             </p>
           </div>

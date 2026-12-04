@@ -271,8 +271,8 @@ export default function CantidadInput({
             emit(limpio);
           }}
           onKeyDown={onKeyDown}
-          className={`w-full bg-white/5 border rounded-none px-2 py-1 text-right text-sm font-mono text-white placeholder:text-white/25 outline-none transition-colors focus:border-[var(--accent)] ${
-            error ? "border-red-500/60" : "border-white/10"
+          className={`w-full bg-[var(--bg-subtle)] border rounded-none px-2 py-1 text-right text-sm font-mono text-[var(--text-1)] placeholder:text-[var(--text-4)] outline-none transition-colors focus:border-[var(--accent)] ${
+            error ? "border-red-500/60" : "border-[var(--border)]"
           } ${!admiteDecimales ? "pr-7" : ""}`}
         />
         {!admiteDecimales && (
@@ -284,7 +284,7 @@ export default function CantidadInput({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => aplicarInt(1)}
               aria-label="Aumentar cantidad"
-              className="rounded-none p-0.5 leading-none text-white/40 transition-colors hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-none p-0.5 leading-none text-[var(--text-3)] transition-colors hover:text-[var(--accent-text)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronUp className="h-3 w-3" />
             </button>
@@ -295,7 +295,7 @@ export default function CantidadInput({
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => aplicarInt(-1)}
               aria-label="Disminuir cantidad"
-              className="rounded-none p-0.5 leading-none text-white/40 transition-colors hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-none p-0.5 leading-none text-[var(--text-3)] transition-colors hover:text-[var(--accent-text)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronDown className="h-3 w-3" />
             </button>
@@ -303,7 +303,7 @@ export default function CantidadInput({
         )}
       </div>
       {error && (
-        <p className="text-xs text-red-400" role="alert">
+        <p className="text-xs text-[var(--state-red)]" role="alert">
           {error}
         </p>
       )}

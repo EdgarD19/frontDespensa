@@ -123,7 +123,7 @@ export default function ConsultaInventario() {
       <PageHeader backTo="/inventario" title="Consulta de inventario" />
 
       {error && (
-        <div className="rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</div>
+        <div className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">{error}</div>
       )}
 
       <ConsultaInventarioFilters

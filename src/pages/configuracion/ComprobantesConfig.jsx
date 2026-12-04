@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import useAviso from "../../hooks/useAviso";
-import { CARD } from "../../components/ui/styles";
+import { CARD, INPUT, LABEL, BTN_PRIMARIO } from "../../components/ui/styles";
 
 import PageHeader from "../../components/ui/PageHeader";
 import { Link } from "react-router-dom";
@@ -17,18 +17,15 @@ import {
 } from "../../api/timbradosVentaApi";
 import Modal from "../../components/ui/Modal";
 
-const LABEL = "text-[11px] font-medium uppercase tracking-[0.14em] text-white/50";
 const MONO = { fontFamily: "var(--font-mono)", fontVariantNumeric: "tabular-nums" };
-const INPUT = "h-11 w-full rounded-none border border-white/10 bg-white/[0.03] px-3 text-sm text-white outline-none placeholder:text-white/30 focus:border-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-50";
-const BTN_PRIMARIO = "flex items-center gap-2 rounded-none bg-[var(--accent)] px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-40";
-const BTN_SECUNDARIO = "rounded-none border border-white/10 bg-white/[0.03] px-4 py-2.5 text-sm text-white/70 transition-colors hover:text-white";
+const BTN_SECUNDARIO = "rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-2.5 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]";
 
 const CHIP_ESTADO = {
-  vigente: "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent)]",
-  vencido: "border-red-500/30 bg-red-500/10 text-red-400",
-  sin_iniciar: "border-amber-400/30 bg-amber-400/10 text-amber-300",
-  agotado: "border-red-500/30 bg-red-500/10 text-red-400",
-  sin_configuracion: "border-white/10 bg-white/[0.06] text-white/50",
+  vigente: "border-[var(--border-accent)] bg-[var(--accent-dim)] text-[var(--accent-text)]",
+  vencido: "border-red-500/30 bg-[var(--state-red-dim)] text-[var(--state-red)]",
+  sin_iniciar: "border-[var(--state-amber-dim)] bg-[var(--state-amber-dim)] text-[var(--state-amber)]",
+  agotado: "border-red-500/30 bg-[var(--state-red-dim)] text-[var(--state-red)]",
+  sin_configuracion: "border-[var(--border)] bg-[var(--bg-hover)] text-[var(--text-3)]",
 };
 
 const MSJ = {
@@ -184,13 +181,13 @@ export default function ComprobantesConfig() {
       />
 
       {aviso && (
-        <div className={`${CARD} mb-4 flex items-center gap-2 p-3 text-sm text-[var(--accent)]`}>
+        <div className={`${CARD} mb-4 flex items-center gap-2 p-3 text-sm text-[var(--accent-text)]`}>
           <Check className="h-4 w-4" /> {aviso}
         </div>
       )}
 
       {error && (
-        <div className={`${CARD} mb-4 flex items-center gap-2 border-red-500/30 bg-red-500/[0.06] p-3 text-sm text-red-400`}>
+        <div className={`${CARD} mb-4 flex items-center gap-2 border-red-500/30 bg-red-500/[0.06] p-3 text-sm text-[var(--state-red)]`}>
           <AlertTriangle className="h-4 w-4" /> {fechasIsoAEs(error)}
         </div>
       )}
@@ -200,20 +197,20 @@ export default function ComprobantesConfig() {
       <div className="mb-4 flex items-center justify-between">
         <p className={LABEL}>
           {hayDatos ? `${vivas.length} timbrado(s) registrado(s)` : "Sin timbrados registrados"}
-          {pendientes > 0 && <span className="ml-2 text-amber-300">· {pendientes} sin configurar factura</span>}
+          {pendientes > 0 && <span className="ml-2 text-[var(--state-amber)]">· {pendientes} sin configurar factura</span>}
         </p>
         <button type="button" onClick={() => setModalTimbrado({ inicial: TIMBRADO_VACIO })} className={BTN_PRIMARIO}>
           <Plus className="h-4 w-4" /> Nuevo timbrado
         </button>
       </div>      {cargando ? (
-        <div className={`${CARD} flex items-center justify-center gap-2 px-6 py-16 text-sm text-white/50`}>
+        <div className={`${CARD} flex items-center justify-center gap-2 px-6 py-16 text-sm text-[var(--text-3)]`}>
           <Loader2 className="h-4 w-4 animate-spin" /> Cargando timbrados…
         </div>
       ) : !hayDatos ? (
         <div className={`${CARD} flex flex-col items-center justify-center gap-2 px-6 py-16 text-center`}>
-          <FileText className="h-10 w-10 text-white/15" />
-          <p className="text-sm text-white/50">No hay comprobantes configurados.</p>
-          <p className="max-w-md text-xs text-white/35">
+          <FileText className="h-10 w-10 text-[var(--text-4)]" />
+          <p className="text-sm text-[var(--text-3)]">No hay comprobantes configurados.</p>
+          <p className="max-w-md text-xs text-[var(--text-4)]">
             Registrá el timbrado otorgado por la DNIT y luego configurá su factura para habilitar la pantalla de ventas.
             Sin esta configuración, la venta queda bloqueada.
           </p>
@@ -241,8 +238,8 @@ export default function ComprobantesConfig() {
         </div>
       )}
 
-      <div className={`${CARD} mt-5 flex items-center gap-3 p-4 text-xs text-white/45`}>
-        <Lock className="h-4 w-4 shrink-0 text-white/30" />
+      <div className={`${CARD} mt-5 flex items-center gap-3 p-4 text-xs text-[var(--text-3)]`}>
+        <Lock className="h-4 w-4 shrink-0 text-[var(--text-4)]" />
         <span>
           La venta asigna automáticamente el timbrado vigente y el número correlativo.
           Si el timbrado vence o no tiene factura configurada, la pantalla de ventas se bloquea.
@@ -292,34 +289,34 @@ function TarjetaTimbrado({ c, onEditarTimbrado, onConfigurarFactura }) {
       <div className="flex flex-wrap items-start justify-between gap-4 px-4 py-4">
         <div className="min-w-0 space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-lg font-semibold text-white" style={MONO}>{c.numeroTimbrado}</span>
+            <span className="text-lg font-semibold text-[var(--text-1)]" style={MONO}>{c.numeroTimbrado}</span>
             <span className={`rounded-none border px-2 py-0.5 text-xs ${CHIP_ESTADO[c.st.estado]}`}>
               {c.st.label}
             </span>
           </div>
-          <p className="text-xs text-white/55">
-            Vigencia: <span className="text-white/85">{formatFechaEs(c.fechaInicio)} → {formatFechaEs(c.fechaVencimiento)}</span>
+          <p className="text-xs text-[var(--text-2)]">
+            Vigencia: <span className="text-[var(--text-2)]">{formatFechaEs(c.fechaInicio)} → {formatFechaEs(c.fechaVencimiento)}</span>
           </p>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
           <button type="button" onClick={onEditarTimbrado} title="Editar timbrado"
-            className="rounded-none border border-white/10 bg-white/[0.03] p-2 text-white/60 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40">
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] p-2 text-[var(--text-2)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] disabled:opacity-40">
             <Pencil className="h-4 w-4" />
           </button>
         </div>
       </div>
 
       {/* Factura */}
-      <div className={`flex flex-wrap items-center justify-between gap-4 border-t px-4 py-3 ${configurado ? "border-white/10 bg-white/[0.015]" : "border-amber-400/20 bg-amber-400/[0.04]"}`}>
+      <div className={`flex flex-wrap items-center justify-between gap-4 border-t px-4 py-3 ${configurado ? "border-[var(--border)] bg-white/[0.015]" : "border-[var(--state-amber-dim)] bg-[var(--state-amber-dim)]"}`}>
         {configurado ? (
-          <div className="grid min-w-0 flex-1 grid-cols-1 gap-x-8 gap-y-1 text-xs text-white/55 sm:grid-cols-3">
-            <span>Estab.-punto: <span className="text-white/85" style={MONO}>{pad3(c.establecimiento)}-{pad3(c.puntoExpedicion)}</span></span>
-            <span>Rango: <span className="text-white/85" style={MONO}>{rangoDisplay(c)}</span></span>
-            <span>Nº sig.: <span className="text-[var(--accent)]" style={MONO}>{numeroCompleto(c, proximoNumero(c))}</span></span>
+          <div className="grid min-w-0 flex-1 grid-cols-1 gap-x-8 gap-y-1 text-xs text-[var(--text-2)] sm:grid-cols-3">
+            <span>Estab.-punto: <span className="text-[var(--text-2)]" style={MONO}>{pad3(c.establecimiento)}-{pad3(c.puntoExpedicion)}</span></span>
+            <span>Rango: <span className="text-[var(--text-2)]" style={MONO}>{rangoDisplay(c)}</span></span>
+            <span>Nº sig.: <span className="text-[var(--accent-text)]" style={MONO}>{numeroCompleto(c, proximoNumero(c))}</span></span>
           </div>
         ) : (
-          <p className="flex items-center gap-2 text-xs text-amber-300/90">
+          <p className="flex items-center gap-2 text-xs text-[var(--state-amber)]">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             Falta configurar la factura: establecimiento, punto de expedición y rango.
           </p>
@@ -341,12 +338,12 @@ function Campo({ label, requerido, ayuda, error, children }) {
   return (
     <div>
       <label className={`${LABEL} mb-1.5 block`}>
-        {label} {requerido && <span className="text-red-400">*</span>}
+        {label} {requerido && <span className="text-[var(--state-red)]">*</span>}
       </label>
       {children}
-      {ayuda && !error && <p className="mt-1 text-xs text-white/40">{ayuda}</p>}
+      {ayuda && !error && <p className="mt-1 text-xs text-[var(--text-3)]">{ayuda}</p>}
       {error && (
-        <p className="mt-1 flex items-center gap-1 text-xs text-red-400">
+        <p className="mt-1 flex items-center gap-1 text-xs text-[var(--state-red)]">
           <AlertTriangle className="h-3.5 w-3.5" /> {error}
         </p>
       )}
@@ -357,7 +354,7 @@ function Campo({ label, requerido, ayuda, error, children }) {
 function ErrorServidor({ msg }) {
   if (!msg) return null;
   return (
-    <p className="flex items-center gap-1 text-xs text-red-400">
+    <p className="flex items-center gap-1 text-xs text-[var(--state-red)]">
       <AlertTriangle className="h-3.5 w-3.5" /> {fechasIsoAEs(msg)}
     </p>
   );
@@ -417,7 +414,7 @@ function TimbradoModal({ inicial, onCerrar, onGuardar }) {
       </Campo>
 
       <div>
-        <label className={`${LABEL} mb-1.5 block`}>Vigencia <span className="text-red-400">*</span></label>
+        <label className={`${LABEL} mb-1.5 block`}>Vigencia <span className="text-[var(--state-red)]">*</span></label>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <input type="date"
@@ -425,8 +422,8 @@ function TimbradoModal({ inicial, onCerrar, onGuardar }) {
               onChange={(e) => set("fechaInicio", e.target.value)}
               onBlur={() => tocar("fechaInicio")}
               className={`${INPUT} ${visible("fechaInicio") ? "border-red-500/50" : ""}`} />
-            <p className="mt-1 text-xs text-white/40">Inicio</p>
-            {visible("fechaInicio") && <p className="mt-1 text-xs text-red-400">{visible("fechaInicio")}</p>}
+            <p className="mt-1 text-xs text-[var(--text-3)]">Inicio</p>
+            {visible("fechaInicio") && <p className="mt-1 text-xs text-[var(--state-red)]">{visible("fechaInicio")}</p>}
           </div>
           <div>
             <input type="date"
@@ -435,14 +432,14 @@ function TimbradoModal({ inicial, onCerrar, onGuardar }) {
               onChange={(e) => set("fechaVencimiento", e.target.value)}
               onBlur={() => tocar("fechaVencimiento")}
               className={`${INPUT} ${visible("fechaVencimiento") ? "border-red-500/50" : ""}`} />
-            <p className="mt-1 text-xs text-white/40">Vencimiento</p>
-            {visible("fechaVencimiento") && <p className="mt-1 text-xs text-red-400">{visible("fechaVencimiento")}</p>}
+            <p className="mt-1 text-xs text-[var(--text-3)]">Vencimiento</p>
+            {visible("fechaVencimiento") && <p className="mt-1 text-xs text-[var(--state-red)]">{visible("fechaVencimiento")}</p>}
           </div>
         </div>
       </div>
 
       {esNuevo && (
-        <p className="text-xs text-white/40">
+        <p className="text-xs text-[var(--text-3)]">
           Después de registrarlo vas a configurar la factura (establecimiento, punto y rango).
         </p>
       )}
@@ -502,8 +499,8 @@ function FacturaModal({ timbrado, onCerrar, onGuardar }) {
       enviando={enviando}
     >
       {bloqueado && (
-        <p className="flex items-start gap-2 border border-white/10 bg-white/[0.03] p-3 text-xs text-white/55">
-          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-white/35" />
+        <p className="flex items-start gap-2 border border-[var(--border)] bg-[var(--bg-field)] p-3 text-xs text-[var(--text-2)]">
+          <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--text-4)]" />
           <span>
             Ya se emitieron comprobantes hasta el Nº {ultimoEmitido}. Establecimiento, punto y número inicial
             quedan fijos; podés ampliar el número final.
@@ -529,7 +526,7 @@ function FacturaModal({ timbrado, onCerrar, onGuardar }) {
             className={`${INPUT} text-center ${visible("establecimiento") ? "border-red-500/50" : ""}`}
             style={MONO}
           />
-          <span className="text-lg text-white/40">-</span>
+          <span className="text-lg text-[var(--text-3)]">-</span>
           <input
             value={form.puntoExpedicion}
             onChange={(e) => set("puntoExpedicion", e.target.value.replace(/\D/g, "").slice(0, 3))}
@@ -544,7 +541,7 @@ function FacturaModal({ timbrado, onCerrar, onGuardar }) {
       </Campo>
 
       <div>
-        <label className={`${LABEL} mb-1.5 block`}>Rango de numeración <span className="text-red-400">*</span></label>
+        <label className={`${LABEL} mb-1.5 block`}>Rango de numeración <span className="text-[var(--state-red)]">*</span></label>
         <div className="grid grid-cols-2 gap-3">
           <div>
             <input
@@ -557,8 +554,8 @@ function FacturaModal({ timbrado, onCerrar, onGuardar }) {
               className={`${INPUT} text-center ${visible("numeroDesde") ? "border-red-500/50" : ""}`}
               style={MONO}
             />
-            <p className="mt-1 text-xs text-white/40">Desde</p>
-            {visible("numeroDesde") && <p className="mt-1 text-xs text-red-400">{visible("numeroDesde")}</p>}
+            <p className="mt-1 text-xs text-[var(--text-3)]">Desde</p>
+            {visible("numeroDesde") && <p className="mt-1 text-xs text-[var(--state-red)]">{visible("numeroDesde")}</p>}
           </div>
           <div>
             <input
@@ -571,21 +568,21 @@ function FacturaModal({ timbrado, onCerrar, onGuardar }) {
               className={`${INPUT} text-center ${visible("numeroHasta") ? "border-red-500/50" : ""}`}
               style={MONO}
             />
-            <p className="mt-1 text-xs text-white/40">Hasta</p>
-            {visible("numeroHasta") && <p className="mt-1 text-xs text-red-400">{visible("numeroHasta")}</p>}
+            <p className="mt-1 text-xs text-[var(--text-3)]">Hasta</p>
+            {visible("numeroHasta") && <p className="mt-1 text-xs text-[var(--state-red)]">{visible("numeroHasta")}</p>}
           </div>
         </div>
-        <p className="mt-1 text-xs text-white/40">{MSJ.rango}</p>
+        <p className="mt-1 text-xs text-[var(--text-3)]">{MSJ.rango}</p>
       </div>
 
       {/* Vista previa de la numeración resultante */}
       {valido && (
-        <div className="border border-[var(--border-accent)] bg-[var(--accent-dim)] p-3 text-xs text-white/70">
+        <div className="border border-[var(--border-accent)] bg-[var(--accent-dim)] p-3 text-xs text-[var(--text-2)]">
           <p>
             Se emitirá de{" "}
-            <span className="text-[var(--accent)]" style={MONO}>{numeroCompleto(form, Number(form.numeroDesde))}</span>
+            <span className="text-[var(--accent-text)]" style={MONO}>{numeroCompleto(form, Number(form.numeroDesde))}</span>
             {" "}a{" "}
-            <span className="text-[var(--accent)]" style={MONO}>{numeroCompleto(form, Number(form.numeroHasta))}</span>
+            <span className="text-[var(--accent-text)]" style={MONO}>{numeroCompleto(form, Number(form.numeroHasta))}</span>
             {" "}({cantidad} comprobante{cantidad === 1 ? "" : "s"}).
           </p>
         </div>

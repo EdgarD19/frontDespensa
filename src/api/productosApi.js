@@ -95,8 +95,8 @@ function toCreateBody(frontend, idUnidad) {
     idSubcategoria: Number(frontend.idSubcategoria) || undefined,
     idUnidad: idUnidad ? Number(idUnidad) : undefined,
     tasaIva: frontend.iva != null ? Number(frontend.iva) : 10,
-    // Un producto nuevo se crea activo salvo que el formulario indique lo contrario.
-    activo: frontend.activo !== false,
+    // Un producto nuevo se crea INACTIVO (se activa al comprarlo o a mano).
+    activo: frontend.activo !== true,
   };
 }
 

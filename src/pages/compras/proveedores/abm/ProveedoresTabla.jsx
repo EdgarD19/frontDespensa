@@ -67,14 +67,14 @@ export default function ProveedoresTabla({
           </thead>
           <tbody>
             {loading && Array.from({ length: 5 }).map((_, i) => (
-              <tr key={i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+              <tr key={i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                 {Array.from({ length: 7 }).map((_, j) => (
-                  <td key={j} className="px-4 py-3"><div className="h-4 w-3/4 animate-pulse rounded-none bg-white/10" /></td>
+                  <td key={j} className="px-4 py-3"><div className="h-4 w-3/4 animate-pulse rounded-none bg-[var(--bg-hover)]" /></td>
                 ))}
               </tr>
             ))}
             {!loading && proveedores.length === 0 && (
-              <tr><td colSpan={7} className="px-4 py-12 text-center text-white/30">No se encontraron proveedores.</td></tr>
+              <tr><td colSpan={7} className="px-4 py-12 text-center text-[var(--text-4)]">No se encontraron proveedores.</td></tr>
             )}
             {!loading && ordenados.map((p) => {
               const activo = p.activo !== false;
@@ -87,25 +87,25 @@ export default function ProveedoresTabla({
               const contactoCelular = m ? m[2] : "";
               return (
                 <tr key={p.id ?? p.idProveedor} onClick={() => onSeleccionar(p)}
-                  className={`border-b border-white/10 cursor-pointer transition-colors hover:bg-white/[0.04] last:border-0 ${!activo ? "opacity-60" : ""}`}>
-                  <td className="px-4 py-3 text-white">{nombre}</td>
-                  <td className="whitespace-nowrap px-4 py-3 text-white/70">
+                  className={`border-b border-[var(--border)] cursor-pointer transition-colors hover:bg-[var(--bg-hover)] last:border-0 ${!activo ? "opacity-60" : ""}`}>
+                  <td className="px-4 py-3 text-[var(--text-1)]">{nombre}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-[var(--text-2)]">
                     {contactoCelular
-                      ? <span className="tabular-nums text-white/85">{contactoCelular}</span>
-                      : <span className="text-white/30">—</span>}
+                      ? <span className="tabular-nums text-[var(--text-2)]">{contactoCelular}</span>
+                      : <span className="text-[var(--text-4)]">—</span>}
                   </td>
-                  <td className="px-4 py-3 text-white/70">{contactoNombre || "—"}</td>
-                  <td className="px-4 py-3 text-white/70">{p.numeroDocumento || "—"}</td>
+                  <td className="px-4 py-3 text-[var(--text-2)]">{contactoNombre || "—"}</td>
+                  <td className="px-4 py-3 text-[var(--text-2)]">{p.numeroDocumento || "—"}</td>
                   <td className="px-4 py-3">
                     <span className={`text-xs px-2 py-0.5 rounded-full ${
-                      esJuridica ? "bg-blue-500/10 text-blue-400" : "bg-[var(--accent-dim)] text-[var(--accent)]"
+                      esJuridica ? "bg-[var(--state-sky-dim)] text-[var(--state-sky)]" : "bg-[var(--accent-dim)] text-[var(--accent-text)]"
                     }`}>
                       {esJuridica ? "Jurídica" : "Física"}
                     </span>
                   </td>
                   <td className="px-4 py-3">
                     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${
-                      activo ? "bg-[var(--accent-dim)] text-[var(--accent)]" : "bg-red-500/10 text-red-400"
+                      activo ? "bg-[var(--accent-dim)] text-[var(--accent-text)]" : "bg-[var(--state-red-dim)] text-[var(--state-red)]"
                     }`}>
                       <span className={`h-1.5 w-1.5 rounded-full ${activo ? "bg-[var(--accent)]" : "bg-red-400"}`} />
                       {activo ? "Activo" : "Inactivo"}
@@ -114,12 +114,12 @@ export default function ProveedoresTabla({
                   <td className="px-4 py-3 text-right">
                     <div className="flex items-center justify-end gap-1">
                       <button type="button" onClick={(e) => { e.stopPropagation(); onSeleccionar(p); }}
-                        className="p-1.5 rounded-none text-white/40 hover:text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors"
+                        className="p-1.5 rounded-none text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--accent)]/10 transition-colors"
                         title="Editar proveedor" aria-label="Editar proveedor">
                         <Pencil size={16} />
                       </button>
                       <button type="button" onClick={(e) => { e.stopPropagation(); onToggleActivo?.(p); }}
-                        className={`p-1.5 rounded-none transition-colors ${activo ? "text-[var(--accent)] hover:bg-[var(--accent-dim)]" : "text-white/40 hover:text-[var(--accent)] hover:bg-[var(--accent-dim)]"}`}
+                        className={`p-1.5 rounded-none transition-colors ${activo ? "text-[var(--accent-text)] hover:bg-[var(--accent-dim)]" : "text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--accent-dim)]"}`}
                         title={activo ? "Inactivar proveedor" : "Activar proveedor"} aria-label={activo ? "Inactivar proveedor" : "Activar proveedor"}>
                         {activo ? <ToggleRight size={16} /> : <ToggleLeft size={16} />}
                       </button>

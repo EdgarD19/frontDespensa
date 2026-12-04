@@ -90,18 +90,18 @@ export default function TicketVenta({ datos, onCerrar, onReimprimir, reimprimien
         <div className="relative flex max-h-[90vh] w-full max-w-[380px] flex-col items-center overflow-y-auto">
 
         <div className="relative flex min-h-0 w-full flex-col items-center">
-          <div className="relative z-20 w-full shrink-0 rounded-2xl border border-[#1F1F1F] bg-gradient-to-b from-[#141414] via-[#0E0E0E] to-[#0B0B0B] p-3.5 shadow-[0_12px_28px_rgba(0,0,0,0.7)]">
+          <div className="relative z-20 w-full shrink-0 rounded-2xl border border-[var(--border)] bg-gradient-to-b from-[var(--surface-2)] via-[var(--surface-1)] to-[var(--bg-panel)] p-3.5 shadow-[var(--shadow-ticket)]">
             <div className="absolute inset-x-3 top-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent" />
-            <div className="mb-2 grid grid-cols-[1fr_auto_1fr] items-center border-b border-[#1F1F1F] pb-2">
+            <div className="mb-2 grid grid-cols-[1fr_auto_1fr] items-center border-b border-[var(--border)] pb-2">
               <div className="flex items-center gap-2">
-                <div className="flex h-5 w-5 items-center justify-center rounded-md border border-[#1F1F1F] bg-[#0E0E0E] text-[#A1A1A1]">
+                <div className="flex h-5 w-5 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface-1)] text-[var(--text-2)]">
                   <Printer className="h-3 w-3" />
                 </div>
-                <span className="font-mono text-[11px] font-medium tracking-tight text-[#FAFAFA]">POS-TICKET</span>
+                <span className="font-mono text-[11px] font-medium tracking-tight text-[var(--text-1)]">POS-TICKET</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className={`h-2 w-2 rounded-full ${isPrinting ? "animate-ping bg-amber-400" : "bg-[var(--accent)]"}`} />
-                <span className="font-mono text-[10px] text-[#6B6B6B]">{isPrinting ? "IMPRIMIENDO" : "LISTO"}</span>
+                <span className="font-mono text-[10px] text-[var(--text-2)]">{isPrinting ? "IMPRIMIENDO" : "LISTO"}</span>
               </div>
               <div className="flex h-5 items-center gap-1.5">
                 {isCompleted && onReimprimir && (
@@ -109,7 +109,7 @@ export default function TicketVenta({ datos, onCerrar, onReimprimir, reimprimien
                     type="button"
                     onClick={onReimprimir}
                     disabled={reimprimiendo}
-                    className="flex items-center gap-1 rounded-md border border-[#2a2a2a] bg-[#0E0E0E] px-2 py-0.5 text-[10px] font-semibold text-white/80 transition-all hover:bg-white/10 hover:text-white disabled:opacity-40"
+                    className="flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--surface-1)] px-2 py-0.5 text-[10px] font-semibold text-[var(--text-2)] transition-all hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] disabled:opacity-40"
                   >
                     {reimprimiendo ? <Loader2 className="h-3 w-3 animate-spin" /> : <Printer className="h-3 w-3" />}
                     Reimprimir
@@ -125,14 +125,14 @@ export default function TicketVenta({ datos, onCerrar, onReimprimir, reimprimien
 
             {/* Error de impresión: mensaje claro del motivo + acceso al selector */}
             {isCompleted && errorImpresion && (
-              <div className="mb-2 rounded-md border border-red-500/30 bg-red-500/10 px-2.5 py-2 text-[11px] text-red-300">
-                <p className="font-medium text-red-200">No se pudo imprimir</p>
+              <div className="mb-2 rounded-md border border-red-500/30 bg-[var(--state-red-dim)] px-2.5 py-2 text-[11px] text-[var(--state-red)]">
+                <p className="font-medium text-[var(--state-red)]">No se pudo imprimir</p>
                 <p className="mt-0.5 break-words">{errorImpresion}</p>
                 {onElegirImpresora && (
                   <button
                     type="button"
                     onClick={() => setElegirAbierto((v) => !v)}
-                    className="mt-1.5 font-medium text-amber-300 underline-offset-2 hover:underline"
+                    className="mt-1.5 font-medium text-[var(--state-amber)] underline-offset-2 hover:underline"
                   >
                     {elegirAbierto ? "Ocultar impresoras" : "Elegir impresora"}
                   </button>
@@ -142,20 +142,20 @@ export default function TicketVenta({ datos, onCerrar, onReimprimir, reimprimien
 
             {/* Selector de impresora: lista detectada + ingreso manual */}
             {elegirAbierto && onElegirImpresora && (
-              <div className="mb-2 rounded-md border border-[#2a2a2a] bg-[#0E0E0E] p-2.5 text-[11px]">
+              <div className="mb-2 rounded-md border border-[var(--border)] bg-[var(--surface-1)] p-2.5 text-[11px]">
                 {!estadoImpresora?.qzConectado ? (
-                  <p className="text-amber-300">
+                  <p className="text-[var(--state-amber)]">
                     QZ Tray no está corriendo (ícono en la bandeja del sistema). Abrilo y volvé a intentar.
                   </p>
                 ) : (
                   <>
                     {estadoImpresora?.impresora && (
-                      <p className="mb-1.5 text-white/50">
-                        Actual: <span className="font-mono text-white/80">{estadoImpresora.impresora}</span>
+                      <p className="mb-1.5 text-[var(--text-3)]">
+                        Actual: <span className="font-mono text-[var(--text-2)]">{estadoImpresora.impresora}</span>
                       </p>
                     )}
                     {(estadoImpresora?.impresoras || []).length === 0 && (
-                      <p className="text-amber-300">
+                      <p className="text-[var(--state-amber)]">
                         No se detectaron impresoras. Verificá que la térmica esté instalada en el sistema.
                       </p>
                     )}
@@ -166,8 +166,8 @@ export default function TicketVenta({ datos, onCerrar, onReimprimir, reimprimien
                         onClick={() => { onElegirImpresora(String(p)); setElegirAbierto(false); }}
                         className={`block w-full rounded px-2 py-1 text-left font-mono transition-colors ${
                           p === estadoImpresora?.impresora
-                            ? "bg-[var(--accent)]/15 text-[var(--accent)]"
-                            : "text-white/70 hover:bg-white/10 hover:text-white"
+                            ? "bg-[var(--accent)]/15 text-[var(--accent-text)]"
+                            : "text-[var(--text-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
                         }`}
                       >
                         {p}
@@ -179,13 +179,13 @@ export default function TicketVenta({ datos, onCerrar, onReimprimir, reimprimien
                         value={manualNombre}
                         onChange={(e) => setManualNombre(e.target.value)}
                         placeholder="Nombre a mano…"
-                        className="min-w-0 flex-1 rounded border border-[#2a2a2a] bg-[#141414] px-2 py-1 font-mono text-white/80 outline-none focus:border-[var(--accent)]"
+                        className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--surface-2)] px-2 py-1 font-mono text-[var(--text-2)] outline-none focus:border-[var(--accent)]"
                       />
                       <button
                         type="button"
                         disabled={!manualNombre.trim()}
                         onClick={() => { onElegirImpresora(manualNombre.trim()); setElegirAbierto(false); }}
-                        className="rounded border border-[#2a2a2a] px-2 py-1 font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
+                        className="rounded border border-[var(--border)] px-2 py-1 font-semibold text-[var(--text-2)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] disabled:opacity-40"
                       >
                         Usar
                       </button>
@@ -194,7 +194,7 @@ export default function TicketVenta({ datos, onCerrar, onReimprimir, reimprimien
                 )}
               </div>
             )}
-            <div className="relative flex h-3 w-full items-center justify-center overflow-hidden rounded-full border border-[#1F1F1F] bg-[#050505] shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)]">
+            <div className="relative flex h-3 w-full items-center justify-center overflow-hidden rounded-full border border-[var(--border)] bg-[var(--surface-0)] shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)]">
               <div className="h-[1px] w-3/4 bg-gradient-to-r from-transparent via-[#1F1F1F] to-transparent" />
             </div>
           </div>
@@ -211,8 +211,8 @@ export default function TicketVenta({ datos, onCerrar, onReimprimir, reimprimien
                 </svg>
               </div>
 
-              <div className="absolute -left-2 top-28 h-3.5 w-3.5 rounded-full bg-[#050505]" />
-              <div className="absolute -right-2 top-28 h-3.5 w-3.5 rounded-full bg-[#050505]" />
+              <div className="absolute -left-2 top-28 h-3.5 w-3.5 rounded-full bg-[var(--surface-0)]" />
+              <div className="absolute -right-2 top-28 h-3.5 w-3.5 rounded-full bg-[var(--surface-0)]" />
 
               <div className="border-b border-dashed border-current/25 pb-3">
                 <p className="text-center text-xs font-bold uppercase tracking-wider">{comercio}</p>

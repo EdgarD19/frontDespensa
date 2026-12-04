@@ -40,8 +40,9 @@ const INITIAL_FORM = {
   precio: "",
   iva: "10",
   stockMinimo: "",
-  // Los productos nuevos se crean activos; el formulario no expone este campo.
-  activo: true,
+  // Los productos nuevos se crean INACTIVOS: recién se vuelven vendibles al
+  // comprarlos (la compra reactiva automáticamente) o al activarlos a mano.
+  activo: false,
 };
 
 // Al fusionar respuestas parciales, conserva los campos que `next` no trajo.
@@ -281,7 +282,7 @@ export default function Inventario() {
       <PageHeader backTo="/inventario" title="Productos" />
 
       {error && (
-        <div className="mb-4 px-4 bg-red-500/10 border border-red-500/30 text-red-400 text-sm rounded-none py-3">{error}</div>
+        <div className="mb-4 px-4 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-sm rounded-none py-3">{error}</div>
       )}
 
       <ProductList

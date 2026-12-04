@@ -55,11 +55,11 @@ function fmtFechaHora(valor) {
 
 /* ───────────── Estilos compartidos ───────────── */
 
-const labelClass = "block text-xs text-white/50 mb-1";
+const labelClass = "block text-xs text-[var(--text-3)] mb-1";
 
 const fieldClass =
-  "w-full rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white " +
-  "placeholder:text-white/30 outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
+  "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-1)] " +
+  "placeholder:text-[var(--text-4)] outline-none transition focus:border-[var(--accent)]/60 focus:ring-2 focus:ring-[var(--accent)]/15 " +
   "disabled:cursor-not-allowed disabled:opacity-50";
 
 const fieldMonoClass = `${fieldClass} tabular-nums tracking-wide`;
@@ -68,7 +68,7 @@ const thBase = "px-4 py-3 font-medium";
 
 const iconBtn = "flex h-8 w-8 items-center justify-center rounded-none transition-colors";
 
-const modalShell = "w-full rounded-none border border-white/10 bg-[#0c0c0e] shadow-2xl flex flex-col";
+const modalShell = "w-full rounded-none border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl flex flex-col";
 
 const CONFIG = {
   DEVOLUCION: {
@@ -99,36 +99,36 @@ const CONFIG = {
 
 // Estados de bloqueo al operar una factura, para la columna "Estado" del selector.
 const ESTADO_BLOQUEO = {
-  DEVOLUCION_PENDIENTE: { label: "Devolución pendiente", badge: "bg-amber-500/10 text-amber-300", dot: "bg-amber-400" },
-  INTERCAMBIO_PENDIENTE: { label: "Intercambio pendiente", badge: "bg-amber-500/10 text-amber-300", dot: "bg-amber-400" },
-  INTERCAMBIO_PROVEEDOR: { label: "Intercambio en curso", badge: "bg-sky-500/10 text-sky-300", dot: "bg-sky-400" },
-  ESTADO_NO_RECIBIDA: { label: "No recibida", badge: "bg-white/10 text-white/50", dot: "bg-white/40" },
-  FUERA_DE_PLAZO: { label: "Fuera de plazo (15 días)", badge: "bg-red-500/10 text-red-400", dot: "bg-red-400" },
+  DEVOLUCION_PENDIENTE: { label: "Devolución pendiente", badge: "bg-[var(--state-amber-dim)] text-[var(--state-amber)]", dot: "bg-amber-400" },
+  INTERCAMBIO_PENDIENTE: { label: "Intercambio pendiente", badge: "bg-[var(--state-amber-dim)] text-[var(--state-amber)]", dot: "bg-amber-400" },
+  INTERCAMBIO_PROVEEDOR: { label: "Intercambio en curso", badge: "bg-[var(--state-sky-dim)] text-[var(--state-sky)]", dot: "bg-sky-400" },
+  ESTADO_NO_RECIBIDA: { label: "No recibida", badge: "bg-[var(--bg-hover)] text-[var(--text-3)]", dot: "bg-[var(--text-3)]" },
+  FUERA_DE_PLAZO: { label: "Fuera de plazo (15 días)", badge: "bg-[var(--state-red-dim)] text-[var(--state-red)]", dot: "bg-red-400" },
 };
 
 // Estado propio de la factura de compra.
 const ESTADO_FACTURA = {
-  RECIBIDA: { badge: "bg-[var(--accent-dim)] text-[var(--accent)]", dot: "bg-[var(--accent)]" },
-  VIGENTE: { badge: "bg-[var(--accent-dim)] text-[var(--accent)]", dot: "bg-[var(--accent)]" },
-  CANCELADA: { badge: "bg-white/10 text-white/50", dot: "bg-white/40" },
-  ANULADA: { badge: "bg-red-500/10 text-red-400", dot: "bg-red-400" },
+  RECIBIDA: { badge: "bg-[var(--accent-dim)] text-[var(--accent-text)]", dot: "bg-[var(--accent)]" },
+  VIGENTE: { badge: "bg-[var(--accent-dim)] text-[var(--accent-text)]", dot: "bg-[var(--accent)]" },
+  CANCELADA: { badge: "bg-[var(--bg-hover)] text-[var(--text-3)]", dot: "bg-[var(--text-3)]" },
+  ANULADA: { badge: "bg-[var(--state-red-dim)] text-[var(--state-red)]", dot: "bg-red-400" },
 };
 
 // Clases completas para que Tailwind las detecte.
 const ESTADO_STYLES = {
-  PENDIENTE: { badge: "bg-amber-500/10 text-amber-300", dot: "bg-amber-400" },
-  RECIBIDO: { badge: "bg-[var(--accent-dim)] text-[var(--accent)]", dot: "bg-[var(--accent)]" },
-  PROCESADA: { badge: "bg-[var(--accent-dim)] text-[var(--accent)]", dot: "bg-[var(--accent)]" },
-  COMPLETADA: { badge: "bg-[var(--accent-dim)] text-[var(--accent)]", dot: "bg-[var(--accent)]" },
-  ANULADA: { badge: "bg-red-500/10 text-red-400", dot: "bg-red-400" },
-  CERRADO: { badge: "bg-sky-500/10 text-sky-300", dot: "bg-sky-400" },
-  CANCELADO: { badge: "bg-white/10 text-white/50", dot: "bg-white/40" },
-  CANCELADA: { badge: "bg-white/10 text-white/50", dot: "bg-white/40" },
-  RECHAZADA: { badge: "bg-red-500/10 text-red-400", dot: "bg-red-400" },
+  PENDIENTE: { badge: "bg-[var(--state-amber-dim)] text-[var(--state-amber)]", dot: "bg-amber-400" },
+  RECIBIDO: { badge: "bg-[var(--accent-dim)] text-[var(--accent-text)]", dot: "bg-[var(--accent)]" },
+  PROCESADA: { badge: "bg-[var(--accent-dim)] text-[var(--accent-text)]", dot: "bg-[var(--accent)]" },
+  COMPLETADA: { badge: "bg-[var(--accent-dim)] text-[var(--accent-text)]", dot: "bg-[var(--accent)]" },
+  ANULADA: { badge: "bg-[var(--state-red-dim)] text-[var(--state-red)]", dot: "bg-red-400" },
+  CERRADO: { badge: "bg-[var(--state-sky-dim)] text-[var(--state-sky)]", dot: "bg-sky-400" },
+  CANCELADO: { badge: "bg-[var(--bg-hover)] text-[var(--text-3)]", dot: "bg-[var(--text-3)]" },
+  CANCELADA: { badge: "bg-[var(--bg-hover)] text-[var(--text-3)]", dot: "bg-[var(--text-3)]" },
+  RECHAZADA: { badge: "bg-[var(--state-red-dim)] text-[var(--state-red)]", dot: "bg-red-400" },
 };
 
 function EstadoBadge({ estado }) {
-  const s = ESTADO_STYLES[estado] || { badge: "bg-white/10 text-white/60", dot: "bg-white/40" };
+  const s = ESTADO_STYLES[estado] || { badge: "bg-[var(--bg-hover)] text-[var(--text-2)]", dot: "bg-[var(--text-3)]" };
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium ${s.badge}`}>
       <span className={`h-1.5 w-1.5 rounded-full ${s.dot}`} />
@@ -142,7 +142,7 @@ function EstadoBadge({ estado }) {
 function EstadoFacturaBadge({ estado, bloqueada, motivo }) {
   const key = String(estado || "").toUpperCase();
   const cfg = bloqueada ? ESTADO_BLOQUEO[key] : ESTADO_FACTURA[key];
-  const s = cfg || { badge: "bg-white/10 text-white/60", dot: "bg-white/40" };
+  const s = cfg || { badge: "bg-[var(--bg-hover)] text-[var(--text-2)]", dot: "bg-[var(--text-3)]" };
   const texto = cfg?.label || key || "—";
   return (
     <span
@@ -613,37 +613,37 @@ export default function OperacionesTipo({ tipo }) {
       />
 
       {error && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {error}
         </div>
       )}
       {errorOperacion && (
-        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+        <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
           <AlertTriangle className="h-5 w-5 shrink-0" /> {errorOperacion}
         </div>
       )}
       {aviso && (
-        <div className="flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-3 text-sm text-[var(--accent)]">
+        <div className="flex items-center gap-2 rounded-none border border-[var(--border-accent)] bg-[var(--accent-dim)] px-4 py-3 text-sm text-[var(--accent-text)]">
           <CheckCircle className="h-5 w-5 shrink-0" /> {aviso}
         </div>
       )}
 
-      <div className="overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-lg shadow-black/20">
+      <div className="overflow-hidden border border-[var(--border)] bg-[var(--bg-panel)] shadow-lg shadow-black/20">
         {cargandoOperaciones && operaciones.length === 0 ? (
-          <div className="divide-y divide-[#1e1e24]">
+          <div className="divide-y divide-[var(--border)]">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="flex items-center gap-4 px-4 py-3">
                 {Array.from({ length: 5 }).map((__, j) => (
-                  <div key={j} className="h-4 flex-1 animate-pulse rounded-none bg-white/10" />
+                  <div key={j} className="h-4 flex-1 animate-pulse rounded-none bg-[var(--bg-hover)]" />
                 ))}
               </div>
             ))}
           </div>
         ) : operaciones.length === 0 && !errorOperacion ? (
           <div className="space-y-2 px-4 py-14 text-center">
-            <FileText className="mx-auto h-10 w-10 text-white/15" />
-            <p className="text-sm text-white/50">{cfg.empty}</p>
-            <p className="text-xs text-white/40">
+            <FileText className="mx-auto h-10 w-10 text-[var(--text-4)]" />
+            <p className="text-sm text-[var(--text-3)]">{cfg.empty}</p>
+            <p className="text-xs text-[var(--text-3)]">
               Empezá con “Registrar {cfg.label.toLowerCase()}”.
             </p>
           </div>
@@ -672,20 +672,20 @@ export default function OperacionesTipo({ tipo }) {
                       ? op.facturaVinculada
                       : op.facturaVinculada || op.facturaNueva || op.facturaNumero;
                   return (
-                    <tr key={op.id} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                      <td className="whitespace-nowrap px-4 py-3 text-white/60">{fmtFechaHora(op.fecha)}</td>
+                    <tr key={op.id} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                      <td className="whitespace-nowrap px-4 py-3 text-[var(--text-2)]">{fmtFechaHora(op.fecha)}</td>
                       <td className="px-4 py-3"><EstadoBadge estado={op.estado} /></td>
-                      <td className="px-4 py-3 font-medium tabular-nums text-white">{numeroFactura || "—"}</td>
+                      <td className="px-4 py-3 font-medium tabular-nums text-[var(--text-1)]">{numeroFactura || "—"}</td>
                       {tipo === "DEVOLUCION" && (
-                        <td className="px-4 py-3 tabular-nums text-white/50">{op.facturaNueva ? op.facturaOriginal : "—"}</td>
+                        <td className="px-4 py-3 tabular-nums text-[var(--text-3)]">{op.facturaNueva ? op.facturaOriginal : "—"}</td>
                       )}
-                      <td className="px-4 py-3 text-white/70">{nombreProv(op.proveedorId, op.proveedor)}</td>
-                      <td className="px-4 py-3 text-right font-semibold tabular-nums text-zinc-100">
+                      <td className="px-4 py-3 text-[var(--text-2)]">{nombreProv(op.proveedorId, op.proveedor)}</td>
+                      <td className="px-4 py-3 text-right font-semibold tabular-nums text-[var(--text-1)]">
                         {tipo === "ANULACION" ? (
                           totalAnulacion != null
                             ? fmtMoneda(totalAnulacion)
                             : cargandoTotales
-                              ? <span className="text-white/30">…</span>
+                              ? <span className="text-[var(--text-4)]">…</span>
                               : "—"
                         ) : fmtMoneda(op.total)}
                       </td>
@@ -697,7 +697,7 @@ export default function OperacionesTipo({ tipo }) {
                                 onClick={() => handleVerFactura(op)}
                                 title={op.facturaId != null ? "Ver factura anulada" : "Esta anulación no tiene factura vinculada"}
                                 aria-label="Ver factura anulada"
-                                className={`${iconBtn} ${op.facturaId != null ? "text-white/40 hover:bg-sky-500/10 hover:text-sky-400" : "text-white/15"}`}
+                                className={`${iconBtn} ${op.facturaId != null ? "text-[var(--text-3)] hover:bg-[var(--state-sky-dim)] hover:text-[var(--state-sky)]" : "text-[var(--text-4)]"}`}
                               >
                                 <Eye className="h-4 w-4" />
                               </button>
@@ -708,7 +708,7 @@ export default function OperacionesTipo({ tipo }) {
                                   onClick={() => handleVerFactura(op)}
                                   title={op.facturaId != null ? "Ver factura del intercambio" : "Este intercambio no tiene factura vinculada"}
                                   aria-label="Ver factura"
-                                  className={`${iconBtn} ${op.facturaId != null ? "text-white/40 hover:bg-sky-500/10 hover:text-sky-400" : "text-white/15"}`}
+                                  className={`${iconBtn} ${op.facturaId != null ? "text-[var(--text-3)] hover:bg-[var(--state-sky-dim)] hover:text-[var(--state-sky)]" : "text-[var(--text-4)]"}`}
                                 >
                                   <Eye className="h-4 w-4" />
                                 </button>
@@ -719,7 +719,7 @@ export default function OperacionesTipo({ tipo }) {
                                       onClick={() => setModalConfirmacion({ tipo: "cierre", op })}
                                       title="Recibir el reemplazo y cerrar el intercambio en un solo paso (reponer stock)"
                                       aria-label="Recibir y cerrar intercambio"
-                                      className={`${iconBtn} text-white/40 hover:bg-[var(--accent-dim)] hover:text-[var(--accent)]`}
+                                      className={`${iconBtn} text-[var(--text-3)] hover:bg-[var(--accent-dim)] hover:text-[var(--accent-text)]`}
                                     >
                                       <PackageCheck className="h-4 w-4" />
                                     </button>
@@ -728,7 +728,7 @@ export default function OperacionesTipo({ tipo }) {
                                       onClick={() => setModalConfirmacion({ tipo: "cancelacion", op })}
                                       title="Cancelar intercambio"
                                       aria-label="Cancelar intercambio"
-                                      className={`${iconBtn} text-white/40 hover:bg-red-500/10 hover:text-red-400`}
+                                      className={`${iconBtn} text-[var(--text-3)] hover:bg-[var(--state-red-dim)] hover:text-[var(--state-red)]`}
                                     >
                                       <XCircle className="h-4 w-4" />
                                     </button>
@@ -739,7 +739,7 @@ export default function OperacionesTipo({ tipo }) {
                                     onClick={() => setModalConfirmacion({ tipo: "cierre", op })}
                                     title="Cerrar intercambio (reponer stock)"
                                     aria-label="Cerrar intercambio"
-                                    className={`${iconBtn} text-white/40 hover:bg-[var(--accent-dim)] hover:text-[var(--accent)]`}
+                                    className={`${iconBtn} text-[var(--text-3)] hover:bg-[var(--accent-dim)] hover:text-[var(--accent-text)]`}
                                   >
                                     <CheckCircle className="h-4 w-4" />
                                   </button>
@@ -752,7 +752,7 @@ export default function OperacionesTipo({ tipo }) {
                                   onClick={() => setModalVerDevolucion(op)}
                                   title="Ver lo que se va a devolver"
                                   aria-label="Ver devolución"
-                                  className={`${iconBtn} text-white/40 hover:bg-sky-500/10 hover:text-sky-400`}
+                                  className={`${iconBtn} text-[var(--text-3)] hover:bg-[var(--state-sky-dim)] hover:text-[var(--state-sky)]`}
                                 >
                                   <Eye className="h-4 w-4" />
                                 </button>
@@ -761,7 +761,7 @@ export default function OperacionesTipo({ tipo }) {
                                   onClick={() => setModalFacturaNueva(op)}
                                   title="Registrar factura nueva (reemplazo)"
                                   aria-label="Registrar factura nueva"
-                                  className={`${iconBtn} text-white/40 hover:bg-[var(--accent-dim)] hover:text-[var(--accent)]`}
+                                  className={`${iconBtn} text-[var(--text-3)] hover:bg-[var(--accent-dim)] hover:text-[var(--accent-text)]`}
                                 >
                                   <FilePlus2 className="h-4 w-4" />
                                 </button>
@@ -770,13 +770,13 @@ export default function OperacionesTipo({ tipo }) {
                                   onClick={() => setModalConfirmacion({ tipo: "cancelacionDev", op })}
                                   title="Cancelar devolución"
                                   aria-label="Cancelar devolución"
-                                  className={`${iconBtn} text-white/40 hover:bg-red-500/10 hover:text-red-400`}
+                                  className={`${iconBtn} text-[var(--text-3)] hover:bg-[var(--state-red-dim)] hover:text-[var(--state-red)]`}
                                 >
                                   <XCircle className="h-4 w-4" />
                                 </button>
                               </>
                             ) : (
-                              <span className="pr-1 text-xs text-white/40">—</span>
+                              <span className="pr-1 text-xs text-[var(--text-3)]">—</span>
                             )}
                           </div>
                         </td>
@@ -907,38 +907,38 @@ function RegistrarFacturaNuevaModal({ op, facturas, onCerrar, onConfirmar, nombr
         className={`${modalShell} max-w-2xl max-h-[90vh]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <FilePlus2 className="h-4 w-4 text-[var(--accent)]" />
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+            <FilePlus2 className="h-4 w-4 text-[var(--accent-text)]" />
             Registrar factura nueva
           </h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+            className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="flex-1 space-y-4 overflow-y-auto p-5">
-          <div className="space-y-3 rounded-none border border-red-500/20 bg-red-500/5 p-4">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-red-400">
+          <div className="space-y-3 rounded-none border border-red-500/20 bg-[var(--state-red-dim)] p-4">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--state-red)]">
               <FileText className="h-4 w-4" /> Factura original — quedará anulada
             </h3>
             <div className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-3">
               <div>
-                <p className="text-xs text-white/40">N° factura</p>
-                <p className="tabular-nums text-white">{op.facturaOriginal || op.facturaNumero}</p>
+                <p className="text-xs text-[var(--text-3)]">N° factura</p>
+                <p className="tabular-nums text-[var(--text-1)]">{op.facturaOriginal || op.facturaNumero}</p>
               </div>
               <div>
-                <p className="text-xs text-white/40">Proveedor</p>
-                <p className="text-white">{nombreProv(op.proveedorId, op.proveedor)}</p>
+                <p className="text-xs text-[var(--text-3)]">Proveedor</p>
+                <p className="text-[var(--text-1)]">{nombreProv(op.proveedorId, op.proveedor)}</p>
               </div>
               <div>
-                <p className="text-xs text-white/40">Total</p>
-                <p className="tabular-nums text-white">{fmtMoneda(op.total)}</p>
+                <p className="text-xs text-[var(--text-3)]">Total</p>
+                <p className="tabular-nums text-[var(--text-1)]">{fmtMoneda(op.total)}</p>
               </div>
             </div>
             {op.items?.length > 0 && (
-              <div className="max-h-40 overflow-y-auto border border-white/10 bg-[#0c0c0e]">
+              <div className="max-h-40 overflow-y-auto border border-[var(--border)] bg-[var(--bg-panel)]">
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={THEAD_ROW}>
@@ -948,9 +948,9 @@ function RegistrarFacturaNuevaModal({ op, facturas, onCerrar, onConfirmar, nombr
                   </thead>
                   <tbody>
                     {op.items.map((it, i) => (
-                      <tr key={i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                        <td className="px-4 py-3 text-white/80">{it.producto}</td>
-                        <td className="px-4 py-3 text-center tabular-nums text-white/70">{it.cantidad}</td>
+                      <tr key={i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                        <td className="px-4 py-3 text-[var(--text-2)]">{it.producto}</td>
+                        <td className="px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{it.cantidad}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -961,7 +961,7 @@ function RegistrarFacturaNuevaModal({ op, facturas, onCerrar, onConfirmar, nombr
 
           <div>
             <label htmlFor="numero-factura-nueva" className={labelClass}>
-              N° factura nueva <span className="text-red-400">*</span>
+              N° factura nueva <span className="text-[var(--state-red)]">*</span>
             </label>
             <input
               id="numero-factura-nueva"
@@ -976,15 +976,15 @@ function RegistrarFacturaNuevaModal({ op, facturas, onCerrar, onConfirmar, nombr
               autoFocus
               className={`${fieldMonoClass} ${errorMsg ? "border-red-500/50" : ""}`}
             />
-            {errorMsg && <p className="mt-1 text-xs text-red-400">{errorMsg}</p>}
+            {errorMsg && <p className="mt-1 text-xs text-[var(--state-red)]">{errorMsg}</p>}
           </div>
 
           <div>
             <label htmlFor="dev-timbrado" className={labelClass}>
-              Timbrado <span className="text-red-400">*</span>
+              Timbrado <span className="text-[var(--state-red)]">*</span>
             </label>
             {!op.proveedorId ? (
-              <div className="rounded-none border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-300">
+              <div className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] px-4 py-3 text-sm text-[var(--state-amber)]">
                 Esta devolución no tiene un proveedor asociado, por lo que no se puede registrar la factura nueva.
               </div>
             ) : (
@@ -1015,16 +1015,16 @@ function RegistrarFacturaNuevaModal({ op, facturas, onCerrar, onConfirmar, nombr
             </select>
             )}
             {timbradoSel && estadoTimbradoSel && estadoTimbradoSel.tipo !== "vigente" && (
-              <p className="mt-1 text-xs text-red-400">{estadoTimbradoSel.msg}</p>
+              <p className="mt-1 text-xs text-[var(--state-red)]">{estadoTimbradoSel.msg}</p>
             )}
           </div>
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-white/10 px-5 py-3.5">
+        <div className="flex justify-end gap-2 border-t border-[var(--border)] px-5 py-3.5">
           <button
             type="button"
             onClick={onCerrar}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
           >
             Volver
           </button>
@@ -1090,12 +1090,12 @@ function VerFacturaModal({ facturaId, items = [], estadoOperacion, motivo = "", 
         className={`${modalShell} max-w-3xl max-h-[90vh]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <FileText className="h-4 w-4 text-sky-400" /> {tituloOp}
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+            <FileText className="h-4 w-4 text-[var(--state-sky)]" /> {tituloOp}
           </h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+            className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -1104,30 +1104,30 @@ function VerFacturaModal({ facturaId, items = [], estadoOperacion, motivo = "", 
           {cargando ? (
             <div className="space-y-3 py-4">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="h-4 w-full animate-pulse rounded-none bg-white/10" />
+                <div key={i} className="h-4 w-full animate-pulse rounded-none bg-[var(--bg-hover)]" />
               ))}
             </div>
           ) : error ? (
-            <p className="py-8 text-center text-red-400">{error}</p>
+            <p className="py-8 text-center text-[var(--state-red)]">{error}</p>
           ) : !factura ? (
-            <p className="py-8 text-center text-white/50">La factura no pudo cargarse.</p>
+            <p className="py-8 text-center text-[var(--text-3)]">La factura no pudo cargarse.</p>
           ) : (
             <div className="space-y-4">
-<div className="grid grid-cols-2 gap-4 rounded-none border border-white/10 bg-white/[0.02] p-4 text-sm lg:grid-cols-4">
+<div className="grid grid-cols-2 gap-4 rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4 text-sm lg:grid-cols-4">
                 <div>
-                  <p className="text-xs text-white/40">N° factura</p>
-                  <p className="tabular-nums text-white">{factura.numeroFactura}</p>
+                  <p className="text-xs text-[var(--text-3)]">N° factura</p>
+                  <p className="tabular-nums text-[var(--text-1)]">{factura.numeroFactura}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-white/40">Fecha emisión</p>
-                  <p className="text-white">{fmtFecha(factura.fechaEmision)}</p>
+                  <p className="text-xs text-[var(--text-3)]">Fecha emisión</p>
+                  <p className="text-[var(--text-1)]">{fmtFecha(factura.fechaEmision)}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-white/40">Proveedor</p>
-                  <p className="text-white">{nombreProv(factura.idProveedor, factura.nombreProveedor)}</p>
+                  <p className="text-xs text-[var(--text-3)]">Proveedor</p>
+                  <p className="text-[var(--text-1)]">{nombreProv(factura.idProveedor, factura.nombreProveedor)}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-white/40">{etiquetaEstado}</p>
+                  <p className="text-xs text-[var(--text-3)]">{etiquetaEstado}</p>
                   <EstadoBadge estado={estadoOperacion || factura.estado} />
                 </div>
               </div>
@@ -1149,55 +1149,55 @@ function VerFacturaModal({ facturaId, items = [], estadoOperacion, motivo = "", 
                     {detalles.map((d) => {
                       const cambiado = cantIntercambio[String(d.idProducto)] ?? null;
                       return (
-                        <tr key={d.idProducto ?? d.idDetalle} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                          <td className="px-4 py-3 text-white/80">{d.nombreProducto}</td>
-                          <td className="px-4 py-3 text-center tabular-nums text-white/70">{fmtCant(d.cantidad)}</td>
+                        <tr key={d.idProducto ?? d.idDetalle} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                          <td className="px-4 py-3 text-[var(--text-2)]">{d.nombreProducto}</td>
+                          <td className="px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{fmtCant(d.cantidad)}</td>
                           {esIntercambio && (
-                            <td className={`px-4 py-3 text-center tabular-nums ${cambiado != null ? "font-medium text-amber-300" : "text-white/20"}`}>
+                            <td className={`px-4 py-3 text-center tabular-nums ${cambiado != null ? "font-medium text-[var(--state-amber)]" : "text-[var(--text-4)]"}`}>
                               {cambiado != null ? cambiado : "—"}
                             </td>
                           )}
-                          <td className="px-4 py-3 text-right tabular-nums text-white/70">{fmtMoneda(d.precioUnitario)}</td>
-                          <td className="px-4 py-3 text-right font-medium tabular-nums text-white">{fmtMoneda(Number(d.cantidad) * Number(d.precioUnitario))}</td>
+                          <td className="px-4 py-3 text-right tabular-nums text-[var(--text-2)]">{fmtMoneda(d.precioUnitario)}</td>
+                          <td className="px-4 py-3 text-right font-medium tabular-nums text-[var(--text-1)]">{fmtMoneda(Number(d.cantidad) * Number(d.precioUnitario))}</td>
                         </tr>
                       );
                     })}
                     {detalles.length === 0 && (
                       <tr>
-                        <td colSpan={esIntercambio ? 5 : 4} className="px-3 py-8 text-center text-white/30">La factura no tiene productos</td>
+                        <td colSpan={esIntercambio ? 5 : 4} className="px-3 py-8 text-center text-[var(--text-4)]">La factura no tiene productos</td>
                       </tr>
                     )}
                   </tbody>
                 </table>
               </div>
 
-              <div className="flex justify-end border-t border-white/10 pt-3">
-                <p className="text-sm text-white">{totalTexto}: <span className={`text-lg font-bold tabular-nums ${esAnulacion ? "text-red-400" : "text-[var(--accent)]"}`}>{fmtMoneda(total)}</span></p>
+              <div className="flex justify-end border-t border-[var(--border)] pt-3">
+                <p className="text-sm text-[var(--text-1)]">{totalTexto}: <span className={`text-lg font-bold tabular-nums ${esAnulacion ? "text-[var(--state-red)]" : "text-[var(--accent-text)]"}`}>{fmtMoneda(total)}</span></p>
               </div>
 
               {esAnulacion && (
-                <div className="rounded-none border border-white/10 bg-white/[0.02] p-4">
-                  <p className="text-xs text-white/40">Motivo de la anulación</p>
-                  <p className="mt-1 whitespace-pre-wrap break-words text-sm text-white/80">
+                <div className="rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+                  <p className="text-xs text-[var(--text-3)]">Motivo de la anulación</p>
+                  <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[var(--text-2)]">
                     {motivo?.trim() ? motivo : "Sin motivo registrado."}
                   </p>
                 </div>
               )}
 
               {esIntercambio && (
-                <div className="rounded-none border border-white/10 bg-white/[0.02] p-4">
-                  <p className="text-xs text-white/40">Motivo del intercambio</p>
+                <div className="rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+                  <p className="text-xs text-[var(--text-3)]">Motivo del intercambio</p>
                   {itemsConMotivo.length > 0 ? (
-                    <div className="mt-1 space-y-1 text-sm text-white/80">
+                    <div className="mt-1 space-y-1 text-sm text-[var(--text-2)]">
                       {itemsConMotivo.map((it, idx) => (
                         <p key={`${it.idProducto ?? "it"}-${idx}`} className="whitespace-pre-wrap break-words">
-                          {it.producto ? <span className="text-white/40">{it.producto}: </span> : null}
+                          {it.producto ? <span className="text-[var(--text-3)]">{it.producto}: </span> : null}
                           {it.motivoIntercambio}
                         </p>
                       ))}
                     </div>
                   ) : (
-                    <p className="mt-1 text-sm text-white/80">Sin motivo registrado.</p>
+                    <p className="mt-1 text-sm text-[var(--text-2)]">Sin motivo registrado.</p>
                   )}
                 </div>
               )}
@@ -1229,32 +1229,32 @@ function VerDevolucionModal({ op, onCerrar, nombreProv }) {
         className={`${modalShell} max-w-3xl max-h-[90vh]`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-            <PackageOpen className="h-4 w-4 text-sky-400" /> Devolución a registrar
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+            <PackageOpen className="h-4 w-4 text-[var(--state-sky)]" /> Devolución a registrar
           </h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+            className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-5">
-          <div className="grid grid-cols-2 gap-4 rounded-none border border-white/10 bg-white/[0.02] p-4 text-sm lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4 text-sm lg:grid-cols-4">
             <div>
-              <p className="text-xs text-white/40">Factura original</p>
-              <p className="tabular-nums text-white">{op.facturaOriginal || "—"}</p>
+              <p className="text-xs text-[var(--text-3)]">Factura original</p>
+              <p className="tabular-nums text-[var(--text-1)]">{op.facturaOriginal || "—"}</p>
             </div>
             <div>
-              <p className="text-xs text-white/40">Fecha</p>
-              <p className="text-white">{fmtFecha(op.fecha)}</p>
+              <p className="text-xs text-[var(--text-3)]">Fecha</p>
+              <p className="text-[var(--text-1)]">{fmtFecha(op.fecha)}</p>
             </div>
             <div>
-              <p className="text-xs text-white/40">Proveedor</p>
-              <p className="text-white">{nombreProv(op.proveedorId, op.proveedor)}</p>
+              <p className="text-xs text-[var(--text-3)]">Proveedor</p>
+              <p className="text-[var(--text-1)]">{nombreProv(op.proveedorId, op.proveedor)}</p>
             </div>
             <div>
-              <p className="text-xs text-white/40">Estado</p>
+              <p className="text-xs text-[var(--text-3)]">Estado</p>
               <EstadoBadge estado={op.estado} />
             </div>
           </div>
@@ -1271,47 +1271,47 @@ function VerDevolucionModal({ op, onCerrar, nombreProv }) {
               </thead>
               <tbody>
                 {items.map((it) => (
-                  <tr key={it.idProducto ?? it.producto} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 text-white/80">{it.producto}</td>
-                    <td className="px-4 py-3 text-center tabular-nums text-white/70">{it.cantidad}</td>
-                    <td className="px-4 py-3 text-right tabular-nums text-white/70">{fmtMoneda(it.precioUnitario)}</td>
-                    <td className="px-4 py-3 text-right font-medium tabular-nums text-white">{fmtMoneda(Number(it.cantidad) * Number(it.precioUnitario) || 0)}</td>
+                  <tr key={it.idProducto ?? it.producto} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 text-[var(--text-2)]">{it.producto}</td>
+                    <td className="px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{it.cantidad}</td>
+                    <td className="px-4 py-3 text-right tabular-nums text-[var(--text-2)]">{fmtMoneda(it.precioUnitario)}</td>
+                    <td className="px-4 py-3 text-right font-medium tabular-nums text-[var(--text-1)]">{fmtMoneda(Number(it.cantidad) * Number(it.precioUnitario) || 0)}</td>
                   </tr>
                 ))}
                 {items.length === 0 && (
                   <tr>
-                    <td colSpan={4} className="px-3 py-8 text-center text-white/30">Esta devolución no tiene productos registrados.</td>
+                    <td colSpan={4} className="px-3 py-8 text-center text-[var(--text-4)]">Esta devolución no tiene productos registrados.</td>
                   </tr>
                 )}
               </tbody>
             </table>
             {op.observaciones && (
-              <div className="border-t border-white/10 px-4 py-3 text-sm">
-                <span className="text-xs text-white/40">Observaciones: </span>
-                <span className="text-white/70">{op.observaciones}</span>
+              <div className="border-t border-[var(--border)] px-4 py-3 text-sm">
+                <span className="text-xs text-[var(--text-3)]">Observaciones: </span>
+                <span className="text-[var(--text-2)]">{op.observaciones}</span>
               </div>
             )}
           </div>
 
-          <div className="flex justify-end border-t border-white/10 pt-3">
-            <p className="text-sm text-white">Total a devolver: <span className="text-lg font-bold tabular-nums text-[var(--accent)]">{fmtMoneda(total)}</span></p>
+          <div className="flex justify-end border-t border-[var(--border)] pt-3">
+            <p className="text-sm text-[var(--text-1)]">Total a devolver: <span className="text-lg font-bold tabular-nums text-[var(--accent-text)]">{fmtMoneda(total)}</span></p>
           </div>
 
-          <div className="rounded-none border border-white/10 bg-white/[0.02] p-4">
-            <p className="text-xs text-white/40">Motivo de la devolución</p>
+          <div className="rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
+            <p className="text-xs text-[var(--text-3)]">Motivo de la devolución</p>
             {motivoGlobal ? (
-              <p className="mt-1 whitespace-pre-wrap break-words text-sm text-white/80">{motivoGlobal}</p>
+              <p className="mt-1 whitespace-pre-wrap break-words text-sm text-[var(--text-2)]">{motivoGlobal}</p>
             ) : itemsConMotivo.length > 0 ? (
-              <div className="mt-1 space-y-1 text-sm text-white/80">
+              <div className="mt-1 space-y-1 text-sm text-[var(--text-2)]">
                 {itemsConMotivo.map((it, idx) => (
                   <p key={`${it.idProducto ?? "it"}-${idx}`} className="whitespace-pre-wrap break-words">
-                    {it.producto ? <span className="text-white/40">{it.producto}: </span> : null}
+                    {it.producto ? <span className="text-[var(--text-3)]">{it.producto}: </span> : null}
                     {it.motivoDevolucion}
                   </p>
                 ))}
               </div>
             ) : (
-              <p className="mt-1 text-sm text-white/80">Sin motivo registrado.</p>
+              <p className="mt-1 text-sm text-[var(--text-2)]">Sin motivo registrado.</p>
             )}
           </div>
         </div>
@@ -1334,7 +1334,7 @@ function ConfirmarAccionModal({ tipo, op, onCerrar, onConfirmar }) {
                       ? <>Se cerrará el intercambio al recibir el reemplazo y el stock se repondrá automáticamente.</>
                       : esCancelarDev
                         ? <>Se cancelará la devolución de la factura <span className="tabular-nums">{op.facturaOriginal || op.facturaNumero}</span>. El stock será repuesto automáticamente.</>
-                        : <>Se cancelará el intercambio y quedará registrado en estado <span className="font-medium text-red-400">CANCELADA</span>.</>;
+                        : <>Se cancelará el intercambio y quedará registrado en estado <span className="font-medium text-[var(--state-red)]">CANCELADA</span>.</>;
 
   const titulo = esCierre
       ? "Cerrar intercambio"
@@ -1353,30 +1353,30 @@ function ConfirmarAccionModal({ tipo, op, onCerrar, onConfirmar }) {
         className={`${modalShell} max-w-md`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
+        <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
             {esCierre ? (
-              <CheckCircle className="h-4 w-4 text-[var(--accent)]" />
+              <CheckCircle className="h-4 w-4 text-[var(--accent-text)]" />
             ) : (
-              <XCircle className="h-4 w-4 text-red-400" />
+              <XCircle className="h-4 w-4 text-[var(--state-red)]" />
             )}
             {titulo}
           </h2>
           <button type="button" onClick={onCerrar} aria-label="Cerrar"
-            className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+            className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
             <X className="h-4 w-4" />
           </button>
         </div>
 
         <div className="px-5 py-4">
-          <p className="text-sm leading-relaxed text-white/70">{textoAviso}</p>
+          <p className="text-sm leading-relaxed text-[var(--text-2)]">{textoAviso}</p>
         </div>
 
-        <div className="flex justify-end gap-2 border-t border-white/10 px-5 py-3.5">
+        <div className="flex justify-end gap-2 border-t border-[var(--border)] px-5 py-3.5">
           <button
             type="button"
             onClick={onCerrar}
-            className="rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+            className="rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
           >
             Volver
           </button>
@@ -1852,7 +1852,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
           <div>
             <label htmlFor="filtro-numero" className={labelClass}>N° factura</label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/40" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-3)]" />
               <input
                 id="filtro-numero"
                 type="text"
@@ -1865,7 +1865,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
               {filtroNumero && (
                 <button type="button" onClick={() => setFiltroNumero("")}
                   title="Limpiar búsqueda" aria-label="Limpiar búsqueda"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-white/40 hover:text-white transition-colors">
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors">
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
@@ -1874,7 +1874,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
           <div>
             <label htmlFor="filtro-proveedor" className={labelClass}>Proveedor</label>
             <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/40" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--text-3)]" />
               <input
                 id="filtro-proveedor"
                 type="text"
@@ -1887,7 +1887,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
               {filtroProveedor && (
                 <button type="button" onClick={() => setFiltroProveedor("")}
                   title="Limpiar búsqueda" aria-label="Limpiar búsqueda"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-white/40 hover:text-white transition-colors">
+                  className="absolute right-2 top-1/2 -translate-y-1/2 p-0.5 text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors">
                   <X className="h-3.5 w-3.5" />
                 </button>
               )}
@@ -1916,26 +1916,26 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
         </div>
 
         {rangoInvertido && (
-          <p className="rounded-none border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-300">
+          <p className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] px-3 py-2 text-xs text-[var(--state-amber)]">
             La fecha “Desde” es posterior a “Hasta”: no se encontraron facturas. Corregí el rango.
           </p>
         )}
 
         <div className="flex items-center justify-between gap-3 text-xs">
-          <p className="text-white/40">
+          <p className="text-[var(--text-3)]">
             {loadingFacturas ? "Cargando facturas…" : ""}
           </p>
           {hayFiltros && (
-            <button type="button" onClick={limpiarFiltros} className="flex items-center gap-1 text-[var(--accent)] transition-colors hover:text-[var(--accent)]">
+            <button type="button" onClick={limpiarFiltros} className="flex items-center gap-1 text-[var(--accent-text)] transition-colors hover:text-[var(--accent-text)]">
               <X className="h-3.5 w-3.5" /> Limpiar filtros
             </button>
           )}
         </div>
 
         <div className={TABLE_SHELL}>
-          <div className="max-h-[45vh] overflow-x-auto overflow-y-auto [color-scheme:dark] [scrollbar-color:#2a2a32_transparent] [scrollbar-width:thin]">
+          <div className="max-h-[45vh] overflow-x-auto overflow-y-auto [color-scheme:dark] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
             <table className="w-full min-w-[640px] text-sm">
-              <thead className="sticky top-0 z-10 bg-[#0c0c0e]">
+              <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
                 <tr className={THEAD_ROW}>
                   <th className="w-[24%] px-4 py-3 font-medium">N° factura</th>
                   <th className="w-[13%] px-4 py-3 font-medium">Fecha</th>
@@ -1947,10 +1947,10 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
               <tbody>
                 {loadingFacturas && (
                   Array.from({ length: 4 }).map((_, i) => (
-                    <tr key={i} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
+                    <tr key={i} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
                       {Array.from({ length: 5 }).map((__, j) => (
                         <td key={j} className="px-4 py-3">
-                          <div className="h-4 w-3/4 animate-pulse rounded-none bg-white/10" />
+                          <div className="h-4 w-3/4 animate-pulse rounded-none bg-[var(--bg-hover)]" />
                         </td>
                       ))}
                     </tr>
@@ -1959,7 +1959,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
 
                 {!loadingFacturas && ordenadas.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="px-4 py-10 text-center text-white/30">
+                    <td colSpan={5} className="px-4 py-10 text-center text-[var(--text-4)]">
                       {facturas.length === 0
                         ? "No hay facturas de compra registradas."
                         : "No se encontraron facturas con esos filtros."}
@@ -1973,7 +1973,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                   const seleccionada = tipo !== "ANULACION" && !verDetalle && facturaSel?.idFactura === f.idFactura;
                   const bloqueo = bloqueosPorFactura[Number(f.idFactura)];
                   const bloqueada = Boolean(bloqueo);
-                  const textoClase = bloqueada ? "text-white/35" : "text-white/70";
+                  const textoClase = bloqueada ? "text-[var(--text-4)]" : "text-[var(--text-2)]";
                   return (
                     <tr
                       key={f.idFactura}
@@ -1983,18 +1983,18 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                       aria-disabled={bloqueada || undefined}
                       onClick={bloqueada ? undefined : () => handleSeleccionarFactura(f)}
                       onKeyDown={bloqueada ? undefined : (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); handleSeleccionarFactura(f); } }}
-                      className={`border-b border-white/10 border-l-2 transition-colors last:border-b-0 focus:outline-none focus-visible:bg-white/[0.06] ${
+                      className={`border-b border-[var(--border)] border-l-2 transition-colors last:border-b-0 focus:outline-none focus-visible:bg-[var(--bg-hover)] ${
                         bloqueada
                           ? "cursor-not-allowed border-l-transparent"
                           : seleccionada
                             ? "cursor-pointer border-l-[var(--accent)] bg-[var(--accent)]/[0.08]"
-                            : "cursor-pointer border-l-transparent hover:bg-white/[0.04]"
+                            : "cursor-pointer border-l-transparent hover:bg-[var(--bg-hover)]"
                       }`}
                     >
-                      <td className={`px-4 py-3 align-top font-medium tabular-nums ${bloqueada ? "text-white/45" : "text-white"}`}>
+                      <td className={`px-4 py-3 align-top font-medium tabular-nums ${bloqueada ? "text-[var(--text-3)]" : "text-[var(--text-1)]"}`}>
                         <span className="flex items-center gap-1.5">
                           {f.numeroFactura}
-                          {seleccionada && <CheckCircle className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden />}
+                          {seleccionada && <CheckCircle className="h-3.5 w-3.5 text-[var(--accent-text)]" aria-hidden />}
                         </span>
                       </td>
                       <td className={`whitespace-nowrap px-4 py-3 align-top ${textoClase}`}>{fmtFecha(f.fechaEmision)}</td>
@@ -2006,7 +2006,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                         />
                       </td>
                       <td className={`px-4 py-3 align-top ${textoClase}`}>{nombreProv(f.idProveedor, f.nombreProveedor)}</td>
-                      <td className={`whitespace-nowrap px-4 py-3 text-right align-top tabular-nums ${bloqueada ? "text-white/45" : "text-white"}`}>{fmtMoneda(f.totalGeneral)}</td>
+                      <td className={`whitespace-nowrap px-4 py-3 text-right align-top tabular-nums ${bloqueada ? "text-[var(--text-3)]" : "text-[var(--text-1)]"}`}>{fmtMoneda(f.totalGeneral)}</td>
                     </tr>
                   );
                 })}
@@ -2016,10 +2016,10 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
         </div>
 
         {facturaSel && cargandoDetalle && (
-          <p className="text-xs text-white/40">Cargando detalle de la factura…</p>
+          <p className="text-xs text-[var(--text-3)]">Cargando detalle de la factura…</p>
         )}
         {tipo === "ANULACION" && facturaSel && !cargandoDetalle && avisosAnulacion.length > 0 && (
-          <ul className="space-y-1 rounded-none border border-red-500/20 bg-red-500/5 p-3 text-xs text-red-300">
+          <ul className="space-y-1 rounded-none border border-red-500/20 bg-[var(--state-red-dim)] p-3 text-xs text-[var(--state-red)]">
             {avisosAnulacion.map((a) => (
               <li key={a} className="flex items-center gap-1.5">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {a}
@@ -2035,8 +2035,8 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
     if (cargandoDetalle || !facturaDetalle) {
       return (
         <div className="space-y-3 p-5">
-          <div className="h-20 animate-pulse rounded-none border border-white/10 bg-white/5" />
-          <div className="h-40 animate-pulse rounded-none border border-white/10 bg-white/5" />
+          <div className="h-20 animate-pulse rounded-none border border-[var(--border)] bg-[var(--bg-subtle)]" />
+          <div className="h-40 animate-pulse rounded-none border border-[var(--border)] bg-[var(--bg-subtle)]" />
         </div>
       );
     }
@@ -2044,18 +2044,18 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
     if (tipo === "ANULACION") {
       return (
         <div className="space-y-4 p-5">
-          <div className="space-y-2 rounded-none border border-red-500/20 bg-red-500/5 p-4">
-            <h3 className="flex items-center gap-2 text-sm font-semibold text-red-400">
+          <div className="space-y-2 rounded-none border border-red-500/20 bg-[var(--state-red-dim)] p-4">
+            <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--state-red)]">
               <Ban className="h-4 w-4" /> Anulación de factura
             </h3>
-            <p className="text-sm text-white/70">
+            <p className="text-sm text-[var(--text-2)]">
               Se anulará la factura <span className="tabular-nums">{facturaDetalle.numeroFactura}</span> de{" "}
               <span className="font-medium">{nombreProv(facturaDetalle.idProveedor, facturaDetalle.nombreProveedor)}</span> por{" "}
-              <span className="font-semibold tabular-nums text-red-400">{fmtMoneda(facturaDetalle.totalGeneral)}</span>{" "}
+              <span className="font-semibold tabular-nums text-[var(--state-red)]">{fmtMoneda(facturaDetalle.totalGeneral)}</span>{" "}
               (emitida el {fmtFecha(facturaDetalle.fechaEmision)}).
             </p>
             {avisosAnulacion.length > 0 && (
-              <ul className="mt-2 space-y-1 text-xs text-red-300">
+              <ul className="mt-2 space-y-1 text-xs text-[var(--state-red)]">
                 {avisosAnulacion.map((a) => (
                   <li key={a} className="flex items-center gap-1.5">
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {a}
@@ -2064,9 +2064,9 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
               </ul>
             )}
             {(facturaDetalle.detalles?.length || 0) > 0 && (
-              <div className="mt-3 max-h-40 overflow-y-auto rounded-none border border-white/10">
+              <div className="mt-3 max-h-40 overflow-y-auto rounded-none border border-[var(--border)]">
                 <table className="w-full text-xs">
-                  <thead className="sticky top-0 bg-[#0c0c0e]">
+                  <thead className="sticky top-0 bg-[var(--bg-panel)]">
                     <tr className={THEAD_ROW}>
                       <th className="px-4 py-3 font-medium">Producto</th>
                       <th className="px-4 py-3 text-center font-medium">Comprado</th>
@@ -2083,10 +2083,10 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                         : null;
                       const falta = stock !== null && stock < (Number(d.cantidad) || 0);
                       return (
-                        <tr key={idx} className={`border-b border-white/10 last:border-0 ${falta ? "bg-red-500/[0.07]" : ""}`}>
-                          <td className="px-4 py-3 text-white">{d.nombreProducto}</td>
-                          <td className="px-4 py-3 text-center tabular-nums text-white/60">{fmtCant(d.cantidad)}</td>
-                          <td className={`px-4 py-3 text-center tabular-nums ${falta ? "font-semibold text-red-400" : "text-white/60"}`}>
+                        <tr key={idx} className={`border-b border-[var(--border)] last:border-0 ${falta ? "bg-red-500/[0.07]" : ""}`}>
+                          <td className="px-4 py-3 text-[var(--text-1)]">{d.nombreProducto}</td>
+                          <td className="px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{fmtCant(d.cantidad)}</td>
+                          <td className={`px-4 py-3 text-center tabular-nums ${falta ? "font-semibold text-[var(--state-red)]" : "text-[var(--text-2)]"}`}>
                             {stock === null || Number.isNaN(stock) ? "—" : fmtCant(stock)}
                           </td>
                         </tr>
@@ -2121,7 +2121,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
       <div className="space-y-4 p-5">
         {/* Plazo de devolución: aviso + bloqueo del registro (espejo del 400 del back) */}
         {tipo === "DEVOLUCION" && avisosDevolucion.length > 0 && (
-          <ul className="space-y-1 rounded-none border border-red-500/20 bg-red-500/5 p-3 text-xs text-red-300">
+          <ul className="space-y-1 rounded-none border border-red-500/20 bg-[var(--state-red-dim)] p-3 text-xs text-[var(--state-red)]">
             {avisosDevolucion.map((a) => (
               <li key={a} className="flex items-center gap-1.5">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" /> {a}
@@ -2130,28 +2130,28 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
           </ul>
         )}
 
-        <div className="space-y-3 rounded-none border border-white/10 bg-white/[0.02] p-4">
+        <div className="space-y-3 rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className={`flex items-center gap-2 text-sm font-semibold ${tipo === "DEVOLUCION" ? "text-red-400" : "text-[var(--accent)]"}`}>
+            <h3 className={`flex items-center gap-2 text-sm font-semibold ${tipo === "DEVOLUCION" ? "text-[var(--state-red)]" : "text-[var(--accent-text)]"}`}>
               {tipo === "DEVOLUCION" ? <FileText className="h-4 w-4" /> : <ArrowLeftRight className="h-4 w-4" />}
               {tipo === "DEVOLUCION" ? "Productos a devolver" : "Productos a intercambiar"}
             </h3>
             <div className="flex items-center gap-3 text-xs">
-              <span className="text-white/40">{seleccionados} seleccionado{seleccionados === 1 ? "" : "s"}</span>
-              <button type="button" onClick={marcarTodoElMaximo} className="flex items-center gap-1 font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent)]">
+              <span className="text-[var(--text-3)]">{seleccionados} seleccionado{seleccionados === 1 ? "" : "s"}</span>
+              <button type="button" onClick={marcarTodoElMaximo} className="flex items-center gap-1 font-medium text-[var(--accent-text)] transition-colors hover:text-[var(--accent-text)]">
                 <ListChecks className="h-3.5 w-3.5" /> Todo
               </button>
               {seleccionados > 0 && (
-                <button type="button" onClick={limpiarCantidades} className="text-white/50 transition-colors hover:text-white">
+                <button type="button" onClick={limpiarCantidades} className="text-[var(--text-3)] transition-colors hover:text-[var(--text-1)]">
                   Limpiar
                 </button>
               )}
             </div>
           </div>
 
-          <div className="max-h-64 overflow-x-auto overflow-y-auto border border-white/10">
+          <div className="max-h-64 overflow-x-auto overflow-y-auto border border-[var(--border)]">
             <table className="w-full min-w-[560px] text-sm">
-              <thead className="sticky top-0 bg-[#0c0c0e]">
+              <thead className="sticky top-0 bg-[var(--bg-panel)]">
                 <tr className={THEAD_ROW}>
                   <th className="px-4 py-3 font-medium">Producto</th>
                   <th className="px-4 py-3 text-center font-medium">Comprado</th>
@@ -2174,20 +2174,20 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                   const stockLimita = stock !== null && max < maxPorFactura(d, tipo);
                   const yaDev = yaDevueltoDe(d);
                   return (
-                    <tr key={idx} className={`border-b border-white/10 last:border-0 transition-colors ${activo ? "bg-[var(--accent)]/[0.04]" : "hover:bg-white/[0.03]"}`}>
-                      <td className="px-4 py-3 text-white">
+                    <tr key={idx} className={`border-b border-[var(--border)] last:border-0 transition-colors ${activo ? "bg-[var(--accent)]/[0.04]" : "hover:bg-[var(--bg-subtle)]"}`}>
+                      <td className="px-4 py-3 text-[var(--text-1)]">
                         {d.nombreProducto}
                         {tipo === "DEVOLUCION" && yaDev > 0 && (
-                          <span className="ml-2 rounded-none bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-400">
+                          <span className="ml-2 rounded-none bg-[var(--state-amber-dim)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--state-amber)]">
                             ya devuelto {fmtCant(yaDev)}
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-center tabular-nums text-white/60">{fmtCant(d.cantidad)}</td>
+                      <td className="px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{fmtCant(d.cantidad)}</td>
                       {tipo === "DEVOLUCION" && (
-                        <td className="px-4 py-3 text-center tabular-nums text-white/60">{fmtCant(yaDev)}</td>
+                        <td className="px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{fmtCant(yaDev)}</td>
                       )}
-                      <td className={`px-4 py-3 text-center tabular-nums ${sinStock ? "text-red-400/80" : stockLimita ? "text-amber-400/80" : "text-white/60"}`}
+                      <td className={`px-4 py-3 text-center tabular-nums ${sinStock ? "text-[var(--state-red)]/80" : stockLimita ? "text-[var(--state-amber)]/80" : "text-[var(--text-2)]"}`}
                         title={stockLimita ? `Máximo permitido: ${fmtCant(max)}` : undefined}>
                         {stock === null ? "—" : fmtCant(stock)}
                       </td>
@@ -2208,13 +2208,13 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                             onClick={() => handleCambiarCantidad(idx, max)}
                             disabled={max <= 0}
                             title={max > 0 ? `Usar máximo permitido (${max})` : "No hay stock disponible"}
-                            className="shrink-0 rounded-none border border-white/10 px-1.5 py-1.5 text-[10px] text-white/40 transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/10 disabled:hover:text-white/40"
+                            className="shrink-0 rounded-none border border-[var(--border)] px-1.5 py-1.5 text-[10px] text-[var(--text-3)] transition-colors hover:border-[var(--accent)]/40 hover:text-[var(--accent-text)] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-[var(--border)] disabled:hover:text-[var(--text-1)]/40"
                           >
                             Máx
                           </button>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right font-medium tabular-nums text-white">{fmtMoneda(cant * (d.precioUnitario || 0))}</td>
+                      <td className="px-4 py-3 text-right font-medium tabular-nums text-[var(--text-1)]">{fmtMoneda(cant * (d.precioUnitario || 0))}</td>
                     </tr>
                   );
                 })}
@@ -2223,7 +2223,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
           </div>
         </div>
 
-        <div className="flex flex-wrap items-end gap-4 border-t border-white/10 pt-3">
+        <div className="flex flex-wrap items-end gap-4 border-t border-[var(--border)] pt-3">
           <div className="min-w-[14rem] flex-1">
             <label htmlFor="motivo-operacion" className={labelClass}>Motivo (opcional)</label>
             <input
@@ -2237,9 +2237,9 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
               className={fieldClass}
             />
           </div>
-          <p className="whitespace-nowrap pb-2 text-sm text-white">
+          <p className="whitespace-nowrap pb-2 text-sm text-[var(--text-1)]">
             Total {tipo === "DEVOLUCION" ? "a devolver" : "a intercambiar"}:{" "}
-            <span className="text-lg font-bold tabular-nums text-[var(--accent)]">{fmtMoneda(totalOperacion)}</span>
+            <span className="text-lg font-bold tabular-nums text-[var(--accent-text)]">{fmtMoneda(totalOperacion)}</span>
           </p>
         </div>
       </div>
@@ -2270,18 +2270,18 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
             className={`${modalShell} max-w-4xl max-h-[90vh]`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
               <div>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  {tipo === "DEVOLUCION" && <Undo2 className="h-4 w-4 text-white/50" />}
-                  {tipo === "INTERCAMBIO" && <ArrowLeftRight className="h-4 w-4 text-white/50" />}
-                  {tipo === "ANULACION" && <Ban className="h-4 w-4 text-white/50" />}
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+                  {tipo === "DEVOLUCION" && <Undo2 className="h-4 w-4 text-[var(--text-3)]" />}
+                  {tipo === "INTERCAMBIO" && <ArrowLeftRight className="h-4 w-4 text-[var(--text-3)]" />}
+                  {tipo === "ANULACION" && <Ban className="h-4 w-4 text-[var(--text-3)]" />}
                   {cfg.nuevoLabel}
                 </h2>
-                <p className="mt-0.5 text-xs text-white/50">Seleccioná la factura de compra.</p>
+                <p className="mt-0.5 text-xs text-[var(--text-3)]">Seleccioná la factura de compra.</p>
               </div>
               <button type="button" onClick={onCerrar} aria-label="Cerrar"
-                className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+                className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
                 <X className="h-4 w-4" />
               </button>
             </div>
@@ -2302,41 +2302,41 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
             className={`${modalShell} max-w-4xl max-h-[90vh]`}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3.5">
               <div>
-                <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-                  {tipo === "DEVOLUCION" && <Undo2 className="h-4 w-4 text-white/50" />}
-                  {tipo === "INTERCAMBIO" && <ArrowLeftRight className="h-4 w-4 text-white/50" />}
-                  {tipo === "ANULACION" && <ShieldAlert className="h-4 w-4 text-red-400" />}
+                <h2 className="flex items-center gap-2 text-sm font-semibold text-[var(--text-1)]">
+                  {tipo === "DEVOLUCION" && <Undo2 className="h-4 w-4 text-[var(--text-3)]" />}
+                  {tipo === "INTERCAMBIO" && <ArrowLeftRight className="h-4 w-4 text-[var(--text-3)]" />}
+                  {tipo === "ANULACION" && <ShieldAlert className="h-4 w-4 text-[var(--state-red)]" />}
                   {tituloDetalle}
                 </h2>
-                <p className="mt-0.5 text-xs text-white/50">{subtituloDetalle}</p>
+                <p className="mt-0.5 text-xs text-[var(--text-3)]">{subtituloDetalle}</p>
               </div>
               <button type="button" onClick={volverAlSelector} aria-label="Cerrar"
-                className="rounded-none p-1 text-white/40 transition-colors hover:bg-white/5 hover:text-white">
+                className="rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--text-1)]">
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="flex-1 overflow-y-auto">{renderPasoDetalle()}</div>
 
-            <div className="flex items-center justify-between gap-3 border-t border-white/10 px-5 py-3.5">
+            <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] px-5 py-3.5">
               <div className="flex flex-1 items-start gap-2 text-xs">
                 {tipo === "ANULACION" ? (
-                  <p className="text-white/40">Revisá los datos antes de confirmar la anulación.</p>
+                  <p className="text-[var(--text-3)]">Revisá los datos antes de confirmar la anulación.</p>
                 ) : esDevolucionTotal ? (
-                  <p className="flex items-center gap-1.5 text-amber-400" role="alert">
+                  <p className="flex items-center gap-1.5 text-[var(--state-amber)]" role="alert">
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                     Estás devolviendo el total de la factura. Para eso, usá la sección{" "}
                     <span className="font-semibold">Anulaciones</span>.
                   </p>
                 ) : avisoTopes ? (
-                  <p className="flex items-center gap-1.5 text-red-400" role="alert">
+                  <p className="flex items-center gap-1.5 text-[var(--state-red)]" role="alert">
                     <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                     {avisoTopes}
                   </p>
                 ) : (
-                  <p className="text-white/40">
+                  <p className="text-[var(--text-3)]">
                     {tipo === "INTERCAMBIO" && !puedeRegistrar
                       ? "Seleccioná al menos un producto a intercambiar."
                       : tipo === "DEVOLUCION" && !puedeRegistrar
@@ -2349,7 +2349,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                 <button
                   type="button"
                   onClick={volverAlSelector}
-                  className="flex items-center gap-1 rounded-none border border-white/10 bg-white/[0.03] px-4 py-3 text-sm text-white/70 transition-colors hover:text-white"
+                  className="flex items-center gap-1 rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-4 py-3 text-sm text-[var(--text-2)] transition-colors hover:text-[var(--text-1)]"
                 >
                   <ChevronLeft className="h-4 w-4" /> Volver
                 </button>

@@ -8,6 +8,7 @@ import { ChevronDown, Eye, X, Receipt, Building2, Package, Percent } from "lucid
 import { getFacturasCompraCompletas, apiErrorMessage } from "../../../api/facturasCompraApi";
 import { getProveedores, getProveedorId, getProveedorNombre } from "../../../api/proveedoresApi";
 import { formaPagoLabel, fmtCant, totalLineaCompra, ivaLineaCompra } from "../utils";
+import { INPUT_COMPACTO } from "../../../components/ui/styles";
 
 const money = (n) => {
   const v = Number(n);
@@ -52,9 +53,9 @@ const fmtMes = (ym) => {
 
 const S = {
   field:
-    "w-full bg-white/[0.03] border border-white/10 rounded-none px-2.5 py-1.5 text-sm text-white " +
-    "placeholder:text-white/30 outline-none transition-colors duration-150 focus:border-[var(--accent)]",
-  eyebrow: "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40",
+    "w-full bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2.5 py-1.5 text-sm text-[var(--text-1)] " +
+    "placeholder:text-[var(--text-4)] outline-none transition-colors duration-150 focus:border-[var(--accent)]",
+  eyebrow: "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]",
 };
 
 const REPORTES = [
@@ -303,15 +304,15 @@ export default function ReportesCompras() {
       />
 
       {/* Filtros */}
-      <div className="bg-white/[0.02] border border-white/5 rounded-none p-4 space-y-4">
+      <div className="bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none p-4 space-y-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
           <div>
             <label className={S.eyebrow} htmlFor="desde">Desde</label>
-            <input id="desde" type="date" value={desde} onChange={(e) => setDesde(e.target.value)} className={`${S.field} mt-1`} />
+            <input id="desde" type="date" value={desde} onChange={(e) => setDesde(e.target.value)} className={`${INPUT_COMPACTO} mt-1`} />
           </div>
           <div>
             <label className={S.eyebrow} htmlFor="hasta">Hasta</label>
-            <input id="hasta" type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} className={`${S.field} mt-1`} />
+            <input id="hasta" type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} className={`${INPUT_COMPACTO} mt-1`} />
           </div>
           <div className="relative" onClick={(e) => e.stopPropagation()}>
             <label className={S.eyebrow} htmlFor="proveedores">Proveedor</label>
@@ -319,25 +320,25 @@ export default function ReportesCompras() {
               type="button"
               id="proveedores"
               onClick={() => setAbiertoProveedores((v) => !v)}
-              className={`${S.field} mt-1 flex items-center justify-between gap-2 text-left cursor-pointer`}
+              className={`${INPUT_COMPACTO} mt-1 flex items-center justify-between gap-2 text-left cursor-pointer`}
             >
               <span className="truncate">
                 {selProveedores.size === 0
                   ? "Todos los proveedores"
                   : proveedores.filter((p) => selProveedores.has(Number(p.id ?? p.idProveedor))).map((p) => p.nombre).join(", ") || "—"}
               </span>
-              <ChevronDown size={14} className="shrink-0 text-white/40" />
+              <ChevronDown size={14} className="shrink-0 text-[var(--text-3)]" />
             </button>
             {abiertoProveedores && (
-              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[#0c0c0e] border border-white/10 rounded-none p-1.5 space-y-0.5 shadow-xl">
-                <label className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-white hover:bg-white/5 cursor-pointer">
+              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[var(--bg-panel)] border border-[var(--border)] rounded-none p-1.5 space-y-0.5 shadow-xl">
+                <label className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-[var(--text-1)] hover:bg-[var(--bg-subtle)] cursor-pointer">
                   <input type="checkbox" checked={selProveedores.size === 0} onChange={() => setSelProveedores(new Set())} />
                   Todos los proveedores
                 </label>
                 {proveedores.map((p) => {
                   const id = Number(p.id ?? p.idProveedor);
                   return (
-                    <label key={id} className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-white hover:bg-white/5 cursor-pointer">
+                    <label key={id} className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-[var(--text-1)] hover:bg-[var(--bg-subtle)] cursor-pointer">
                       <input type="checkbox" checked={selProveedores.has(id)} onChange={() => toggleProveedor(id)} />
                       {p.nombre}
                     </label>
@@ -352,23 +353,23 @@ export default function ReportesCompras() {
               type="button"
               id="productos"
               onClick={() => setAbiertoProductos((v) => !v)}
-              className={`${S.field} mt-1 flex items-center justify-between gap-2 text-left cursor-pointer`}
+              className={`${INPUT_COMPACTO} mt-1 flex items-center justify-between gap-2 text-left cursor-pointer`}
             >
               <span className="truncate">
                 {selProductos.size === 0
                   ? "Todos los productos"
                   : `${[...selProductos].slice(0, 3).join(", ")}${selProductos.size > 3 ? ` (+${selProductos.size - 3})` : ""}`}
               </span>
-              <ChevronDown size={14} className="shrink-0 text-white/40" />
+              <ChevronDown size={14} className="shrink-0 text-[var(--text-3)]" />
             </button>
             {abiertoProductos && (
-              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[#0c0c0e] border border-white/10 rounded-none p-1.5 space-y-0.5 shadow-xl">
-                <label className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-white hover:bg-white/5 cursor-pointer">
+              <div className="absolute z-20 mt-1 w-full max-h-52 overflow-y-auto bg-[var(--bg-panel)] border border-[var(--border)] rounded-none p-1.5 space-y-0.5 shadow-xl">
+                <label className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-[var(--text-1)] hover:bg-[var(--bg-subtle)] cursor-pointer">
                   <input type="checkbox" checked={selProductos.size === 0} onChange={() => setSelProductos(new Set())} />
                   Todos los productos
                 </label>
                 {productosDisponibles.map((nombre) => (
-                  <label key={nombre} className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-white hover:bg-white/5 cursor-pointer">
+                  <label key={nombre} className="flex items-center gap-2 px-2 py-1.5 rounded-none text-sm text-[var(--text-1)] hover:bg-[var(--bg-subtle)] cursor-pointer">
                     <input type="checkbox" checked={selProductos.has(nombre)} onChange={() => toggleProducto(nombre)} />
                     {nombre}
                   </label>
@@ -379,14 +380,14 @@ export default function ReportesCompras() {
         </div>
 
         <div className="flex items-center justify-between gap-3 flex-wrap">
-          <p className="text-xs text-white/40">
+          <p className="text-xs text-[var(--text-3)]">
             {filtradas.length} compra{filtradas.length !== 1 ? "s" : ""} según los filtros seleccionados
           </p>
           <button
             type="button"
             onClick={limpiarFiltros}
             title="Limpiar los filtros y realizar una nueva consulta"
-            className="px-3 py-1.5 rounded-none border border-white/10 bg-white/5 text-xs text-white/70 hover:bg-white/10 hover:text-white transition-colors"
+            className="px-3 py-1.5 rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] text-xs text-[var(--text-2)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] transition-colors"
           >
             Limpiar filtros
           </button>
@@ -394,28 +395,28 @@ export default function ReportesCompras() {
       </div>
 
       {rangoInvertido && (
-        <div className="rounded-none border border-amber-500/30 bg-amber-500/10 text-amber-300 text-sm px-4 py-3">
+        <div className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] text-[var(--state-amber)] text-sm px-4 py-3">
           La fecha “Desde” es posterior a “Hasta”: el reporte no muestra compras. Corregí el rango para ver resultados.
         </div>
       )}
 
       {error && (
-        <div className="rounded-none border border-red-500/30 bg-red-500/10 text-red-400 text-sm px-4 py-3">{error}</div>
+        <div className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] text-[var(--state-red)] text-sm px-4 py-3">{error}</div>
       )}
 
       {/* Encabezado del reporte: nombre + rango + parámetros usados */}
-      <div className="bg-white/[0.02] border border-white/5 rounded-none px-4 py-3 text-xs text-[#8b8b9e] flex flex-col sm:flex-row gap-1.5 sm:gap-6">
+      <div className="bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-4 py-3 text-xs text-[var(--text-2)] flex flex-col sm:flex-row gap-1.5 sm:gap-6">
         <span>
-          <span className="font-medium text-white/70">Reporte:</span> {REPORTES.find((r) => r.id === reporte)?.label}
+          <span className="font-medium text-[var(--text-2)]">Reporte:</span> {REPORTES.find((r) => r.id === reporte)?.label}
         </span>
         <span>
-          <span className="font-medium text-white/70">Rango:</span> {paramsHeader.fechas}
+          <span className="font-medium text-[var(--text-2)]">Rango:</span> {paramsHeader.fechas}
         </span>
         <span className="truncate">
-          <span className="font-medium text-white/70">Proveedores:</span> {paramsHeader.provs}
+          <span className="font-medium text-[var(--text-2)]">Proveedores:</span> {paramsHeader.provs}
         </span>
         <span className="truncate">
-          <span className="font-medium text-white/70">Productos:</span> {paramsHeader.prods}
+          <span className="font-medium text-[var(--text-2)]">Productos:</span> {paramsHeader.prods}
         </span>
       </div>
 
@@ -433,10 +434,10 @@ export default function ReportesCompras() {
               title={r.motivo}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-none text-sm font-medium border transition-colors ${
                 r.disabled
-                  ? "text-white/25 border-white/5 cursor-not-allowed"
+                  ? "text-[var(--text-4)] border-[var(--border)] cursor-not-allowed"
                   : activo
-                    ? "bg-[var(--accent)]/15 border-[var(--accent)]/40 text-[var(--accent)]"
-                    : "text-white/70 border-white/10 bg-white/5 hover:bg-white/10 hover:text-white"
+                    ? "bg-[var(--accent)]/15 border-[var(--accent)]/40 text-[var(--accent-text)]"
+                    : "text-[var(--text-2)] border-[var(--border)] bg-[var(--bg-subtle)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
               }`}
             >
               <Icon size={16} aria-hidden />
@@ -449,9 +450,9 @@ export default function ReportesCompras() {
 
       {/* Contenido del reporte */}
       {cargando ? (
-        <div className="bg-white/[0.02] border border-white/5 rounded-none p-4 space-y-3">
+        <div className="bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none p-4 space-y-3">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-8 bg-white/10 rounded-none animate-pulse w-full" />
+            <div key={i} className="h-8 bg-[var(--bg-hover)] rounded-none animate-pulse w-full" />
           ))}
         </div>
       ) : reporte === "periodo" ? (
@@ -471,9 +472,9 @@ export default function ReportesCompras() {
         />
       ) : reporte === "proveedor" ? (
         <div className={TABLE_SHELL}>
-          <div className="px-4 py-3 border-b border-white/10">
-            <h2 className="text-sm font-semibold text-white">Compras por proveedor</h2>
-            <p className="text-xs text-white/40">Totales por proveedor en el rango seleccionado</p>
+          <div className="px-4 py-3 border-b border-[var(--border)]">
+            <h2 className="text-sm font-semibold text-[var(--text-1)]">Compras por proveedor</h2>
+            <p className="text-xs text-[var(--text-3)]">Totales por proveedor en el rango seleccionado</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -487,23 +488,23 @@ export default function ReportesCompras() {
               </thead>
               <tbody>
                 {porProveedor.length === 0 && (
-                  <tr><td colSpan={4} className="px-4 py-8 text-center text-white/30">No hay compras en el rango seleccionado.</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-8 text-center text-[var(--text-4)]">No hay compras en el rango seleccionado.</td></tr>
                 )}
                 {porProveedor.map((r) => (
-                  <tr key={r.idProveedor ?? r.nombre} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 text-white">{r.nombre}</td>
-                    <td className="px-4 py-3 text-white/70 text-right tabular-nums">{r.cantFacturas}</td>
-                    <td className="px-4 py-3 text-white/70 text-right tabular-nums">{fmtCant(r.cantProductos)}</td>
-                    <td className="px-4 py-3 text-white font-medium text-right tabular-nums">{money(r.importe)}</td>
+                  <tr key={r.idProveedor ?? r.nombre} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 text-[var(--text-1)]">{r.nombre}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)] text-right tabular-nums">{r.cantFacturas}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)] text-right tabular-nums">{fmtCant(r.cantProductos)}</td>
+                    <td className="px-4 py-3 text-[var(--text-1)] font-medium text-right tabular-nums">{money(r.importe)}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t border-white/10 bg-white/5">
-                  <td className="px-4 py-3 font-semibold text-white">Totales</td>
-                  <td className="px-4 py-3 text-right font-semibold text-white tabular-nums">{kpis.volumen}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-white tabular-nums">{fmtCant(totalUnidades)}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent)] tabular-nums">{money(kpis.montoTotal)}</td>
+                <tr className="border-t border-[var(--border)] bg-[var(--bg-subtle)]">
+                  <td className="px-4 py-3 font-semibold text-[var(--text-1)]">Totales</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--text-1)] tabular-nums">{kpis.volumen}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--text-1)] tabular-nums">{fmtCant(totalUnidades)}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent-text)] tabular-nums">{money(kpis.montoTotal)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -511,9 +512,9 @@ export default function ReportesCompras() {
         </div>
       ) : reporte === "producto" ? (
         <div className={TABLE_SHELL}>
-          <div className="px-4 py-3 border-b border-white/10">
-            <h2 className="text-sm font-semibold text-white">Compras por producto</h2>
-            <p className="text-xs text-white/40">Cantidades y montos comprados en el rango seleccionado</p>
+          <div className="px-4 py-3 border-b border-[var(--border)]">
+            <h2 className="text-sm font-semibold text-[var(--text-1)]">Compras por producto</h2>
+            <p className="text-xs text-[var(--text-3)]">Cantidades y montos comprados en el rango seleccionado</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -526,21 +527,21 @@ export default function ReportesCompras() {
               </thead>
               <tbody>
                 {porProducto.length === 0 && (
-                  <tr><td colSpan={3} className="px-4 py-8 text-center text-white/30">No hay productos en el rango seleccionado.</td></tr>
+                  <tr><td colSpan={3} className="px-4 py-8 text-center text-[var(--text-4)]">No hay productos en el rango seleccionado.</td></tr>
                 )}
                 {porProducto.map((r) => (
-                  <tr key={r.idProducto ?? r.nombre} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 text-white">{r.nombre}</td>
-                    <td className="px-4 py-3 text-white/70 text-right tabular-nums">{fmtCant(r.cantidad)}</td>
-                    <td className="px-4 py-3 text-white font-medium text-right tabular-nums">{money(r.monto)}</td>
+                  <tr key={r.idProducto ?? r.nombre} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 text-[var(--text-1)]">{r.nombre}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)] text-right tabular-nums">{fmtCant(r.cantidad)}</td>
+                    <td className="px-4 py-3 text-[var(--text-1)] font-medium text-right tabular-nums">{money(r.monto)}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t border-white/10 bg-white/5">
-                  <td className="px-4 py-3 font-semibold text-white">Totales</td>
-                  <td className="px-4 py-3 text-right font-semibold text-white tabular-nums">{fmtCant(totalUnidades)}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent)] tabular-nums">{money(montoProductos)}</td>
+                <tr className="border-t border-[var(--border)] bg-[var(--bg-subtle)]">
+                  <td className="px-4 py-3 font-semibold text-[var(--text-1)]">Totales</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--text-1)] tabular-nums">{fmtCant(totalUnidades)}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent-text)] tabular-nums">{money(montoProductos)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -548,9 +549,9 @@ export default function ReportesCompras() {
         </div>
       ) : reporte === "iva" ? (
         <div className={TABLE_SHELL}>
-          <div className="px-4 py-3 border-b border-white/10">
-            <h2 className="text-sm font-semibold text-white">Resumen de impuestos (IVA)</h2>
-            <p className="text-xs text-white/40">Desglose del IVA de las compras en el rango seleccionado</p>
+          <div className="px-4 py-3 border-b border-[var(--border)]">
+            <h2 className="text-sm font-semibold text-[var(--text-1)]">Resumen de impuestos (IVA)</h2>
+            <p className="text-xs text-[var(--text-3)]">Desglose del IVA de las compras en el rango seleccionado</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
@@ -563,43 +564,43 @@ export default function ReportesCompras() {
               </thead>
               <tbody>
                 {filtradas.length === 0 && (
-                  <tr><td colSpan={3} className="px-4 py-8 text-center text-white/30">No hay compras en el rango seleccionado.</td></tr>
+                  <tr><td colSpan={3} className="px-4 py-8 text-center text-[var(--text-4)]">No hay compras en el rango seleccionado.</td></tr>
                 )}
                 {filtradas.length > 0 && (
                   <>
-                    <tr className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                      <td className="px-4 py-3 text-white/80">Exentas</td>
-                      <td className="px-4 py-3 text-right text-white/70 tabular-nums">{money(resumenIva.exento)}</td>
-                      <td className="px-4 py-3 text-right text-white/70 tabular-nums">{money(resumenIva.ivaE)}</td>
+                    <tr className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                      <td className="px-4 py-3 text-[var(--text-2)]">Exentas</td>
+                      <td className="px-4 py-3 text-right text-[var(--text-2)] tabular-nums">{money(resumenIva.exento)}</td>
+                      <td className="px-4 py-3 text-right text-[var(--text-2)] tabular-nums">{money(resumenIva.ivaE)}</td>
                     </tr>
-                    <tr className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                      <td className="px-4 py-3 text-white/80">IVA 5%</td>
-                      <td className="px-4 py-3 text-right text-white/70 tabular-nums">{money(resumenIva.s5)}</td>
-                      <td className="px-4 py-3 text-right text-white/70 tabular-nums">{money(resumenIva.iva5)}</td>
+                    <tr className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                      <td className="px-4 py-3 text-[var(--text-2)]">IVA 5%</td>
+                      <td className="px-4 py-3 text-right text-[var(--text-2)] tabular-nums">{money(resumenIva.s5)}</td>
+                      <td className="px-4 py-3 text-right text-[var(--text-2)] tabular-nums">{money(resumenIva.iva5)}</td>
                     </tr>
-                    <tr className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                      <td className="px-4 py-3 text-white/80">IVA 10%</td>
-                      <td className="px-4 py-3 text-right text-white/70 tabular-nums">{money(resumenIva.s10)}</td>
-                      <td className="px-4 py-3 text-right text-white/70 tabular-nums">{money(resumenIva.iva10)}</td>
+                    <tr className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                      <td className="px-4 py-3 text-[var(--text-2)]">IVA 10%</td>
+                      <td className="px-4 py-3 text-right text-[var(--text-2)] tabular-nums">{money(resumenIva.s10)}</td>
+                      <td className="px-4 py-3 text-right text-[var(--text-2)] tabular-nums">{money(resumenIva.iva10)}</td>
                     </tr>
-                    <tr className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                      <td className="px-4 py-3 text-white/80">Subtotal general</td>
-                      <td className="px-4 py-3 text-right text-white tabular-nums">{money(resumenIva.subtotal)}</td>
-                      <td className="px-4 py-3 text-right text-white/70 tabular-nums">—</td>
+                    <tr className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                      <td className="px-4 py-3 text-[var(--text-2)]">Subtotal general</td>
+                      <td className="px-4 py-3 text-right text-[var(--text-1)] tabular-nums">{money(resumenIva.subtotal)}</td>
+                      <td className="px-4 py-3 text-right text-[var(--text-2)] tabular-nums">—</td>
                     </tr>
                   </>
                 )}
               </tbody>
               <tfoot>
-                <tr className="border-t border-white/10 bg-white/5">
-                  <td className="px-4 py-3 font-semibold text-white">Total IVA</td>
+                <tr className="border-t border-[var(--border)] bg-[var(--bg-subtle)]">
+                  <td className="px-4 py-3 font-semibold text-[var(--text-1)]">Total IVA</td>
                   <td className="px-4 py-3" />
-                  <td className="px-4 py-3 text-right font-semibold text-amber-400 tabular-nums">{money(resumenIva.ivaT)}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--state-amber)] tabular-nums">{money(resumenIva.ivaT)}</td>
                 </tr>
-                <tr className="bg-white/5">
-                  <td className="px-4 py-3 font-semibold text-white">Total Compras</td>
+                <tr className="bg-[var(--bg-subtle)]">
+                  <td className="px-4 py-3 font-semibold text-[var(--text-1)]">Total Compras</td>
                   <td className="px-4 py-3" />
-                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent)] tabular-nums">{money(resumenIva.tot)}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent-text)] tabular-nums">{money(resumenIva.tot)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -622,16 +623,16 @@ function ReportePeriodo({ agrupFecha, setAgrupFecha, filtradas, porFecha, kpis, 
       {/* KPIs */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <KpiCard label="Total de Compras" value={String(kpis.volumen)} accent="var(--accent)" />
-        <KpiCard label="Importe Total Comprado" value={money(kpis.montoTotal)} accent="#38bdf8" />
+        <KpiCard label="Importe Total Comprado" value={money(kpis.montoTotal)} accent="var(--state-sky)" />
       </div>
 
       <div className={TABLE_SHELL}>
-        <div className="px-4 py-3 border-b border-white/10 flex items-center justify-between gap-3 flex-wrap">
+        <div className="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-3 flex-wrap">
           <div>
-            <h2 className="text-sm font-semibold text-white">
+            <h2 className="text-sm font-semibold text-[var(--text-1)]">
               {agrupado ? "Compras agrupadas por fecha" : "Listado de Compras"}
             </h2>
-            <p className="text-xs text-white/40">
+            <p className="text-xs text-[var(--text-3)]">
               {filtradas.length} compra{filtradas.length !== 1 ? "s" : ""} según los filtros seleccionados
             </p>
           </div>
@@ -641,7 +642,7 @@ function ReportePeriodo({ agrupFecha, setAgrupFecha, filtradas, porFecha, kpis, 
               id="agrup-fecha"
               value={agrupFecha}
               onChange={(e) => setAgrupFecha(e.target.value)}
-              className={`${S.field} mt-1`}
+              className={`${INPUT_COMPACTO} mt-1`}
             >
               <option value="none">Sin agrupar</option>
               <option value="dia">Día</option>
@@ -663,25 +664,25 @@ function ReportePeriodo({ agrupFecha, setAgrupFecha, filtradas, porFecha, kpis, 
               </thead>
               <tbody>
                 {porFecha.length === 0 && (
-                  <tr><td colSpan={4} className="px-4 py-8 text-center text-white/30">No hay compras en el rango seleccionado.</td></tr>
+                  <tr><td colSpan={4} className="px-4 py-8 text-center text-[var(--text-4)]">No hay compras en el rango seleccionado.</td></tr>
                 )}
                 {porFecha.map((r) => (
-                  <tr key={r.fecha} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 text-white whitespace-nowrap">
+                  <tr key={r.fecha} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 text-[var(--text-1)] whitespace-nowrap">
                       {agrupFecha === "dia" ? fmtFecha(r.fecha) : fmtMes(r.fecha)}
                     </td>
-                    <td className="px-4 py-3 text-white/70 text-right tabular-nums">{r.cant}</td>
-                    <td className="px-4 py-3 text-white/70 text-right tabular-nums">{fmtCant(r.unidades)}</td>
-                    <td className="px-4 py-3 text-white font-medium text-right tabular-nums">{money(r.importe)}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)] text-right tabular-nums">{r.cant}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)] text-right tabular-nums">{fmtCant(r.unidades)}</td>
+                    <td className="px-4 py-3 text-[var(--text-1)] font-medium text-right tabular-nums">{money(r.importe)}</td>
                   </tr>
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t border-white/10 bg-white/5">
-                  <td className="px-4 py-3 font-semibold text-white">Totales</td>
-                  <td className="px-4 py-3 text-right font-semibold text-white tabular-nums">{kpis.volumen}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-white tabular-nums">{fmtCant(totalUnidades)}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent)] tabular-nums">{money(kpis.montoTotal)}</td>
+                <tr className="border-t border-[var(--border)] bg-[var(--bg-subtle)]">
+                  <td className="px-4 py-3 font-semibold text-[var(--text-1)]">Totales</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--text-1)] tabular-nums">{kpis.volumen}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--text-1)] tabular-nums">{fmtCant(totalUnidades)}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent-text)] tabular-nums">{money(kpis.montoTotal)}</td>
                 </tr>
               </tfoot>
             </table>
@@ -702,27 +703,27 @@ function ReportePeriodo({ agrupFecha, setAgrupFecha, filtradas, porFecha, kpis, 
               <tbody>
                 {filtradas.length === 0 && (
                   <tr>
-                    <td colSpan={6} className="px-4 py-8 text-center text-white/30">
+                    <td colSpan={6} className="px-4 py-8 text-center text-[var(--text-4)]">
                       No se encontraron compras que coincidan con los filtros seleccionados.
                     </td>
                   </tr>
                 )}
                 {filtradas.map((f) => (
-                  <tr key={f.idFactura} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 text-white whitespace-nowrap">{fmtFecha(f.fechaEmision)}</td>
-                    <td className="px-4 py-3 text-white/70 whitespace-nowrap">{f.numeroFactura || "—"}</td>
-                    <td className="px-4 py-3 text-white">{nombreProv(f)}</td>
-                    <td className="px-4 py-3 text-white/70 text-right whitespace-nowrap">
+                  <tr key={f.idFactura} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 text-[var(--text-1)] whitespace-nowrap">{fmtFecha(f.fechaEmision)}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)] whitespace-nowrap">{f.numeroFactura || "—"}</td>
+                    <td className="px-4 py-3 text-[var(--text-1)]">{nombreProv(f)}</td>
+                    <td className="px-4 py-3 text-[var(--text-2)] text-right whitespace-nowrap">
                       {Number.isFinite(Number(f.cantidadProductos)) ? Number(f.cantidadProductos) : "—"}
                     </td>
-                    <td className="px-4 py-3 text-white font-medium text-right whitespace-nowrap">{money(f.totalGeneral)}</td>
+                    <td className="px-4 py-3 text-[var(--text-1)] font-medium text-right whitespace-nowrap">{money(f.totalGeneral)}</td>
                     <td className="px-4 py-3 text-right">
                       <button
                         type="button"
                         onClick={() => onVer(f)}
                         title="Ver detalle de la compra"
                         aria-label="Ver detalle de la compra"
-                        className="p-1.5 rounded-none text-white/40 hover:text-[var(--accent)] hover:bg-[var(--accent)]/10 transition-colors"
+                        className="p-1.5 rounded-none text-[var(--text-3)] hover:text-[var(--accent-text)] hover:bg-[var(--accent)]/10 transition-colors"
                       >
                         <Eye size={16} />
                       </button>
@@ -731,10 +732,10 @@ function ReportePeriodo({ agrupFecha, setAgrupFecha, filtradas, porFecha, kpis, 
                 ))}
               </tbody>
               <tfoot>
-                <tr className="border-t border-white/10 bg-white/5">
-                  <td colSpan={3} className="px-4 py-3 font-semibold text-white">Totales</td>
-                  <td className="px-4 py-3 text-right font-semibold text-white tabular-nums">{fmtCant(totalUnidades)}</td>
-                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent)] tabular-nums">{money(kpis.montoTotal)}</td>
+                <tr className="border-t border-[var(--border)] bg-[var(--bg-subtle)]">
+                  <td colSpan={3} className="px-4 py-3 font-semibold text-[var(--text-1)]">Totales</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--text-1)] tabular-nums">{fmtCant(totalUnidades)}</td>
+                  <td className="px-4 py-3 text-right font-semibold text-[var(--accent-text)] tabular-nums">{money(kpis.montoTotal)}</td>
                   <td />
                 </tr>
               </tfoot>
@@ -750,8 +751,8 @@ function ReportePeriodo({ agrupFecha, setAgrupFecha, filtradas, porFecha, kpis, 
 function DetalleDato({ titulo, children }) {
   return (
     <div>
-      <dt className="text-xs text-white/50">{titulo}</dt>
-      <dd className="mt-1 text-sm font-medium text-white">{children}</dd>
+      <dt className="text-xs text-[var(--text-3)]">{titulo}</dt>
+      <dd className="mt-1 text-sm font-medium text-[var(--text-1)]">{children}</dd>
     </div>
   );
 }
@@ -761,7 +762,7 @@ function DetalleTasaBadge({ tasa }) {
   return (
     <span
       className={`inline-flex min-w-14 justify-center rounded-none px-2 py-0.5 text-xs font-medium ${
-        t ? "bg-white/10 text-white/90" : "border border-white/20 text-white/70"
+        t ? "bg-[var(--bg-hover)] text-[var(--text-2)]" : "border border-[var(--border)] text-[var(--text-2)]"
       }`}
     >
       {t ? `${t}%` : "Exenta"}
@@ -772,12 +773,12 @@ function DetalleTasaBadge({ tasa }) {
 const formaPagoBadgeDetalle = (c) => {
   const label = formaPagoLabel(c);
   const cls = c === "CONTADO"
-    ? "bg-emerald-500/10 text-emerald-300"
+    ? "bg-[var(--state-emerald-dim)] text-[var(--state-emerald)]"
     : c === "TRANSFERENCIA"
-      ? "bg-sky-500/15 text-sky-300"
+      ? "bg-[var(--state-sky-dim)] text-[var(--state-sky)]"
       : c === "CREDITO"
-        ? "bg-amber-500/15 text-amber-400"
-        : "bg-white/10 text-white/60";
+        ? "bg-[var(--state-amber-dim)] text-[var(--state-amber)]"
+        : "bg-[var(--bg-hover)] text-[var(--text-2)]";
   return <span className={`text-xs px-2 py-0.5 rounded-full whitespace-nowrap ${cls}`}>{label}</span>;
 };
 
@@ -824,20 +825,20 @@ function DetalleCompra({ factura, onClose, nombreProv }) {
         role="dialog"
         aria-modal="true"
         aria-label="Detalle de factura"
-        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-white/10 bg-[#0c0c0e] shadow-2xl"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden border border-[var(--border)] bg-[var(--bg-panel)] shadow-2xl"
       >
         {/* Cabecera */}
         <header className="flex items-start justify-between gap-4 px-6 pt-6">
-          <h2 className="text-lg font-semibold text-white">
+          <h2 className="text-lg font-semibold text-[var(--text-1)]">
             Factura {factura.numeroFactura || "—"}
           </h2>
           <div className="flex items-center gap-3">
-            <p className="rounded-none border border-white/15 bg-white/5 px-2.5 py-1 text-sm font-medium text-white/80">{nombreProv(factura) || "Proveedor desconocido"}</p>
+            <p className="rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-1 text-sm font-medium text-[var(--text-2)]">{nombreProv(factura) || "Proveedor desconocido"}</p>
             <button
               type="button"
               onClick={onClose}
               aria-label="Cerrar"
-              className="-mr-2 -mt-1 rounded-none p-2 text-white/50 transition hover:bg-white/10 hover:text-white"
+              className="-mr-2 -mt-1 rounded-none p-2 text-[var(--text-3)] transition hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
             >
               <X size={20} />
             </button>
@@ -853,38 +854,38 @@ function DetalleCompra({ factura, onClose, nombreProv }) {
         {/* Ítems: solo esta zona scrollea, cabecera y pie quedan fijos */}
         <section className="flex min-h-0 flex-1 flex-col px-6 pb-5">
           <div className="mb-2 flex items-baseline justify-between">
-            <h3 className="text-sm font-medium text-white">Productos ({detalles.length})</h3>
-            <p className="text-xs text-white/50">Montos con IVA incluido</p>
+            <h3 className="text-sm font-medium text-[var(--text-1)]">Productos ({detalles.length})</h3>
+            <p className="text-xs text-[var(--text-3)]">Montos con IVA incluido</p>
           </div>
 
-          <div className="min-h-0 flex-1 overflow-auto border border-white/10 bg-[#0c0c0e]">
+          <div className="min-h-0 flex-1 overflow-auto border border-[var(--border)] bg-[var(--bg-panel)]">
             <table className="w-full min-w-[34rem] text-sm">
               <thead>
                 <tr>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Producto</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Cant.</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Costo unit.</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Tasa</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">IVA</th>
-                  <th scope="col" className="sticky top-0 z-10 bg-[#0c0c0e] border-b border-white/10 px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">Total</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-[var(--border)] px-4 py-3 text-left text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-text)]">Producto</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-[var(--border)] px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-text)]">Cant.</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-[var(--border)] px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-text)]">Costo unit.</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-[var(--border)] px-4 py-3 text-center text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-text)]">Tasa</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-[var(--border)] px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-text)]">IVA</th>
+                  <th scope="col" className="sticky top-0 z-10 bg-[var(--bg-panel)] border-b border-[var(--border)] px-4 py-3 text-right text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-text)]">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5">
+              <tbody className="divide-y divide-[var(--border)]">
                 {detalles.length === 0 && (
-                  <tr><td colSpan={6} className="px-4 py-6 text-center text-white/30">Sin productos.</td></tr>
+                  <tr><td colSpan={6} className="px-4 py-6 text-center text-[var(--text-4)]">Sin productos.</td></tr>
                 )}
                 {detalles.map((d) => (
-                  <tr key={d.idDetalle ?? `${d.idProducto}-${d.nombreProducto}`} className="border-b border-white/10 last:border-0 transition hover:bg-white/[0.04]">
-                    <td className="px-4 py-3 font-medium text-white">{d.nombreProducto || `Producto #${d.idProducto}`}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/80">{fmtCant(d.cantidad)}</td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/80">{money(d.precioUnitario)}</td>
+                  <tr key={d.idDetalle ?? `${d.idProducto}-${d.nombreProducto}`} className="border-b border-[var(--border)] last:border-0 transition hover:bg-[var(--bg-hover)]">
+                    <td className="px-4 py-3 font-medium text-[var(--text-1)]">{d.nombreProducto || `Producto #${d.idProducto}`}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">{fmtCant(d.cantidad)}</td>
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">{money(d.precioUnitario)}</td>
                     <td className="px-4 py-3 text-center">
                       <DetalleTasaBadge tasa={Number(d.tasaIva)} />
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-white/80">
+                    <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums text-[var(--text-2)]">
                       {Number(d.tasaIva) ? money(ivaLinea(d)) : "—"}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-white">
+                    <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-[var(--text-1)]">
                       {money(totalLinea(d))}
                     </td>
                   </tr>
@@ -895,28 +896,28 @@ function DetalleCompra({ factura, onClose, nombreProv }) {
         </section>
 
         {/* Liquidación de IVA + Total factura */}
-        <footer className="border-t border-white/10 bg-white/[0.02] px-6 py-4">
+        <footer className="border-t border-[var(--border)] bg-[var(--bg-subtle)] px-6 py-4">
           <div className="flex items-center justify-between gap-6">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-sm">
-              <span className="border border-white/15 bg-white/5 px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-white/80">Liquidación IVA</span>
+              <span className="border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[0.625rem] font-semibold uppercase tracking-[0.12em] text-[var(--text-2)]">Liquidación IVA</span>
               {iva5 > 0 && (
-                <span className="text-white/70">
-                  <span className="text-white/40">5%: </span>{money(iva5)}
+                <span className="text-[var(--text-2)]">
+                  <span className="text-[var(--text-3)]">5%: </span>{money(iva5)}
                 </span>
               )}
               {iva10 > 0 && (
-                <span className="text-white/70">
-                  <span className="text-white/40">10%: </span>{money(iva10)}
+                <span className="text-[var(--text-2)]">
+                  <span className="text-[var(--text-3)]">10%: </span>{money(iva10)}
                 </span>
               )}
-              <span className="text-white/90 font-semibold">
-                <span className="text-white/40">Total IVA: </span>{money(ivaTotal)}
+              <span className="text-[var(--text-2)] font-semibold">
+                <span className="text-[var(--text-3)]">Total IVA: </span>{money(ivaTotal)}
               </span>
             </div>
 
             <div className="shrink-0 text-right">
-              <p className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/50">Total factura</p>
-              <p className="text-xl font-semibold tabular-nums text-[var(--accent)]">{money(totalFactura(factura))}</p>
+              <p className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Total factura</p>
+              <p className="text-xl font-semibold tabular-nums text-[var(--accent-text)]">{money(totalFactura(factura))}</p>
             </div>
           </div>
         </footer>
@@ -927,9 +928,9 @@ function DetalleCompra({ factura, onClose, nombreProv }) {
 
 function KpiCard({ label, value, accent }) {
   return (
-    <div className="bg-white/[0.02] border border-white/5 rounded-none p-4 space-y-2">
-      <p className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-white/40">{label}</p>
-      <p className="text-xl font-semibold text-white truncate" style={{ color: accent }}>{value}</p>
+    <div className="bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none p-4 space-y-2">
+      <p className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">{label}</p>
+      <p className="text-xl font-semibold text-[var(--text-1)] truncate" style={{ color: accent }}>{value}</p>
     </div>
   );
 }
