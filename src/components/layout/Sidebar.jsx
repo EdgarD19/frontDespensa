@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import {
   Package,
@@ -9,9 +9,8 @@ import {
   Store,
   TrendingUp,
   Settings,
-  Sun,
-  Moon,
 } from "lucide-react";
+import { BotonTema } from "../ui/Navegacion";
 
 const links = [
   { to: "/ventas", label: "Ventas", icon: ShoppingCart },
@@ -24,17 +23,6 @@ const links = [
 export default function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const location = useLocation();
-
-  // Tema claro/oscuro: activa [data-theme] en <html> y queda recordado.
-  // El modo light aún está a medias (falta barrer los textos white/xx de las
-  // páginas), pero los tokens de fondo/borde/campo ya conmutan.
-  const [tema, setTema] = useState(() => {
-    try { return localStorage.getItem("despensa_tema") || "dark"; } catch { return "dark"; }
-  });
-  useEffect(() => {
-    document.documentElement.dataset.theme = tema;
-    try { localStorage.setItem("despensa_tema", tema); } catch { /* sin persistencia */ }
-  }, [tema]);
 
   return (
     <aside
@@ -107,24 +95,7 @@ export default function Sidebar() {
 
       {/* Pie: modo claro/oscuro encima de colapsar */}
       <div className="p-3 border-t border-[var(--border)] flex-shrink-0 flex flex-col gap-1.5">
-        <button
-          onClick={() => setTema(tema === "dark" ? "light" : "dark")}
-          title={tema === "dark" ? "Modo claro" : "Modo oscuro"}
-          aria-label={tema === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-          className={[
-            "flex items-center rounded-none text-[var(--text-3)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)] transition-all duration-200 overflow-hidden",
-            collapsed ? "justify-center px-0 py-2.5" : "gap-3.5 px-3 py-2.5",
-          ].join(" ")}
-        >
-          {tema === "dark"
-            ? <Sun className="w-5 h-5 flex-shrink-0" />
-            : <Moon className="w-5 h-5 flex-shrink-0" />}
-          {!collapsed && (
-            <span className="text-[15px] font-medium whitespace-nowrap">
-              {tema === "dark" ? "Modo claro" : "Modo oscuro"}
-            </span>
-          )}
-        </button>
+        <BotonTema collapsed={collapsed} />
         <button
           onClick={() => setCollapsed(!collapsed)}
           title={collapsed ? "Expandir" : "Colapsar"}
