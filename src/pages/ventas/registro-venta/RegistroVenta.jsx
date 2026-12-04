@@ -2,11 +2,12 @@ import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import ConfirmModal from "../../../components/ui/ConfirmModal";
 import { CARD } from "../../../components/ui/styles";
 import PageHeader from "../../../components/ui/PageHeader";
+import { SkeletonLines } from "../../../components/ui/Skeleton";
 import { Link } from "react-router-dom";
 import {
   Search, ShoppingCart, Trash2, Scale, Package,
   Banknote, Landmark, Coins, AlertTriangle, RotateCcw, Check, CheckCircle,
-  ArrowLeft, Barcode, X, ClipboardList, Loader2,
+  ArrowLeft, Barcode, X, ClipboardList,
 } from "lucide-react";
 import { getProductos, getProductoByCodigo } from "../../../api/productosApi";
 import { getClientes } from "../../../api/clientesApi";
@@ -769,7 +770,7 @@ export default function RegistroVenta() {
   }, [verificarImpresora]);
 
   return (
-    <div className="flex h-[calc(100vh-4rem)] flex-col overflow-hidden px-6">
+    <div className="flex h-full flex-col overflow-hidden px-6 pt-6">
       {/* Encabezado estándar (PageHeader) */}
       <div className="shrink-0">
         <PageHeader
@@ -1456,9 +1457,7 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
 
         <div className="flex-1 space-y-3 overflow-y-auto p-5">
           {cargando ? (
-            <div className="flex items-center justify-center gap-2 py-10 text-sm text-[var(--text-3)]">
-              <Loader2 className="h-4 w-4 animate-spin" /> Cargando…
-            </div>
+            <SkeletonLines rows={4} className="h-14 w-full" />
           ) : error ? (
             <div className="flex items-center gap-2 rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]">
               <AlertTriangle className="h-4 w-4 shrink-0" /> {error}

@@ -278,7 +278,7 @@ export default function Inventario() {
   };
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader backTo="/inventario" title="Productos" />
 
       {error && (

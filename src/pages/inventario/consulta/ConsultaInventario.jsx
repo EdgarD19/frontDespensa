@@ -119,7 +119,7 @@ export default function ConsultaInventario() {
   const handleStock        = (v) => { setFilterStock(v);            setCurrentPage(0); };
 
   return (
-    <div className="max-w-7xl mx-auto py-8 px-4 space-y-6">
+    <div className="space-y-6">
       <PageHeader backTo="/inventario" title="Consulta de inventario" />
 
       {error && (

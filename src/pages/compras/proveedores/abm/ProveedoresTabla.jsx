@@ -1,6 +1,9 @@
 import { useMemo } from "react";
 import { Search, ToggleLeft, ToggleRight, Pencil } from "lucide-react";
 import SearchField from "../../../../components/ui/SearchField";
+import { THEAD_ROW } from "../../../../components/ui/styles";
+import TableCard from "../../../../components/ui/TableCard";
+import Pagination from "../../../../components/ui/Pagination";
 
 /* Nombre visible del proveedor (FÍSICA: nombre + apellido; JURÍDICA: razón social). */
 function nombreDe(p) {
@@ -8,8 +11,6 @@ function nombreDe(p) {
     ? [p.nombre, p.apellido].filter(Boolean).join(" ") || "—"
     : (p.nombre || "—");
 }
-import { TABLE_SHELL,THEAD_ROW } from "../../../../components/ui/styles";
-import Pagination from "../../../../components/ui/Pagination";
 
 export default function ProveedoresTabla({
   proveedores = [],
@@ -52,7 +53,7 @@ export default function ProveedoresTabla({
         </button>
       </div>
 
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <table className="w-full text-sm">
           <thead>
             <tr className={THEAD_ROW}>
@@ -129,8 +130,7 @@ export default function ProveedoresTabla({
               );
             })}
           </tbody>
-        </table>
-      </div>
+        </table></TableCard>
 
       {paginacion.totalPages > 0 && (
         <Pagination

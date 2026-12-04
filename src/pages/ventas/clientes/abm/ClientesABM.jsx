@@ -163,7 +163,7 @@ export default function ClientesABM() {
     }
 
     return (
-        <div>
+        <div className="space-y-6">
       <PageHeader backTo="/ventas" title="Agenda de clientes" />
 
             {error && (

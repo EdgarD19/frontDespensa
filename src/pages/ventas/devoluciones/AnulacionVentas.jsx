@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { TABLE_SHELL,THEAD_ROW } from "../../../components/ui/styles";
+import { THEAD_ROW } from "../../../components/ui/styles";
+import TableCard from "../../../components/ui/TableCard";
 
 import PageHeader from "../../../components/ui/PageHeader";
 import { createPortal } from "react-dom";
@@ -14,6 +15,7 @@ import {
 import { getFacturasVenta, buscarFacturasVenta, getFacturaVentaById } from "../../../api/facturasVentaApi";
 import Pagination from "../../../components/ui/Pagination";
 import SearchField from "../../../components/ui/SearchField";
+import { SkeletonTableRows } from "../../../components/ui/Skeleton";
 import { fmtMoneda } from "../common";
 
 /* ───────────── Utilidades y estilos ───────────── */
@@ -163,7 +165,7 @@ export default function AnulacionVentas() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         backTo="/ventas"
         title="Anulaciones"
@@ -458,7 +460,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
         </div>
       )}
 
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <div className="max-h-[45vh] overflow-y-auto [color-scheme:dark] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
           <table className="w-full text-sm">
             <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
@@ -477,6 +479,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
                   </td>
                 </tr>
               )}
+              {cargandoFacturas && <SkeletonTableRows rows={5} cols={4} />}
               {facturas.map((f) => {
                 // Plazo: facturas emitidas hace más de 15 días NO son anulables
                 // (espejo del 400 del back) — se muestran bloqueadas.
@@ -511,8 +514,8 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
               })}
             </tbody>
           </table>
-        </div>
-      </div>
+        </div></TableCard>
+
     </div>
   );
 
@@ -525,7 +528,7 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
           Anulación total de la factura
         </h3>
         {resumen && (
-          <div className={TABLE_SHELL}>
+          <TableCard>
             <table className="w-full text-sm">
               <thead>
                 <tr className={THEAD_ROW}>
@@ -541,8 +544,8 @@ function NuevaAnulacionModal({ onCerrar, onAnulada }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </div>
+            </table></TableCard>
+
         )}
 
         <div>
@@ -745,7 +748,7 @@ function DetalleAnulacionModal({ anulacion, onCerrar }) {
             </div>
           </div>
 
-          <div className={TABLE_SHELL}>
+          <TableCard>
             <table className="w-full text-sm">
               <thead>
                 <tr className={THEAD_ROW}>
@@ -756,11 +759,7 @@ function DetalleAnulacionModal({ anulacion, onCerrar }) {
                 </tr>
               </thead>
               <tbody>
-                {cargandoFactura && (
-                  <tr>
-                    <td colSpan={4} className="px-3 py-6 text-center text-[var(--text-3)]">Cargando productos…</td>
-                  </tr>
-                )}
+                {cargandoFactura && <SkeletonTableRows rows={3} cols={4} />}
                 {!cargandoFactura && errorFactura && (
                   <tr>
                     <td colSpan={4} className="px-3 py-6 text-center text-[var(--state-red)]">{errorFactura}</td>
@@ -782,8 +781,8 @@ function DetalleAnulacionModal({ anulacion, onCerrar }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </div>
+            </table></TableCard>
+
 
           <div className="flex justify-end border-t border-[var(--border)] pt-3">
             <p className="text-sm text-[var(--text-1)]">Total de la factura anulada:{" "}

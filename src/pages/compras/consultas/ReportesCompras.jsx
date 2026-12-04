@@ -296,7 +296,7 @@ export default function ReportesCompras() {
   const thR = "px-4 py-3 font-medium text-right whitespace-nowrap";
 
   return (
-    <div className="max-w-6xl mx-auto py-8 px-4 space-y-6">
+    <div className="space-y-6">
       <PageHeader
         backTo="/compras"
         title="Reportes de compras"

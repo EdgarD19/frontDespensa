@@ -1,5 +1,6 @@
 import { getEstadoStock } from "../utils";
-import { TABLE_SHELL,THEAD_ROW } from "../../../components/ui/styles";
+import { THEAD_ROW } from "../../../components/ui/styles";
+import TableCard from "../../../components/ui/TableCard";
 import Pagination from "../../../components/ui/Pagination";
 import { fmtCantidad } from "../../../utils/cantidad";
 
@@ -22,7 +23,7 @@ export default function ConsultaInventarioReport({
 
   return (
     <div className="flex flex-col gap-4">
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <table className="w-full text-sm">
           <thead>
             <tr className={THEAD_ROW}>
@@ -104,8 +105,8 @@ export default function ConsultaInventarioReport({
                 );
               })}
           </tbody>
-        </table>
-      </div>
+        </table></TableCard>
+
 
       {!loading && totalItems > 0 && (
         <Pagination

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { TABLE_SHELL,THEAD_ROW } from "../../../components/ui/styles";
+import { THEAD_ROW } from "../../../components/ui/styles";
+import TableCard from "../../../components/ui/TableCard";
 
 import PageHeader from "../../../components/ui/PageHeader";
 import { createPortal } from "react-dom";
@@ -23,6 +24,7 @@ import {
   cancelarDevolucion,
 } from "../../../api/operacionesCompraApi";
 import { apiErrorMessage } from "../../../api/errors";
+import { SkeletonLines } from "../../../components/ui/Skeleton";
 import { getTodosLosProductos, getProductoById } from "../../../api/productosApi";
 import { getProveedores, getProveedorId, getProveedorNombre } from "../../../api/proveedoresApi";
 import { formatoFactura, hoyAsuncion, estadoTimbrado, etiquetaTimbrado, fmtCant } from "../utils";
@@ -595,7 +597,7 @@ export default function OperacionesTipo({ tipo }) {
   }, [tipo, facturas, pendientes]);
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         backTo="/compras/devoluciones-intercambios"
         title={cfg.label}
@@ -1132,7 +1134,7 @@ function VerFacturaModal({ facturaId, items = [], estadoOperacion, motivo = "", 
                 </div>
               </div>
 
-<div className={TABLE_SHELL}>
+<TableCard>
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={THEAD_ROW}>
@@ -1168,8 +1170,8 @@ function VerFacturaModal({ facturaId, items = [], estadoOperacion, motivo = "", 
                       </tr>
                     )}
                   </tbody>
-                </table>
-              </div>
+                </table></TableCard>
+
 
               <div className="flex justify-end border-t border-[var(--border)] pt-3">
                 <p className="text-sm text-[var(--text-1)]">{totalTexto}: <span className={`text-lg font-bold tabular-nums ${esAnulacion ? "text-[var(--state-red)]" : "text-[var(--accent-text)]"}`}>{fmtMoneda(total)}</span></p>
@@ -1259,7 +1261,7 @@ function VerDevolucionModal({ op, onCerrar, nombreProv }) {
             </div>
           </div>
 
-          <div className={TABLE_SHELL}>
+          <TableCard>
             <table className="w-full text-sm">
               <thead>
                 <tr className={THEAD_ROW}>
@@ -1284,14 +1286,14 @@ function VerDevolucionModal({ op, onCerrar, nombreProv }) {
                   </tr>
                 )}
               </tbody>
-            </table>
+            </table></TableCard>
             {op.observaciones && (
               <div className="border-t border-[var(--border)] px-4 py-3 text-sm">
                 <span className="text-xs text-[var(--text-3)]">Observaciones: </span>
                 <span className="text-[var(--text-2)]">{op.observaciones}</span>
               </div>
             )}
-          </div>
+
 
           <div className="flex justify-end border-t border-[var(--border)] pt-3">
             <p className="text-sm text-[var(--text-1)]">Total a devolver: <span className="text-lg font-bold tabular-nums text-[var(--accent-text)]">{fmtMoneda(total)}</span></p>
@@ -1932,7 +1934,7 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
           )}
         </div>
 
-        <div className={TABLE_SHELL}>
+        <TableCard>
           <div className="max-h-[45vh] overflow-x-auto overflow-y-auto [color-scheme:dark] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
             <table className="w-full min-w-[640px] text-sm">
               <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
@@ -2012,11 +2014,10 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                 })}
               </tbody>
             </table>
-          </div>
-        </div>
+          </div></TableCard>
 
         {facturaSel && cargandoDetalle && (
-          <p className="text-xs text-[var(--text-3)]">Cargando detalle de la factura…</p>
+          <SkeletonLines rows={3} className="h-8 w-full" />
         )}
         {tipo === "ANULACION" && facturaSel && !cargandoDetalle && avisosAnulacion.length > 0 && (
           <ul className="space-y-1 rounded-none border border-red-500/20 bg-[var(--state-red-dim)] p-3 text-xs text-[var(--state-red)]">

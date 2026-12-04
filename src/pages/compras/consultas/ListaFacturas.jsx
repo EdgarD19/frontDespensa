@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 const nfGsLista = new Intl.NumberFormat("es-PY", { maximumFractionDigits: 0 });
-import { TABLE_SHELL,THEAD_ROW } from "../../../components/ui/styles";
+import { THEAD_ROW } from "../../../components/ui/styles";
+import TableCard from "../../../components/ui/TableCard";
 
 import PageHeader from "../../../components/ui/PageHeader";
 import { X, Eye } from "lucide-react";
@@ -12,6 +13,7 @@ import {
 import { getProveedores, getProveedorId, getProveedorNombre } from "../../../api/proveedoresApi";
 import Pagination from "../../../components/ui/Pagination";
 import SearchField from "../../../components/ui/SearchField";
+import { SkeletonTableRows } from "../../../components/ui/Skeleton";
 import { FORMAS_PAGO_COMPRA, formaPagoLabel, formatoFactura, fmtCant, ivaLineaCompra, totalLineaCompra } from "../utils";
 
 const money = (n) => {
@@ -216,7 +218,7 @@ export default function ListaFacturas() {
   const columns = 7;
 
   return (
-    <div className="w-full py-8 px-4 space-y-6">
+    <div className="space-y-6">
       <PageHeader backTo="/compras" title="Historial de compras" />
 
       {/* Filtros: todos en una fila; en ventanas angostas la barra scrollea */}
@@ -316,7 +318,7 @@ export default function ListaFacturas() {
       )}
 
       {/* Tabla */}
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -379,8 +381,7 @@ export default function ListaFacturas() {
               })}
             </tbody>
           </table>
-        </div>
-      </div>
+        </div></TableCard>
 
       {!loading && paginadas.length > 0 && (
         <Pagination
@@ -523,12 +524,7 @@ function DetalleFactura({ factura, cargando = false, onClose, proveedoresMap, ge
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
                 {cargando && detalles.length === 0 && (
-                  <tr>
-                    <td colSpan={6} className="px-4 py-6 text-center text-[var(--text-4)]">
-                      <span className="inline-block h-4 w-16 bg-[var(--bg-hover)] rounded-none animate-pulse align-middle mr-2" />
-                      Cargando productos…
-                    </td>
-                  </tr>
+                  <SkeletonTableRows rows={4} cols={6} />
                 )}
                 {!cargando && detalles.length === 0 && (
                   <tr><td colSpan={6} className="px-4 py-6 text-center text-[var(--text-4)]">Sin productos.</td></tr>

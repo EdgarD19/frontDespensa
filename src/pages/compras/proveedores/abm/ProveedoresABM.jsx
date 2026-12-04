@@ -146,7 +146,7 @@ export default function ProveedoresABM() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader backTo="/compras" title="Proveedores" />
 
       {error && (

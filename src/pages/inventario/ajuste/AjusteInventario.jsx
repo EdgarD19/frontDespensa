@@ -1,11 +1,9 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
 import {
   ClipboardList,
-  ArrowLeftRight,
   Plus,
-  ArrowLeft,
 } from "lucide-react";
+import PageHeader from "../../../components/ui/PageHeader";
 import { getTodosLosProductos } from "../../../api/productosApi";
 import { apiErrorMessage } from "../../../api/errors";
 import {
@@ -331,34 +329,28 @@ export default function AjusteInventario() {
 
   if (!puedeRegistrar) {
     return (
-      <div className="max-w-xl mx-auto py-12 px-4 text-center space-y-3">
-        <ClipboardList className="w-10 h-10 text-[var(--text-3)] mx-auto" aria-hidden />
-        <h1 className="text-lg font-semibold text-[var(--text-1)]">
-          Ajuste de Stock
-        </h1>
-        <p className="text-sm text-[var(--text-3)]">
-          No tenés permisos para acceder a los movimientos de stock. Solo
-          usuarios con rol{" "}
-          <span className="text-[var(--text-2)]">ADMIN</span> o{" "}
-          <span className="text-[var(--text-2)]">ENCARGADO_INVENTARIO</span> pueden
-          utilizar este módulo.
-        </p>
+      <div className="space-y-6">
+        <PageHeader backTo="/inventario" title="Ajuste de Stock" />
+        <div className="rounded-none border border-[var(--border)] bg-[var(--bg-panel)] px-6 py-12 text-center space-y-3">
+          <ClipboardList className="w-10 h-10 text-[var(--text-3)] mx-auto" aria-hidden />
+          <p className="text-sm text-[var(--text-3)]">
+            No tenés permisos para acceder a los movimientos de stock. Solo
+            usuarios con rol{" "}
+            <span className="text-[var(--text-2)]">ADMIN</span> o{" "}
+            <span className="text-[var(--text-2)]">ENCARGADO_INVENTARIO</span> pueden
+            utilizar este módulo.
+          </p>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="max-w-5xl mx-auto pb-10">
-      <div className="rounded-none border border-[var(--border)] bg-[var(--bg-panel)] overflow-hidden">
-        <header className="px-5 sm:px-6 pt-5 pb-4 flex items-center gap-3 flex-wrap">
-          <Link to="/inventario" className="p-2 rounded-none hover:bg-[var(--bg-hover)] text-[var(--text-3)] transition-colors" aria-label="Volver">
-            <ArrowLeft size={18} />
-          </Link>
-          <div className="flex-1 min-w-0 flex items-center justify-between flex-wrap gap-3">
-            <h1 className="text-xl sm:text-2xl font-bold text-[var(--text-1)] tracking-tight flex items-center gap-2">
-              <ArrowLeftRight className="w-5 h-5 text-[var(--accent-text)]" />
-              Ajuste de Stock
-            </h1>
+    <div className="space-y-6">
+      <PageHeader
+        backTo="/inventario"
+        title="Ajuste de Stock"
+        actions={
           <button
             type="button"
             onClick={() => setModalAbierto(true)}
@@ -368,10 +360,11 @@ export default function AjusteInventario() {
             <Plus className="w-4 h-4" aria-hidden />
             Nueva lista
           </button>
-          </div>
-        </header>
+        }
+      />
 
-        <div className="px-5 sm:px-6 pb-5 space-y-4">
+      <div className="rounded-none border border-[var(--border)] bg-[var(--bg-panel)] overflow-hidden">
+        <div className="px-5 sm:px-6 py-5 space-y-4">
           {error ? (
             <div
               role="alert"

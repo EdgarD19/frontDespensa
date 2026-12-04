@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { apiErrorMessage } from "../../../api/errors";
 import ConfirmModal from "../../../components/ui/ConfirmModal";
+import { SkeletonLines } from "../../../components/ui/Skeleton";
 import { getCategorias, getSubcategorias } from "../../../api/maestrosApi";
 import {
   crearCategoria, actualizarCategoria, toggleActivoCategoria,
@@ -152,7 +153,7 @@ export function SeccionCategorias() {
       {error && <div className="mb-3 px-3 py-2 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-xs rounded-none">{error}</div>}
 
       {cargando ? (
-        <div className="text-[var(--text-3)] text-sm py-4 text-center">Cargando...</div>
+        <SkeletonLines rows={4} />
       ) : cats.length === 0 ? (
         <div className="text-[var(--text-4)] text-sm py-4 text-center">Sin categorías</div>
       ) : (
@@ -331,7 +332,7 @@ export function SeccionSubcategorias() {
       {error && <div className="mb-3 px-3 py-2 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-xs rounded-none">{error}</div>}
 
       {loading ? (
-        <div className="text-[var(--text-3)] text-sm py-4 text-center">Cargando...</div>
+        <SkeletonLines rows={4} />
       ) : subs.length === 0 ? (
         <div className="text-[var(--text-4)] text-sm py-4 text-center">Sin subcategorías para esta categoría</div>
       ) : (
@@ -401,7 +402,7 @@ function AccordionSection({ titulo, defaultOpen = false, children }) {
 export default function MaestrosABM() {
   return (
     <CategoriasProvider>
-      <div className="space-y-5">
+      <div className="space-y-6">
         <PageHeader
             backTo="/inventario"
             title="Categorías y subcategorías"

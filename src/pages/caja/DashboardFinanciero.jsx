@@ -1,6 +1,7 @@
 import { Wallet, ArrowUpCircle, ArrowDownCircle, Inbox } from "lucide-react";
 import PageHeader from "../../components/ui/PageHeader";
-import { CARD, THEAD_ROW, TABLE_SHELL } from "../../components/ui/styles";
+import { CARD, THEAD_ROW } from "../../components/ui/styles";
+import TableCard from "../../components/ui/TableCard";
 import { formatMoney } from "../ventas/registro-venta/utils";
 import { getSesion, resumenSesion, getHistorialCierres } from "./mock";
 
@@ -33,7 +34,7 @@ export default function DashboardFinanciero() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
+    <div className="space-y-6">
       <PageHeader backTo="/caja" title="Dashboard financiero" />
 
       {sesion && resumen ? (
@@ -59,7 +60,7 @@ export default function DashboardFinanciero() {
         </div>
       )}
 
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <table className="w-full text-sm">
           <thead>
             <tr className={THEAD_ROW}>
@@ -95,8 +96,8 @@ export default function DashboardFinanciero() {
               ))
             )}
           </tbody>
-        </table>
-      </div>
+        </table></TableCard>
+
     </div>
   );
 }

@@ -2,8 +2,9 @@ import { useMemo, useState } from "react";
 import { ArrowDownCircle, ArrowUpCircle, Loader2 } from "lucide-react";
 import PageHeader from "../../components/ui/PageHeader";
 import {
-  CARD, LABEL, BTN_PRIMARIO, BTN_PELIGROSO, THEAD_ROW, TABLE_SHELL, INPUT,
+  CARD, LABEL, BTN_PRIMARIO, BTN_PELIGROSO, THEAD_ROW, INPUT,
 } from "../../components/ui/styles";
+import TableCard from "../../components/ui/TableCard";
 import { formatMoney, soloDigitos } from "../ventas/registro-venta/utils";
 import {
   getSesion, resumenSesion, agregarMovimiento,
@@ -68,7 +69,7 @@ export default function IngresosEgresos() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
+    <div className="space-y-6">
       <PageHeader backTo="/caja" title="Ingresos y egresos de caja" />
 
       {error && (
@@ -147,7 +148,7 @@ export default function IngresosEgresos() {
         )}
       </div>
 
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <table className="w-full text-sm">
           <thead>
             <tr className={THEAD_ROW}>
@@ -185,8 +186,8 @@ export default function IngresosEgresos() {
               </tr>
             </tfoot>
           )}
-        </table>
-      </div>
+        </table></TableCard>
+
     </div>
   );
 }

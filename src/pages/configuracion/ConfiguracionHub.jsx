@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Tags, Globe, FileText, Building2 } from "lucide-react";
 import { hubCardClass as cardClass, hubIconClass } from "../../components/ui/hubStyles";
+import PageHeader from "../../components/ui/PageHeader";
 
 const MODULOS = [
   {
@@ -31,13 +32,10 @@ const MODULOS = [
 
 export default function ConfiguracionHub() {
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4 space-y-6">
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold text-[var(--text-1)] tracking-tight">Configuración</h1>
-        <p className="text-sm text-[var(--text-3)]">Selecciona una opción para continuar</p>
-      </div>
+    <div className="space-y-6">
+      <PageHeader title="Configuración" subtitle="Selecciona una opción para continuar" />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 max-w-3xl mx-auto gap-4">
+      <div className="mx-auto grid max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2">
         {MODULOS.map((m) => {
           const { to, label, descripcion, icon: Icon } = m;
           return (

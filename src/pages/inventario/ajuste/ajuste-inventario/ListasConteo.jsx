@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { TABLE_SHELL,THEAD_ROW } from "../../../../components/ui/styles";
+import TableCard from "../../../../components/ui/TableCard";
 import { ClipboardList, FileText, PenLine, Check, X, Save, Ban } from "lucide-react";
 import Pagination from "../../../../components/ui/Pagination";
 import CantidadInput from "../../../../components/ui/CantidadInput";
@@ -471,7 +472,7 @@ export default function ListasConteo({
                 </div>
               )}
 
-              <div className={TABLE_SHELL}>
+              <TableCard>
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
                     <thead>
@@ -526,8 +527,8 @@ export default function ListasConteo({
                       })}
                     </tbody>
                   </table>
-                </div>
-              </div>
+                </div></TableCard>
+
 
               <div className="flex items-center justify-between gap-3 pt-1 flex-wrap">
                 {confirmar.estado === "CONFIRMADO" ? (

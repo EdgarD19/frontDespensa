@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { ToggleLeft, ToggleRight, Pencil, Trash2 } from "lucide-react";
 import Pagination from "../../../../components/ui/Pagination";
-import { TABLE_SHELL,THEAD_ROW } from "../../../../components/ui/styles";
+import { THEAD_ROW } from "../../../../components/ui/styles";
+import TableCard from "../../../../components/ui/TableCard";
 import SearchField from "../../../../components/ui/SearchField";
 
 /* Nombre visible del cliente (FÍSICA: nombre + apellido; JURÍDICA: razón social). */
@@ -35,7 +36,7 @@ export default function ClientesTabla({
 
   return (
     <div className="flex flex-col gap-4">
-      
+
       {/* Barra superior */}
       <div className="flex items-center gap-3 py-3">
         <SearchField
@@ -55,9 +56,9 @@ export default function ClientesTabla({
           Nuevo cliente
         </button>
       </div>
-      
+
       {/* Tabla */}
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <table className="w-full text-sm">
           <thead>
             <tr className={THEAD_ROW}>
@@ -163,8 +164,7 @@ export default function ClientesTabla({
               );
             })}
           </tbody>
-        </table>
-      </div>
+        </table></TableCard>
 
       {/* Paginación */}
       {paginacion.totalPages > 0 && (

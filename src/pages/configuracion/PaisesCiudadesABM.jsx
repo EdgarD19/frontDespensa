@@ -6,6 +6,7 @@ import {
   Plus, Pencil, Trash2, ChevronDown, Check, X, ToggleLeft, ToggleRight,
 } from "lucide-react";
 import ConfirmModal from "../../components/ui/ConfirmModal";
+import { SkeletonLines } from "../../components/ui/Skeleton";
 import { invalidarPaises } from "../../hooks/usePaises";
 import {
   getPaisesABM, getCiudadesABM, crearPais, actualizarPais, toggleActivoPais,
@@ -116,7 +117,7 @@ function SeccionPaises() {
       {error && <div className="mb-3 px-3 py-2 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-xs rounded-none">{error}</div>}
 
       {loading ? (
-        <div className="text-[var(--text-3)] text-sm py-4 text-center">Cargando...</div>
+        <SkeletonLines rows={4} />
       ) : paises.length === 0 ? (
         <div className="text-[var(--text-4)] text-sm py-4 text-center">Sin países</div>
       ) : (
@@ -310,7 +311,7 @@ function SeccionCiudades() {
       {error && <div className="mb-3 px-3 py-2 bg-[var(--state-red-dim)] border border-red-500/30 text-[var(--state-red)] text-xs rounded-none">{error}</div>}
 
       {loading ? (
-        <div className="text-[var(--text-3)] text-sm py-4 text-center">Cargando...</div>
+        <SkeletonLines rows={4} />
       ) : ciudades.length === 0 ? (
         <div className="text-[var(--text-4)] text-sm py-4 text-center">Sin ciudades para este país</div>
       ) : (
@@ -383,7 +384,7 @@ function AccordionSection({ titulo, defaultOpen = false, children }) {
 
 export default function PaisesCiudadesABM() {
   return (
-    <div className="max-w-4xl mx-auto py-8 px-4 space-y-6">
+    <div className="space-y-6">
       <PageHeader
         backTo="/configuracion"
         title="Países y ciudades"

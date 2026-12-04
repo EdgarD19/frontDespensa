@@ -3,6 +3,7 @@ import useAviso from "../../hooks/useAviso";
 import { CARD } from "../../components/ui/styles";
 
 import PageHeader from "../../components/ui/PageHeader";
+import { SkeletonLines } from "../../components/ui/Skeleton";
 import { Link } from "react-router-dom";
 import { Building2, Check, AlertTriangle, Loader2 } from "lucide-react";
 import {
@@ -207,7 +208,7 @@ export default function EmpresaConfig() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
+    <div className="space-y-6">
       <PageHeader
         backTo="/configuracion"
         title="Datos de la empresa"
@@ -227,8 +228,10 @@ export default function EmpresaConfig() {
       )}
 
       {cargando ? (
-        <div className={`${CARD} flex items-center justify-center gap-2 px-6 py-16 text-sm text-[var(--text-3)]`}>
-          <Loader2 className="h-4 w-4 animate-spin" /> Cargando configuración…
+        <div className={`${CARD} space-y-5 p-5`}>
+          <SkeletonLines rows={2} className="h-10 w-full" />
+          <SkeletonLines rows={3} className="h-11 w-full" />
+          <SkeletonLines rows={2} className="h-11 w-full" />
         </div>
       ) : (
         <form onSubmit={guardar} className={`${CARD} space-y-5 p-5`}>

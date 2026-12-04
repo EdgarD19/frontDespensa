@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { TABLE_SHELL,THEAD_ROW } from "../../../components/ui/styles";
+import { THEAD_ROW } from "../../../components/ui/styles";
+import TableCard from "../../../components/ui/TableCard";
 
 import PageHeader from "../../../components/ui/PageHeader";
 import { createPortal } from "react-dom";
@@ -18,6 +19,7 @@ import {
 import { getCatalogoLigero } from "../../../api/productosApi";
 import CantidadInput from "../../../components/ui/CantidadInput";
 import Pagination from "../../../components/ui/Pagination";
+import { SkeletonTableRows } from "../../../components/ui/Skeleton";
 import { esProductoPesable, unidadCorta } from "../registro-venta/utils";
 import { productoAdmiteDecimales } from "../../../utils/cantidad";
 import { esAnulada, fmtFecha, fmtMoneda } from "../common";
@@ -164,7 +166,7 @@ export default function IntercambioVentas() {
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
       <PageHeader
         backTo="/ventas"
         title="Intercambios"
@@ -633,7 +635,7 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
         </div>
       )}
 
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <div className="max-h-[45vh] overflow-y-auto [color-scheme:dark] [scrollbar-color:var(--border)_transparent] [scrollbar-width:thin]">
           <table className="w-full text-sm">
             <thead className="sticky top-0 z-10 bg-[var(--bg-panel)]">
@@ -652,6 +654,7 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
                   </td>
                 </tr>
               )}
+              {cargandoFacturas && <SkeletonTableRows rows={5} cols={4} />}
               {facturas.map((f) => (
                 <tr
                   key={f.idFacturaVenta}
@@ -669,15 +672,15 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
               ))}
             </tbody>
           </table>
-        </div>
-      </div>
+        </div></TableCard>
+
     </div>
   );
 
   /* ── Capa 2: resumen del ticket + cantidades a intercambiar ── */
   const renderDetalle = () => (
     <div className="space-y-4 p-5">
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <table className="w-full text-sm">
           <thead>
             <tr className={THEAD_ROW}>
@@ -725,8 +728,8 @@ function NuevoIntercambioModal({ onCerrar, onCreado }) {
               );
             })}
           </tbody>
-        </table>
-      </div>
+        </table></TableCard>
+
 
       <div>
         <p className="mb-1 flex items-center gap-1.5 text-xs text-[var(--state-amber)]">
@@ -905,7 +908,7 @@ function DetalleIntercambioModal({ intercambio, onCerrar }) {
             </div>
           </div>
 
-          <div className={TABLE_SHELL}>
+          <TableCard>
             <table className="w-full text-sm">
               <thead>
                 <tr className={THEAD_ROW}>
@@ -936,8 +939,8 @@ function DetalleIntercambioModal({ intercambio, onCerrar }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
-          </div>
+            </table></TableCard>
+
 
           <div className="flex justify-end border-t border-[var(--border)] pt-3">
             <p className="text-sm text-[var(--text-1)]">Total del intercambio:{" "}

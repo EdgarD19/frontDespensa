@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
-import { TABLE_SHELL,THEAD_ROW } from "../../../components/ui/styles";
+import { THEAD_ROW } from "../../../components/ui/styles";
+import TableCard from "../../../components/ui/TableCard";
 import { Link } from "react-router-dom";
 import { Search, X, Eye, Printer, Loader2 } from "lucide-react";
 import PageHeader from "../../../components/ui/PageHeader";
@@ -327,7 +328,7 @@ export default function HistorialVentas() {
   const columns = 7;
 
   return (
-    <div className="w-full py-8 px-4 space-y-6">
+    <div className="space-y-6">
       <PageHeader
         backTo="/ventas"
         backLabel="Volver a ventas"
@@ -449,7 +450,7 @@ export default function HistorialVentas() {
       )}
 
       {/* Tabla */}
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -532,8 +533,7 @@ export default function HistorialVentas() {
               })}
             </tbody>
           </table>
-        </div>
-      </div>
+        </div></TableCard>
 
       {!loading && paginadas.length > 0 && (
         <Pagination

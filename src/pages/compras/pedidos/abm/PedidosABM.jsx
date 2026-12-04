@@ -1,7 +1,8 @@
 
 import PageHeader from "../../../../components/ui/PageHeader";
 import SearchField from "../../../../components/ui/SearchField";
-import { TABLE_SHELL,THEAD_ROW } from "../../../../components/ui/styles";
+import { THEAD_ROW } from "../../../../components/ui/styles";
+import TableCard from "../../../../components/ui/TableCard";
 import { Link } from "react-router-dom";
 import { Plus, XCircle, PenLine, Trash2, X, Search, PackageCheck } from "lucide-react";
 import {
@@ -20,7 +21,7 @@ import Pagination from "../../../../components/ui/Pagination";
 import CantidadInput from "../../../../components/ui/CantidadInput";
 import { esPesable, CANTIDAD_MINIMA_KG } from "../../utils";
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
- 
+
 const ESTADOS = ["solicitado", "recibido", "cancelado"];
 
 /* ───────────── Helpers ───────────── */
@@ -209,7 +210,7 @@ export default function PedidosABM() {
   const filas = loading ? [] : pedidos;
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-6">
 
       {/* Encabezado */}
       <PageHeader backTo="/compras" title="Pedidos" subtitle="Seguimiento de pedidos a proveedores" />
@@ -252,7 +253,7 @@ export default function PedidosABM() {
       </div>
 
       {/* Tabla */}
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
@@ -371,8 +372,7 @@ export default function PedidosABM() {
               })}
             </tbody>
           </table>
-        </div>
-      </div>
+        </div></TableCard>
 
       {!sinBackend && pedidos.length > 0 && (
         <Pagination
@@ -687,7 +687,7 @@ function PedidoModal({
 
           {/* Líneas del pedido */}
           {lineas.length > 0 ? (
-            <div className={TABLE_SHELL}>
+            <TableCard>
               <table className="w-full text-sm">
                 <thead>
                   <tr className={THEAD_ROW}>
@@ -724,8 +724,8 @@ function PedidoModal({
                     </tr>
                   ))}
                 </tbody>
-              </table>
-            </div>
+              </table></TableCard>
+
           ) : (
             <div className="rounded-none border border-dashed border-[var(--border)] px-4 py-8 text-center">
               <p className="text-sm text-[var(--text-2)]">Todavía no agregaste productos a este pedido.</p>

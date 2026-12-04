@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Users, ScanLine, History, LayoutDashboard, ArrowLeftRight, Ban } from "lucide-react";
 import { hubCardClass as cardClass, hubIconClass } from "../../components/ui/hubStyles";
+import PageHeader from "../../components/ui/PageHeader";
 
 const MODULOS = [
   {
@@ -43,11 +44,8 @@ const MODULOS = [
 
 export default function Ventas() {
     return (
-        <div className="max-w-5xl mx-auto py-8 px-4 space-y-6">
-            <div className="space-y-1">
-                <h1 className="text-2xl font-semibold text-[var(--text-1)] tracking-tight">Ventas</h1>
-                <p className="text-sm text-[var(--text-3)]">Selecciona una opción para continuar</p>
-            </div>
+        <div className="space-y-6">
+            <PageHeader title="Ventas" subtitle="Selecciona una opción para continuar" />
             <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
                 {MODULOS.map((m) => {
                     const {to, label, descripcion, icon: Icon, pronto} = m;
@@ -72,4 +70,4 @@ export default function Ventas() {
         </div>
     );
 }
- 
+

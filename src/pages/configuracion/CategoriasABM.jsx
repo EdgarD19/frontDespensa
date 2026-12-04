@@ -22,7 +22,7 @@ function AccordionSection({ titulo, defaultOpen = false, children }) {
 export default function CategoriasABM() {
   return (
     <CategoriasProvider>
-      <div className="max-w-4xl mx-auto py-8 px-4 space-y-6">
+      <div className="space-y-6">
         <PageHeader
           backTo="/configuracion"
           title="Categorías y subcategorías"

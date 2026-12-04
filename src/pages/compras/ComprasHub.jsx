@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Truck, ShoppingCart, ClipboardList, FileText, BarChart3, RotateCcw } from "lucide-react";
 import { hubCardClass as cardClass, hubIconClass as iconClass } from "../../components/ui/hubStyles";
+import PageHeader from "../../components/ui/PageHeader";
 
 const MODULOS = [
   {
@@ -43,11 +44,8 @@ const MODULOS = [
 
 export default function ComprasHub() {
   return (
-    <div className="max-w-5xl mx-auto py-8 px-4 space-y-6">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold text-[var(--text-1)] tracking-tight">Compras</h1>
-          <p className="text-sm text-[var(--text-3)]">Selecciona una opción para continuar</p>
-        </div>
+    <div className="space-y-6">
+        <PageHeader title="Compras" subtitle="Selecciona una opción para continuar" />
 
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
           {MODULOS.map((m) => {

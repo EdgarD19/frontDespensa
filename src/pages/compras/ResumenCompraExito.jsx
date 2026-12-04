@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
-import { THEAD_ROW, TABLE_SHELL } from "../../components/ui/styles";
+import { THEAD_ROW } from "../../components/ui/styles";
+import TableCard from "../../components/ui/TableCard";
 
 const nfGs = new Intl.NumberFormat("es-PY", { maximumFractionDigits: 0 }); // cacheado
 const money = (n) => `Gs. ${nfGs.format(Math.round(Number(n) || 0))}`;
@@ -77,7 +78,7 @@ export default function ResumenCompraExito({
         return (
           <div className="mx-auto mt-6 grid max-w-2xl gap-4">
             {liqRows.length > 0 && (
-              <div className={TABLE_SHELL}>
+              <TableCard>
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={THEAD_ROW}>
@@ -99,12 +100,12 @@ export default function ResumenCompraExito({
                       <td className="px-4 py-3 text-right">{money(ivaTotal)}</td>
                     </tr>
                   </tfoot>
-                </table>
-              </div>
+                </table></TableCard>
+
             )}
 
             {fiscalRows.length > 0 && (
-              <div className={TABLE_SHELL}>
+              <TableCard>
                 <table className="w-full text-sm">
                   <thead>
                     <tr className={THEAD_ROW}>
@@ -120,8 +121,8 @@ export default function ResumenCompraExito({
                       </tr>
                     ))}
                   </tbody>
-                </table>
-              </div>
+                </table></TableCard>
+
             )}
           </div>
         );

@@ -217,7 +217,7 @@ export default function DashboardVentas() {
   }, [masVendidos, filtroVendidos]);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
+    <div className="space-y-6">
       {/* ── Encabezado ── */}
       <PageHeader
         backTo="/ventas"

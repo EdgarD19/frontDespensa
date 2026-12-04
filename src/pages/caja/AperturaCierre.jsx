@@ -64,7 +64,7 @@ export default function AperturaCierre() {
   };
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8">
+    <div className="space-y-6">
       <PageHeader backTo="/caja" title="Apertura y cierre de caja" />
 
       {error && (

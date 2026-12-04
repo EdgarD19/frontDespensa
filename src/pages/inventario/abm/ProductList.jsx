@@ -5,7 +5,8 @@ import {
   Ban,
 } from "lucide-react";
 import Pagination from "../../../components/ui/Pagination";
-import { TABLE_SHELL,THEAD_ROW } from "../../../components/ui/styles";
+import { THEAD_ROW } from "../../../components/ui/styles";
+import TableCard from "../../../components/ui/TableCard";
 import SearchField from "../../../components/ui/SearchField";
 import { moneyGs } from "../../../utils/money";
 
@@ -41,7 +42,7 @@ export default function ProductList({
   const { page = 0, totalPages = 0 } = paginacion;
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
 
       {/* Barra superior */}
       <div className="flex items-center gap-3">
@@ -68,7 +69,7 @@ export default function ProductList({
       </div>
 
       {/* Tabla */}
-      <div className={TABLE_SHELL}>
+      <TableCard>
         <table className="w-full text-sm">
           <thead>
             <tr className={THEAD_ROW}>
@@ -227,8 +228,8 @@ export default function ProductList({
                 );
               })}
           </tbody>
-        </table>
-      </div>
+        </table></TableCard>
+
 
       {/* Paginación << < > >> */}
       {totalPages > 0 && (

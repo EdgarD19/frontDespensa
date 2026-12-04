@@ -8,6 +8,7 @@ import {
   apiErrorMessage,
 } from "../../../api/facturasCompraApi";
 import { getProveedorId } from "../../../api/proveedoresApi";
+import { SkeletonLines } from "../../../components/ui/Skeleton";
 
 const hoyAsuncion = () =>
   new Date().toLocaleDateString("en-CA", { timeZone: "America/Asuncion", year: "numeric", month: "2-digit", day: "2-digit" });
@@ -173,7 +174,7 @@ export default function TimbradosModal({ proveedor, onClose, onCambio }) {
             <p className="mb-2 text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]">Registrados</p>
             <div className="max-h-[38vh] overflow-y-auto space-y-2 pr-1">
               {cargando ? (
-                <p className="text-sm italic text-[var(--text-3)]">Cargando...</p>
+                <SkeletonLines rows={3} className="h-10 w-full" />
               ) : timbrados.length === 0 ? (
                 <p className="text-sm italic text-[var(--text-3)]">
                   Este proveedor no tiene timbrados registrados.

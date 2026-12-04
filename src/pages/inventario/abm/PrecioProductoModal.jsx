@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
-import { TABLE_SHELL,THEAD_ROW } from "../../../components/ui/styles";
+import { THEAD_ROW } from "../../../components/ui/styles";
+import TableCard from "../../../components/ui/TableCard";
+import { SkeletonTableRows } from "../../../components/ui/Skeleton";
 import { X, Save, History, Search, Clock } from "lucide-react";
 import { getHistorialPrecios, updateProductoPrecio, cancelarProgramacionPrecio, getProductoById } from "../../../api/productosApi";
 import { apiErrorMessage } from "../../../api/errors";
@@ -264,7 +266,7 @@ export default function PrecioProductoModal({ producto, onClose, onPrecioActuali
               </label>
             </div>
 
-            <div className={TABLE_SHELL}>
+            <TableCard>
               <table className="w-full text-sm">
                 <thead>
                   <tr className={THEAD_ROW}>
@@ -277,9 +279,7 @@ export default function PrecioProductoModal({ producto, onClose, onPrecioActuali
                 </thead>
                 <tbody>
                   {loading ? (
-                    <tr>
-                      <td colSpan={5} className="px-4 py-6 text-center text-[var(--text-3)] text-sm">Cargando historial...</td>
-                    </tr>
+                    <SkeletonTableRows rows={4} cols={5} />
                   ) : historialFiltrado.length === 0 ? (
                     <tr>
                       <td colSpan={5} className="px-4 py-6 text-center text-[var(--text-3)] text-sm">
@@ -324,8 +324,8 @@ export default function PrecioProductoModal({ producto, onClose, onPrecioActuali
                     })
                   )}
                 </tbody>
-              </table>
-            </div>
+              </table></TableCard>
+
           </div>
         </div>
 

@@ -3,10 +3,11 @@ import useAviso from "../../hooks/useAviso";
 import { CARD, INPUT, LABEL, BTN_PRIMARIO } from "../../components/ui/styles";
 
 import PageHeader from "../../components/ui/PageHeader";
+import { SkeletonLines } from "../../components/ui/Skeleton";
 import { Link } from "react-router-dom";
 import {
   Plus, FileText, Pencil,
-  AlertTriangle, Check, X, Hash, LayoutGrid, ListOrdered, Lock, Loader2,
+  AlertTriangle, Check, X, Hash, LayoutGrid, ListOrdered, Lock,
 } from "lucide-react";
 import {
   EXTRAS_DEFAULT, extrasDe, guardarExtrasLocal,
@@ -173,7 +174,7 @@ export default function ComprobantesConfig() {
   const pendientes = vivas.filter((c) => !tieneRango(c)).length;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8">
+    <div className="space-y-6">
       <PageHeader
         backTo="/configuracion"
         title="Comprobantes (DNIT)"
@@ -203,8 +204,8 @@ export default function ComprobantesConfig() {
           <Plus className="h-4 w-4" /> Nuevo timbrado
         </button>
       </div>      {cargando ? (
-        <div className={`${CARD} flex items-center justify-center gap-2 px-6 py-16 text-sm text-[var(--text-3)]`}>
-          <Loader2 className="h-4 w-4 animate-spin" /> Cargando timbrados…
+        <div className={`${CARD} p-5`}>
+          <SkeletonLines rows={4} className="h-12 w-full" />
         </div>
       ) : !hayDatos ? (
         <div className={`${CARD} flex flex-col items-center justify-center gap-2 px-6 py-16 text-center`}>
