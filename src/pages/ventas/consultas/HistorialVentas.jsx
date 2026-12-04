@@ -29,6 +29,7 @@ import TicketVenta from "../registro-venta/TicketVenta";
 import { ticketDesdeFactura } from "./ticketDesdeFactura";
 
 const PAGE_SIZE = 10;
+const ESTADO_DEFAULT = "VIGENTES";
 
 // IVA de una línea = bruto − base (precio CON IVA → base + IVA), mismo criterio que el back.
 const ivaLineaDetalle = (d) => {
@@ -104,7 +105,7 @@ export default function HistorialVentas() {
   const [textoQuery, setTextoQuery] = useState("");
   const [desde, setDesde] = useState("");
   const [hasta, setHasta] = useState("");
-  const [estado, setEstado] = useState("");
+  const [estado, setEstado] = useState(ESTADO_DEFAULT);
   const [formaPago, setFormaPago] = useState("");
   const [seleccionada, setSeleccionada] = useState(null);
   const [cargandoDetalle, setCargandoDetalle] = useState(false);
@@ -211,13 +212,15 @@ export default function HistorialVentas() {
   // la página actual. Regla de negocio: la venta recién aparece en el historial
   // cuando el cobro está completo — si la transferencia está PENDIENTE la fila
   // se oculta (sea mixta o pura); al recibirla muestra Transferencia/Mixto.
-  // DESCARTADO queda Efectivo (no fue pago).
+  // DESCARTADO no fue pago: el back anula la venta, por eso no se muestra
+  // como Efectivo (la columna queda en "—").
   const formaPagoInfoDe = useCallback(
     (f) => {
       if (!montosTransferencia) return null;
       const entry = montosTransferencia[f.idFacturaVenta];
       if (!entry) return { label: "EFECTIVO", pendiente: false };
       if (entry.estado === "PENDIENTE") return { label: null, pendiente: true, oculta: true };
+      if (entry.estado === "DESCARTADO") return { label: null, descartada: true };
       return { label: formaPagoVenta(totalFactura(f), entry.monto), pendiente: false };
     },
     [montosTransferencia],
@@ -247,18 +250,18 @@ export default function HistorialVentas() {
 
   // Cuando activan filtros locales escondí filas de la página: el "Mostrando"
   // del paginado deja de ser exacto → solo se informa si no hay filtro local.
-  const hayFiltroLocal = !!(estado || desde || hasta || formaPago);
+  const hayFiltroLocal = !!(desde || hasta || formaPago || (estado !== ESTADO_DEFAULT && estado !== ""));
   // Ventas con transferencia pendiente (mixtas o puras) de la página: su cobro
   // está incompleto, no aparecen en la tabla.
   const ocultasPorCobro = filas.filter((f) => formaPagoInfoDe(f)?.oculta).length;
   // Igual que en compras: el botón "Limpiar" aparece solo si hay algo aplicado.
-  const hayFiltros = Boolean(texto.trim() || idCliente || desde || hasta || estado || formaPago);
+  const hayFiltros = Boolean(texto.trim() || idCliente || desde || hasta || estado !== ESTADO_DEFAULT || formaPago);
   const limpiarFiltros = () => {
     setTexto("");
     setIdCliente("");
     setDesde("");
     setHasta("");
-    setEstado("");
+    setEstado(ESTADO_DEFAULT);
     setFormaPago("");
   };
   // Un rango invertido no matchea ninguna fecha: se avisa en vez de mostrar
@@ -391,9 +394,9 @@ export default function HistorialVentas() {
             onChange={(e) => setEstado(e.target.value)}
             className="w-full mt-1 bg-white/5 border border-white/10 rounded-none px-3 py-2 text-sm text-white outline-none focus:border-[var(--accent)] transition-colors"
           >
-            <option value="">Todos</option>
             <option value="VIGENTES">Vigentes</option>
             <option value="ANULADAS">Anuladas</option>
+            <option value="">Todas</option>
           </select>
         </div>
         <div className="w-full sm:w-64">
@@ -474,7 +477,9 @@ export default function HistorialVentas() {
                       ? "No se encontraron ventas con los filtros aplicados."
                       : ocultasPorCobro > 0
                         ? "Aún no hay ventas cobradas por completo en esta página."
-                        : "Aún no hay ventas registradas."}
+                        : estado === ESTADO_DEFAULT
+                          ? "Aún no hay ventas vigentes."
+                          : "Aún no hay ventas registradas."}
                   </p>
                   {hayFiltros && (
                     <button

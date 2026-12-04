@@ -1541,7 +1541,7 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
           </button>
         </div>
 
-        {/* Confirmación: descartar es irreversible */}
+        {/* Confirmación: descartar anula la venta y revierte el stock */}
         {descartarId != null && (
           <ConfirmModal
             abierto
@@ -1550,10 +1550,10 @@ function TransferenciasPendientesModal({ onCerrar, onCambio }) {
               (() => {
                 const t = lista.find((x) => x.idTransferenciaVenta === descartarId);
                 const fact = t?.numeroFactura || (t?.idFacturaVenta ? `Factura #${t.idFacturaVenta}` : "");
-                return `¿Descartar la transferencia${fact ? ` de ${fact}` : ""}? La operación no se puede deshacer.`;
+                return `¿Descartar la transferencia${fact ? ` de ${fact}` : ""}? Se anulará la venta completa y se devolverá el stock. Si el cliente paga todo en efectivo, registrá una nueva venta.`;
               })()
             }
-            confirmarLabel="Descartar"
+            confirmarLabel="Descartar y anular"
             confirmarClass="bg-red-500 text-white hover:bg-red-400"
             cargando={ocupado === descartarId}
             onConfirmar={async () => {

@@ -66,18 +66,19 @@ export async function getTransferenciasPorFactura(idFacturaVenta) {
  *
  * Estados: RECIBIDO es pago confirmado; PENDIENTE es cobro en curso (la
  * venta muestra Transferencia/Mixto con la marca "pendiente de cobro");
- * DESCARTADO no fue pago real (la venta queda EFECTIVO). Si no se puede leer
- * el listado completo, lanza error para que el consumidor muestre "—" en
- * lugar de inventar.
+ * DESCARTADO no fue pago real: el back anula la venta completa y revierte el
+ * stock. Se incluye en el mapa para que el historial no la muestre como
+ * EFECTIVO. Si no se puede leer el listado completo, lanza error para que el
+ * consumidor muestre "—" en lugar de inventar.
  */
 export async function getMontosTransferenciaPorFactura({ pageSize = 200, maxPaginas = 25 } = {}) {
   const mapa = {};
   for (let page = 0; page < maxPaginas; page++) {
     const { content, totalElements } = await getTransferenciasVenta({ page, pageSize });
     for (const t of content) {
-      // PENDIENTE = cobro en curso (se muestra con marca); DESCARTADO no fue pago.
+      // PENDIENTE = cobro en curso; DESCARTADO = venta anulada por cobro fallido.
       const estado = String(t?.estado || "").toUpperCase();
-      if (estado !== "RECIBIDO" && estado !== "PENDIENTE") continue;
+      if (estado !== "RECIBIDO" && estado !== "PENDIENTE" && estado !== "DESCARTADO") continue;
       const id = t?.idFacturaVenta ?? t?.facturaVenta?.idFacturaVenta;
       const monto = Number(t?.monto);
       if (id == null || !Number.isFinite(monto)) continue;

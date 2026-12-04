@@ -72,8 +72,8 @@ export function labelFormaPagoVenta(valor) {
 }
 
 /**
- * Forma de pago derivada del monto de la transferencia (PENDING y RECIBIDA
- * cuentan; DESCARTADA no):
+ * Forma de pago derivada del monto de la transferencia (PENDIENTE y RECIBIDA
+ * cuentan; DESCARTADA no, porque el back anula la venta):
  *   - sin transferencia (o monto 0) → "EFECTIVO"
  *   - monto transferido >= total     → "TRANSFERENCIA"
  *   - monto transferido <  total     → "MIXTO"
