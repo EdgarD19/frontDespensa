@@ -269,7 +269,7 @@ export default function IntercambioVentas() {
                   <th className="px-4 py-3 font-medium">Cliente</th>
                   <th className="px-4 py-3 font-medium">Factura</th>
                   <th className="px-4 py-3 text-right font-medium">Ítems</th>
-                  <th className="px-4 py-3 font-medium w-12" aria-label="Acciones" />
+                  <th className="px-4 py-3 font-medium w-12">Acciones</th>
                 </tr>
               </thead>
               <tbody>

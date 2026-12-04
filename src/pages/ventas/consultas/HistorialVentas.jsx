@@ -461,7 +461,7 @@ export default function HistorialVentas() {
                 <th className="px-4 py-3 font-medium">Forma de pago</th>
                 <th className="px-4 py-3 font-medium">Estado</th>
                 <th className="px-4 py-3 font-medium text-right">Monto Total</th>
-                <th className="px-4 py-3 font-medium text-right w-20" aria-label="Acciones" />
+                <th className="px-4 py-3 font-medium text-right w-20">Acciones</th>
               </tr>
             </thead>
             <tbody>

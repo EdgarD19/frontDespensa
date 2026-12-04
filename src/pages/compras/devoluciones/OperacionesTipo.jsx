@@ -660,7 +660,7 @@ export default function OperacionesTipo({ tipo }) {
                   {tipo === "DEVOLUCION" && <th className={thBase}>Factura anulada</th>}
                   <th className={thBase}>Proveedor</th>
                   <th className={`${thBase} text-right`}>Total</th>
-                  <th className={`${thBase} w-28`} aria-label="Acciones" />
+                  <th className={`${thBase} w-28`}>Acciones</th>
                 </tr>
               </thead>
               <tbody>

@@ -67,7 +67,7 @@ export default function ClientesTabla({
               <th className="px-4 py-3 font-medium">CI / RUC</th>
               <th className="px-4 py-3 font-medium">Tipo</th>
               <th className="px-4 py-3 font-medium">Estado</th>
-              <th className="px-4 py-3 font-medium w-20" aria-label="Acciones" />
+              <th className="px-4 py-3 font-medium w-20">Acciones</th>
             </tr>
           </thead>
 

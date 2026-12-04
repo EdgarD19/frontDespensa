@@ -329,7 +329,7 @@ export default function ListaFacturas() {
                 <th className="px-4 py-3 font-medium">Forma de pago</th>
                 <th className="px-4 py-3 font-medium">Estado</th>
                 <th className="px-4 py-3 font-medium text-right">Monto Total</th>
-                <th className="px-4 py-3 font-medium w-12" aria-label="Acciones" />
+                <th className="px-4 py-3 font-medium w-12">Acciones</th>
               </tr>
             </thead>
             <tbody>

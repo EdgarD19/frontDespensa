@@ -697,7 +697,7 @@ function ReportePeriodo({ agrupFecha, setAgrupFecha, filtradas, porFecha, kpis, 
                   <th className={th}>Proveedor</th>
                   <th className={thR}>Unidades</th>
                   <th className={thR}>Importe Total</th>
-                  <th className={`${th} w-12`} aria-label="Acciones" />
+                  <th className={`${th} w-12`}>Acciones</th>
                 </tr>
               </thead>
               <tbody>

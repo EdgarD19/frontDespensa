@@ -269,7 +269,7 @@ export default function AnulacionVentas() {
                   <th className="px-4 py-3 font-medium">Cliente</th>
                   <th className="px-4 py-3 text-right font-medium">Total</th>
                   <th className="px-4 py-3 font-medium">Motivo</th>
-                  <th className="px-4 py-3 font-medium w-12" aria-label="Acciones" />
+                  <th className="px-4 py-3 font-medium w-12">Acciones</th>
                 </tr>
               </thead>
               <tbody>

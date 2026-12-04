@@ -79,7 +79,7 @@ export default function ProductList({
               <th className="w-32 px-4 py-3 font-medium">Unidad</th>
               <th className="w-40 px-4 py-3 text-right font-medium">Precio venta</th>
               <th className="w-32 px-4 py-3 font-medium">Estado</th>
-              <th className="w-32 px-4 py-3 font-medium" aria-label="Acciones" />
+              <th className="w-32 px-4 py-3 font-medium">Acciones</th>
             </tr>
           </thead>
 

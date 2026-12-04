@@ -1,14 +1,21 @@
 import { useState } from "react";
-import { TABLE_SHELL,THEAD_ROW } from "../../../../components/ui/styles";
+import { THEAD_ROW } from "../../../../components/ui/styles";
 import TableCard from "../../../../components/ui/TableCard";
 import { ClipboardList, FileText, PenLine, Check, X, Save, Ban } from "lucide-react";
 import Pagination from "../../../../components/ui/Pagination";
 import CantidadInput from "../../../../components/ui/CantidadInput";
+import { SkeletonTableRows } from "../../../../components/ui/Skeleton";
 import PlanillaConteo from "./PlanillaConteo";
 import { parseConteo, unidadAdmiteDecimales } from "./utils";
 import { fmtCantidad, redondearCantidad } from "../../../../utils/cantidad";
 
 const ITEMS_PER_PAGE = 10;
+
+// Barra de filtros: mismos estilos que el resto de las páginas
+// (ListaFacturas, ConsultaInventario). Una sola fila, scrolleable en angosto.
+const FILTRO_LABEL = "text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]";
+const FILTRO_FIELD =
+  "mt-1 h-10 w-full bg-[var(--bg-subtle)] border border-[var(--border)] rounded-none px-2 text-sm text-[var(--text-1)] outline-none focus:border-[var(--accent)] transition-colors";
 
 const MOTIVO_LABELS = {
   ROBO: "Robo",
@@ -66,6 +73,7 @@ function completo(s) {
 
 export default function ListasConteo({
   sesiones,
+  loading = false,
   total = 0,
   aplicandoId,
   desactivandoId = null,
@@ -107,7 +115,7 @@ export default function ListasConteo({
     (safePage + 1) * ITEMS_PER_PAGE
   );
 
-  if (total === 0) {
+  if (!loading && total === 0) {
     return (
       <div className="rounded-none border border-dashed border-[var(--border)] bg-[var(--bg-panel)]/50 p-10 text-center text-sm text-[var(--text-3)]">
         Aún no generaste listas de conteo. Usá el botón "Nueva lista" para
@@ -117,94 +125,77 @@ export default function ListasConteo({
   }
 
   return (
-    <div className={TABLE_SHELL}>
-      <div className="px-5 py-4 border-b border-[var(--border)]">
-        <div className="flex items-center gap-3 flex-wrap">
-          <ClipboardList className="w-5 h-5 text-[var(--accent-text)] shrink-0" aria-hidden />
-          <h2 className="text-base font-semibold text-[var(--text-1)]">Listas Generadas</h2>
-          <span className="ml-auto text-xs text-[var(--text-3)] tabular-nums whitespace-nowrap">
-            {total} lista{total !== 1 ? "s" : ""}
-          </span>
+    <div className="space-y-6">
+      {/* Cabecera */}
+      <div className="flex items-center gap-3">
+        <ClipboardList className="w-5 h-5 text-[var(--accent-text)] shrink-0" aria-hidden />
+        <h2 className="text-base font-semibold text-[var(--text-1)]">Listas Generadas</h2>
+      </div>
+
+      {/* Filtros: todos en una fila; en ventanas angostas la barra scrollea */}
+      <div className="flex flex-nowrap items-end gap-2 overflow-x-auto pb-1">
+        <div className="w-40 shrink-0">
+          <label className={FILTRO_LABEL} htmlFor="filtro-estado">Estado</label>
+          <select
+            id="filtro-estado"
+            value={filtroEstado}
+            onChange={(e) => {
+              onFiltroEstadoChange?.(e.target.value);
+              setCurrentPage(0);
+            }}
+            className={FILTRO_FIELD}
+          >
+            <option value="">Todos</option>
+            <option value="BORRADOR">Borradores</option>
+            <option value="CONFIRMADO">Confirmadas</option>
+            <option value="DESACTIVADO">Desactivadas</option>
+          </select>
         </div>
-
-        <div className="mt-3 grid grid-cols-2 lg:grid-cols-4 gap-3">
-          <label className="block space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-3)]">
-              Estado
-            </span>
-            <select
-              value={filtroEstado}
-              onChange={(e) => {
-                onFiltroEstadoChange?.(e.target.value);
-                setCurrentPage(0);
-              }}
-              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-1)] focus:border-[var(--accent)] outline-none transition-colors"
-            >
-              <option value="">Todos</option>
-              <option value="BORRADOR">Borradores</option>
-              <option value="CONFIRMADO">Confirmadas</option>
-              <option value="DESACTIVADO">Desactivadas</option>
-            </select>
-          </label>
-
-          <label className="block space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-3)]">
-              Motivo
-            </span>
-            <select
-              value={filtroMotivo}
-              onChange={(e) => {
-                onFiltroMotivoChange?.(e.target.value);
-                setCurrentPage(0);
-              }}
-              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-1)] focus:border-[var(--accent)] outline-none transition-colors"
-            >
-              <option value="">Todos</option>
-              {Object.entries(MOTIVO_LABELS).map(([code, label]) => (
-                <option key={code} value={code}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <label className="block space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-3)]">
-              Desde
-            </span>
-            <input
-              type="date"
-              value={fechaDesde}
-              onChange={(e) => {
-                onFechaDesdeChange?.(e.target.value);
-                setCurrentPage(0);
-              }}
-              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-1)] focus:border-[var(--accent)] outline-none transition-colors"
-            />
-          </label>
-
-          <label className="block space-y-1">
-            <span className="text-[11px] font-medium uppercase tracking-wide text-[var(--text-3)]">
-              Hasta
-            </span>
-            <input
-              type="date"
-              value={fechaHasta}
-              onChange={(e) => {
-                onFechaHastaChange?.(e.target.value);
-                setCurrentPage(0);
-              }}
-              className="w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-xs text-[var(--text-1)] focus:border-[var(--accent)] outline-none transition-colors"
-            />
-          </label>
+        <div className="w-40 shrink-0">
+          <label className={FILTRO_LABEL} htmlFor="filtro-motivo">Motivo</label>
+          <select
+            id="filtro-motivo"
+            value={filtroMotivo}
+            onChange={(e) => {
+              onFiltroMotivoChange?.(e.target.value);
+              setCurrentPage(0);
+            }}
+            className={FILTRO_FIELD}
+          >
+            <option value="">Todos</option>
+            {Object.entries(MOTIVO_LABELS).map(([code, label]) => (
+              <option key={code} value={code}>
+                {label}
+              </option>
+            ))}
+          </select>
         </div>
-
-        {rangoFechasInvalido ? (
-          <p role="alert" className="mt-3 text-xs text-[var(--state-amber)]">
-            La fecha "Desde" no puede ser posterior a la fecha "Hasta".
-          </p>
-        ) : null}
-
+        <div className="w-40 shrink-0">
+          <label className={FILTRO_LABEL} htmlFor="filtro-desde">Desde</label>
+          <input
+            id="filtro-desde"
+            type="date"
+            value={fechaDesde}
+            onChange={(e) => {
+              onFechaDesdeChange?.(e.target.value);
+              setCurrentPage(0);
+            }}
+            className={FILTRO_FIELD}
+          />
+        </div>
+        <div className="w-40 shrink-0">
+          <label className={FILTRO_LABEL} htmlFor="filtro-hasta">Hasta</label>
+          <input
+            id="filtro-hasta"
+            type="date"
+            value={fechaHasta}
+            onChange={(e) => {
+              onFechaHastaChange?.(e.target.value);
+              setCurrentPage(0);
+            }}
+            className={FILTRO_FIELD}
+          />
+        </div>
         {filtrosActivos ? (
           <button
             type="button"
@@ -215,15 +206,16 @@ export default function ListasConteo({
               onFechaHastaChange?.("");
               setCurrentPage(0);
             }}
-            className="mt-3 text-xs font-medium text-[var(--accent-text)] hover:text-[var(--accent-text)] transition-colors"
+            className="ml-auto inline-flex h-10 shrink-0 items-center gap-1.5 rounded-none border border-[var(--accent)]/50 bg-[var(--accent)]/10 px-3 text-sm font-medium text-[var(--accent-text)] transition-colors hover:border-[var(--accent)]/80 hover:bg-[var(--accent)]/20"
           >
-            Limpiar filtros
+            <X size={14} aria-hidden="true" />
+            Limpiar
           </button>
         ) : null}
       </div>
 
       {verPdf ? (
-        <div className="px-5 py-6 bg-[var(--bg-subtle)]">
+        <div className="rounded-none border border-[var(--border)] bg-[var(--bg-panel)] px-5 py-6">
           <PlanillaConteo
             sesion={verPdf}
             modo={verPdf.estado === "CONFIRMADO" ? "informe" : "conteo"}
@@ -232,7 +224,7 @@ export default function ListasConteo({
         </div>
       ) : (
         <>
-          <div className="overflow-x-auto">
+          <TableCard>
             <table className="w-full text-sm">
               <thead>
                 <tr className={THEAD_ROW}>
@@ -244,7 +236,9 @@ export default function ListasConteo({
                 </tr>
               </thead>
               <tbody>
-                {totalItems === 0 ? (
+                {loading ? (
+                  <SkeletonTableRows rows={5} cols={5} />
+                ) : totalItems === 0 ? (
                   <tr>
                     <td colSpan={5} className="px-4 py-8 text-center text-sm text-[var(--text-3)]">
                       {rangoFechasInvalido
@@ -340,7 +334,7 @@ export default function ListasConteo({
                 )}
               </tbody>
             </table>
-          </div>
+          </TableCard>
 
           {totalItems > 0 && (
             <Pagination
@@ -349,7 +343,6 @@ export default function ListasConteo({
               onPageChange={setCurrentPage}
               pageSize={ITEMS_PER_PAGE}
               totalItems={totalItems}
-              className="px-5 py-4 border-t border-[var(--border)]"
             />
           )}
         </>

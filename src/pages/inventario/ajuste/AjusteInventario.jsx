@@ -363,56 +363,53 @@ export default function AjusteInventario() {
         }
       />
 
-      <div className="rounded-none border border-[var(--border)] bg-[var(--bg-panel)] overflow-hidden">
-        <div className="px-5 sm:px-6 py-5 space-y-4">
-          {error ? (
-            <div
-              role="alert"
-              className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]"
-            >
-              {error}
-            </div>
-          ) : null}
-
-          {rangoFechasInvalido ? (
-            <div
-              role="alert"
-              className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] px-4 py-3 text-sm text-[var(--state-amber)]"
-            >
-              La fecha "Desde" no puede ser posterior a la fecha "Hasta".
-            </div>
-          ) : null}
-
-          {aviso ? (
-            <div
-              role="status"
-              className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] px-4 py-3 text-sm text-[var(--state-amber)]"
-            >
-              {aviso}
-            </div>
-          ) : null}
-
-          <ListasConteo
-            sesiones={sesionesVisibles}
-            total={sesiones.length}
-            aplicandoId={aplicandoId}
-            desactivandoId={desactivandoId}
-            filtroEstado={filtroEstado}
-            onFiltroEstadoChange={setFiltroEstado}
-            fechaDesde={fechaDesde}
-            onFechaDesdeChange={setFechaDesde}
-            fechaHasta={fechaHasta}
-            onFechaHastaChange={setFechaHasta}
-            filtroMotivo={filtroMotivo}
-            onFiltroMotivoChange={setFiltroMotivo}
-            onChangeFisico={cambiarFisico}
-            onAplicar={aplicarSesion}
-            onDesactivar={desactivarSesion}
-            error={error}
-            rangoFechasInvalido={rangoFechasInvalido}
-          />
+      {error ? (
+        <div
+          role="alert"
+          className="rounded-none border border-red-500/30 bg-[var(--state-red-dim)] px-4 py-3 text-sm text-[var(--state-red)]"
+        >
+          {error}
         </div>
-      </div>
+      ) : null}
+
+      {rangoFechasInvalido ? (
+        <div
+          role="alert"
+          className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] px-4 py-3 text-sm text-[var(--state-amber)]"
+        >
+          La fecha "Desde" no puede ser posterior a la fecha "Hasta".
+        </div>
+      ) : null}
+
+      {aviso ? (
+        <div
+          role="status"
+          className="rounded-none border border-amber-500/30 bg-[var(--state-amber-dim)] px-4 py-3 text-sm text-[var(--state-amber)]"
+        >
+          {aviso}
+        </div>
+      ) : null}
+
+      <ListasConteo
+        sesiones={sesionesVisibles}
+        loading={loading}
+        total={sesiones.length}
+        aplicandoId={aplicandoId}
+        desactivandoId={desactivandoId}
+        filtroEstado={filtroEstado}
+        onFiltroEstadoChange={setFiltroEstado}
+        fechaDesde={fechaDesde}
+        onFechaDesdeChange={setFechaDesde}
+        fechaHasta={fechaHasta}
+        onFechaHastaChange={setFechaHasta}
+        filtroMotivo={filtroMotivo}
+        onFiltroMotivoChange={setFiltroMotivo}
+        onChangeFisico={cambiarFisico}
+        onAplicar={aplicarSesion}
+        onDesactivar={desactivarSesion}
+        error={error}
+        rangoFechasInvalido={rangoFechasInvalido}
+      />
 
       <NuevaListaModal
         abierto={modalAbierto}
