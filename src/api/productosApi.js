@@ -137,22 +137,30 @@ function toPatchBody(producto, stockActual) {
 export async function getProductos(params = {}) {
   const searchTrim = params.search != null ? String(params.search).trim() : "";
   const signal = params.signal;
-  const { data } = await api.get(searchTrim ? "/api/productos/buscar" : "/api/productos", {
+  const estado =
+    params.estado === "activos" || params.estado === "inactivos" ? params.estado : "todos";
+  const page = params.page ?? 0;
+  const pageSize = params.pageSize ?? 20;
+
+  // Búsqueda + estado: el back no tiene endpoint que combine ambos
+  // (GET /activos/buscar ignora el parámetro q), así que traemos todas las
+  // coincidencias y aplicamos filtro de estado + paginación acá.
+  const combinar = Boolean(searchTrim) && estado !== "todos";
+
+  let url = "/api/productos";
+  if (searchTrim) url = "/api/productos/buscar";
+  else if (estado === "activos") url = "/api/productos/activos";
+  else if (estado === "inactivos") url = "/api/productos/inactivos";
+
+  const { data } = await api.get(url, {
     signal,
-    params: searchTrim
-      ? {
-          nombre: searchTrim,
-          page: params.page ?? 0,
-          size: params.pageSize ?? 20,
-          sortBy: params.sortBy || params.sortField || undefined,
-          sortDirection: params.sortDir || "asc",
-        }
-      : {
-          page: params.page ?? 0,
-          size: params.pageSize ?? 20,
-          sortBy: params.sortBy || params.sortField || undefined,
-          sortDirection: params.sortDir || "asc",
-        },
+    params: {
+      ...(searchTrim ? { nombre: searchTrim } : {}),
+      page: combinar ? 0 : page,
+      size: combinar ? 1000 : pageSize,
+      sortBy: params.sortBy || params.sortField || undefined,
+      sortDirection: params.sortDir || "asc",
+    },
   });
 
   const pageData = data?.data ?? data ?? {};
@@ -161,6 +169,21 @@ export async function getProductos(params = {}) {
     : Array.isArray(pageData)
     ? pageData
     : [];
+
+  if (combinar) {
+    const filtrado = content.filter((p) =>
+      estado === "activos" ? p?.activo === true : p?.activo === false
+    );
+    const totalFiltrado = filtrado.length;
+    const desde = page * pageSize;
+    return {
+      content: filtrado.slice(desde, desde + pageSize).map(toFrontendProduct).filter(Boolean),
+      totalElements: totalFiltrado,
+      totalPages: Math.max(1, Math.ceil(totalFiltrado / pageSize)),
+      page,
+      size: pageSize,
+    };
+  }
 
   return {
     content: content.map(toFrontendProduct).filter(Boolean),

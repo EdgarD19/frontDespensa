@@ -21,7 +21,7 @@ function formatPrecioVenta(p) {
 }
 
 const iconBtn =
-  "flex h-8 w-8 items-center justify-center rounded-none text-[var(--text-3)] transition-colors";
+  "flex h-8 w-8 items-center justify-center rounded-none text-[var(--text-3)] transition-colors hover:bg-[var(--bg-hover)]";
 
 /* ───────────── Componente principal ───────────── */
 
@@ -30,8 +30,11 @@ export default function ProductList({
   loading = false,
   search = "",
   onSearch,
+  filtroEstado = "todos",
+  onFiltroEstadoChange,
   onSeleccionar,
   onToggleActivo,
+  cambiandoEstadoId = null,
   onPrecio,
   onNuevo,
   paginacion = { page: 0, totalPages: 0 },
@@ -45,7 +48,7 @@ export default function ProductList({
     <div className="flex flex-col gap-6">
 
       {/* Barra superior */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-end gap-3">
         <SearchField
           value={search}
           onChange={onSearch}
@@ -54,6 +57,25 @@ export default function ProductList({
           className="py-2.5"
           wrapperClass="relative flex-1"
         />
+
+        <div className="w-36 shrink-0">
+          <label
+            htmlFor="filtro-estado-abm"
+            className="text-[0.625rem] font-medium uppercase tracking-[0.12em] text-[var(--text-3)]"
+          >
+            Estado
+          </label>
+          <select
+            id="filtro-estado-abm"
+            value={filtroEstado}
+            onChange={(e) => onFiltroEstadoChange?.(e.target.value)}
+            className="mt-1 h-10 w-full rounded-none border border-[var(--border)] bg-[var(--bg-subtle)] px-2 text-sm text-[var(--text-1)] outline-none focus:border-[var(--accent)] transition-colors"
+          >
+            <option value="todos">Todos</option>
+            <option value="activos">Activos</option>
+            <option value="inactivos">Inactivos</option>
+          </select>
+        </div>
 
         <button
           type="button"
@@ -117,15 +139,20 @@ export default function ProductList({
                   <tr
                     key={p.id}
                     onClick={() => onSeleccionar?.(p)}
-                    className={`cursor-pointer border-b border-[var(--border)] transition-colors
-                      last:border-0 hover:bg-[var(--bg-hover)] ${!activo ? "opacity-60" : ""}`}
+                    className={`cursor-pointer border-b border-[var(--border)] transition-colors last:border-0 ${
+                      activo
+                        ? "hover:bg-[var(--bg-hover)]"
+                        : "bg-[var(--state-red-dim)] hover:bg-[var(--state-red)]/15"
+                    }`}
                   >
                     <td className="px-4 py-3 font-mono text-xs text-[var(--text-3)]">
                       {p.codigoBarras || "—"}
                     </td>
 
                     <td
-                      className="max-w-[14rem] truncate px-4 py-3 font-medium capitalize text-[var(--text-1)]"
+                      className={`max-w-[14rem] truncate px-4 py-3 font-medium capitalize ${
+                        activo ? "text-[var(--text-1)]" : "text-[var(--text-3)] italic"
+                      }`}
                       title={p.nombre}
                     >
                       {p.nombre}
@@ -182,7 +209,7 @@ export default function ProductList({
                             e.stopPropagation();
                             onSeleccionar?.(p);
                           }}
-                          className={`${iconBtn} hover:bg-[var(--state-sky-dim)] hover:text-[var(--state-sky)]`}
+                          className={`${iconBtn} !text-[var(--state-sky)]`}
                           title="Editar producto"
                           aria-label="Editar producto"
                         >
@@ -196,8 +223,10 @@ export default function ProductList({
                             e.stopPropagation();
                             onPrecio?.(p);
                           }}
-                          className={`${iconBtn} hover:bg-[var(--accent-dim)] hover:text-[var(--accent-text)] ${
-                            sinPrecioVenta ? "!text-[var(--state-amber)]" : ""
+                          className={`${iconBtn} ${
+                            sinPrecioVenta
+                              ? "bg-[var(--state-amber-dim)] !text-[var(--state-amber)]"
+                              : "hover:!text-[var(--accent-text)]"
                           }`}
                           title={sinPrecioVenta ? "Definir precio de venta" : "Actualizar precio de venta"}
                           aria-label="Actualizar precio de venta"
@@ -212,11 +241,10 @@ export default function ProductList({
                             e.stopPropagation();
                             onToggleActivo?.(p);
                           }}
+                          disabled={cambiandoEstadoId === p.id}
                           className={`${iconBtn} ${
-                            activo
-                              ? "hover:bg-[var(--state-red-dim)] hover:text-[var(--state-red)]"
-                              : "hover:bg-[var(--accent-dim)] hover:text-[var(--accent-text)]"
-                          }`}
+                            activo ? "!text-[var(--state-red)]" : "!text-[var(--accent-text)]"
+                          } disabled:opacity-30 disabled:pointer-events-none`}
                           title={activo ? "Desactivar producto" : "Activar producto"}
                           aria-label={activo ? "Desactivar producto" : "Activar producto"}
                         >

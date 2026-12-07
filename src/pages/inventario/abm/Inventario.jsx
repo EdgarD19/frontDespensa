@@ -72,12 +72,14 @@ export default function Inventario() {
   const [editingId, setEditingId]       = useState(null);
   const [search, setSearch]             = useState("");
   const [searchDebounced, setSearchDebounced] = useState("");
+  const [filtroEstado, setFiltroEstado] = useState("todos");
   const [page, setPage]                 = useState(0);
   const [totalPages, setTotalPages]     = useState(0);
   const [totalItems, setTotalItems]     = useState(0);
   const [modalOpen, setModalOpen]       = useState(false);
   const [precioProducto, setPrecioProducto] = useState(null);
   const [confirmarProducto, setConfirmarProducto] = useState(null);
+  const [cambiandoEstadoId, setCambiandoEstadoId] = useState(null);
 
   const [categorias, setCategorias]     = useState([]);
   const [unidades, setUnidades]         = useState([]);
@@ -109,7 +111,7 @@ export default function Inventario() {
     setLoading(true);
     setError(null);
     try {
-      const res = await getProductos({ search: searchDebounced, page, pageSize: 10, sortBy: "nombre", sortDir: "ASC" });
+      const res = await getProductos({ search: searchDebounced, estado: filtroEstado, page, pageSize: 10, sortBy: "nombre", sortDir: "ASC" });
       setProductos(Array.isArray(res.content) ? res.content : []);
       setTotalPages(typeof res.totalPages === "number" ? res.totalPages : 0);
       setTotalItems(typeof res.totalElements === "number" ? res.totalElements : 0);
@@ -120,9 +122,18 @@ export default function Inventario() {
     } finally {
       setLoading(false);
     }
-  }, [searchDebounced, page]);
+  }, [searchDebounced, page, filtroEstado]);
 
   useEffect(() => { loadProductos(); }, [loadProductos]);
+
+  // Refresco imperativo (p. ej. tras activar/desactivar) sin recrear el callback.
+  const loadRef = useRef(null);
+  useEffect(() => { loadRef.current = loadProductos; }, [loadProductos]);
+
+  const cambiarFiltroEstado = (valor) => {
+    setFiltroEstado(valor);
+    setPage(0);
+  };
 
   const closeModal = useCallback(() => {
     setModalOpen(false);
@@ -260,9 +271,13 @@ export default function Inventario() {
   };
 
   const confirmarCambioEstado = async () => {
-    if (!confirmarProducto) return;
+    // Evita doble PUT concurrente: dos peticiones sobre el mismo producto
+    // chocan con el locking optimista del back (@Version) y devuelven
+    // "El registro fue modificado por otro usuario".
+    if (!confirmarProducto || cambiandoEstadoId != null) return;
     const { id, activar } = confirmarProducto;
 
+    setCambiandoEstadoId(id);
     setError(null);
     try {
       await updateProducto(id, { ...productos.find((p) => p.id === id), activo: activar });
@@ -270,10 +285,15 @@ export default function Inventario() {
         prev.map((p) => (p.id === id ? { ...p, activo: activar } : p))
       );
       invalidarCatalogoLigero();
+      // Si el filtro de estado ya no incluye al producto, lo sacamos de la lista
+      // con una recarga (también corrige contadores de paginación).
+      loadRef.current?.();
       setConfirmarProducto(null);
     } catch (err) {
       setError(apiErrorMessage(err) || "No se pudo cambiar el estado del producto.");
       setConfirmarProducto(null);
+    } finally {
+      setCambiandoEstadoId(null);
     }
   };
 
@@ -290,8 +310,11 @@ export default function Inventario() {
         loading={loading}
         search={search}
         onSearch={setSearch}
+        filtroEstado={filtroEstado}
+        onFiltroEstadoChange={cambiarFiltroEstado}
         onSeleccionar={handleEdit}
         onToggleActivo={handleToggleActivo}
+        cambiandoEstadoId={cambiandoEstadoId}
         onPrecio={openPrecioModal}
         onNuevo={openModalForAdd}
         paginacion={{ page, totalPages }}
@@ -343,6 +366,7 @@ export default function Inventario() {
               : "bg-red-500 text-white hover:bg-red-400"
           }
           onConfirmar={confirmarCambioEstado}
+          cargando={cambiandoEstadoId != null}
           onCerrar={() => setConfirmarProducto(null)}
         />
       )}
