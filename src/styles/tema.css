@@ -1,0 +1,13 @@
+/* Transición de tema: useTema anima el clip-path del snapshot nuevo; estas
+   reglas apagan el fundido cruzado por defecto para que se vea el círculo. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 1;
+  }
+}

@@ -1,25 +1,179 @@
+/* Fuentes del proyecto */
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
 /*activa tailwind en todo el proyecto*/
 @import "tailwindcss";
 
-/* Fondo oscuro global */
+/* Fondo oscuro global + tipografía base del proyecto */
 html, body {
-  background-color: #101419;
-  color: #f0f6fc;
+  background-color: #0b0f14;
+  color: #e8ecf0;
+  font-family: var(--font-body);
+}
+
+/* Dropdown nativo (select) en dark mode: fondo y texto oscuros */
+
+select option {
+  background-color: #111620;
+  color: #e8ecf0;
+}
+
+select option:hover,
+select option:checked {
+  background-color: #22c55e;
+  color: #000;
+}
+
+/* Inputs numéricos sin las flechitas nativas de spinner (dirty chrome/ firefox):
+   sirven para que las cantidades/precios se escriban o peguen desde escáner
+   sin el ruido visual del stepper. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
 }
 
 
 :root {
-  --bg-main: #020203;
-  --bg-card: #040606;
+  --bg-main: #0b0f14;
+  --bg-card: #0c0c0e;
   --bg-sidebar: #040507; 
-  --bg-input: #0d1117;
-  --border: #30363d;
-  --text-primary: #f0f6fc;
+  --bg-input: #0d0d0f;
+  --border: rgba(255, 255, 255, 0.10);
+  --text-primary: #e8ecf0;
   --accent-green: #22c55e;
   --accent-green-hover: #16a34a;
   --accent-cyan: #06b6d4;
   --accent-orange: #f97316;
   --accent-red: #ef4444;
   --accent-green-dim: rgba(34, 197, 94, 0.15);
+
+  /* Tokens del diseño de registro de venta */
+  --surface-0: #0b0f14;
+  --surface-1: #111620;
+  --surface-2: #1a2030;
+  --surface-3: #243040;
+  --border-accent: rgba(34, 197, 94, 0.35);
+  --accent: #22c55e;
+  --accent-hover: #16a34a;
+  --accent-dim: rgba(34, 197, 94, 0.12);
+  --accent-glow: rgba(34, 197, 94, 0.18);
+  --cyan: #06b6d4;
+  --orange: #f97316;
+  --red: #ef4444;
+  --text-1: #e8ecf0;
+  --text-2: #9aa4b0;
+  --text-3: #4a5568;
+  --font-display: 'Figtree', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Tokens semánticos del tema (usar estos en componentes nuevos; son los que
+     el modo light va a redefinir). Mapean las clases que antes se repetían
+     duras: white/10, white/[0.03], #0c0c0e, text-white/50… */
+  --bg-panel: #0c0c0e;                          /* paneles, modales, tablas */
+  --bg-field: rgba(255, 255, 255, 0.03);        /* fondos de input / fila de filtros */
+  --bg-subtle: rgba(255, 255, 255, 0.03);       /* thead, footer de tabla, filas destacadas */
+  --bg-hover: rgba(255, 255, 255, 0.06);        /* hover de filas y botones secundarios */
+  --border: rgba(255, 255, 255, 0.10);          /* bordes hairline */
+  --text-1: #e8ecf0;                            /* texto principal */
+  --text-2: #a1a1aa;                            /* texto secundario (white/60) */
+  --text-3: rgba(255, 255, 255, 0.5);           /* etiquetas (white/50) */
+  --text-4: rgba(255, 255, 255, 0.45);          /* placeholders y avisos tenues */
+
+  /* Colores de estado (texto de badges/avisos) y sus fondos tenues. */
+  --state-emerald: #6ee7b7;
+  --state-amber: #fbbf24;
+  --state-red: #fca5a5;
+  --state-sky: #38bdf8;
+  --state-emerald-dim: rgba(16, 185, 129, 0.10);
+  --state-amber-dim: rgba(245, 158, 11, 0.10);
+  --state-red-dim: rgba(239, 68, 68, 0.10);
+  --state-sky-dim: rgba(14, 165, 233, 0.15);
+  --accent-text: #4ade80;                       /* verde de acento usado como TEXTO */
+  --shadow-panel: 0 25px 50px -12px rgba(0, 0, 0, 0.6);   /* modales */
+  --shadow-hover-card: 0 10px 30px rgba(0, 0, 0, 0.45);   /* hover de cards */
+  --shadow-ticket: 0 12px 28px rgba(0, 0, 0, 0.7);        /* ticket POS */
+}
+
+/* MODO LIGHT — dormido: se activa poniendo data-theme="light" en <html>.
+   Definido con los mismos tokens para que el cambio sea solo de valores. */
+[data-theme="light"] {
+  --bg-main: #f4f5f7;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-input: #ffffff;
+  --bg-panel: #ffffff;
+  --bg-field: rgba(0, 0, 0, 0.03);
+  --bg-subtle: rgba(0, 0, 0, 0.03);
+  --bg-hover: rgba(0, 0, 0, 0.06);
+  --border: rgba(0, 0, 0, 0.12);
+  --text-primary: #111827;
+  --text-1: #111827;
+  --text-2: #4b5563;
+  --text-3: rgba(0, 0, 0, 0.55);
+  --text-4: rgba(0, 0, 0, 0.6);
+  --surface-0: #f4f5f7;
+  --surface-1: #ffffff;
+  --surface-2: #eef0f3;
+  --surface-3: #e2e5ea;
+  --accent-dim: rgba(22, 163, 74, 0.12);
+  --accent-glow: rgba(22, 163, 74, 0.15);
+
+  /* Estados con contraste sobre fondo claro */
+  --state-emerald: #047857;
+  --state-amber: #7c2d12;
+  --state-red: #b91c1c;
+  --state-sky: #0369a1;
+  --state-emerald-dim: rgba(4, 120, 87, 0.12);
+  --state-amber-dim: rgba(180, 83, 9, 0.12);
+  --state-red-dim: rgba(185, 28, 28, 0.10);
+  --state-sky-dim: rgba(3, 105, 161, 0.12);
+  --accent-text: #166534;
+  --shadow-panel: 0 20px 45px -15px rgba(0, 0, 0, 0.18);
+  --shadow-hover-card: 0 10px 30px rgba(0, 0, 0, 0.12);
+  --shadow-ticket: 0 12px 28px rgba(0, 0, 0, 0.15);
+}
+
+html[data-theme="light"], html[data-theme="light"] body {
+  background-color: #f4f5f7;
+  color: #111827;
+}
+
+/* Filas atenuadas (anuladas/pendientes): en ambos temas la opacidad es más
+   suave que 0.6 para que badges y textos queden dentro del contraste mínimo. */
+html[data-theme="dark"] .opacity-60 {
+  opacity: 0.85;
+}
+html[data-theme="light"] .opacity-60 {
+  opacity: 1;
+}
+
+html[data-theme="light"] select option {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+/* Comprobante de venta: al imprimir, ocultar el resto de la UI */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .print-invoice,
+  .print-invoice * {
+    visibility: visible;
+  }
+  .print-invoice {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: white !important;
+    color: black !important;
+  }
 }
 
