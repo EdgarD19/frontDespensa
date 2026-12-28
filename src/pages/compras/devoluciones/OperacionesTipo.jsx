@@ -2156,7 +2156,6 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                 <tr className={THEAD_ROW}>
                   <th className="px-4 py-3 font-medium">Producto</th>
                   <th className="px-4 py-3 text-center font-medium">Comprado</th>
-                  {tipo === "DEVOLUCION" && <th className="px-4 py-3 text-center font-medium">Ya dev.</th>}
                   <th className="px-4 py-3 text-center font-medium">Stock</th>
                   <th className="w-32 px-4 py-3 text-center font-medium">{tipo === "DEVOLUCION" ? "Devolver" : "Intercambiar"}</th>
                   <th className="px-4 py-3 text-right font-medium">Importe</th>
@@ -2185,9 +2184,6 @@ function NuevaOperacionModal({ tipo, facturas, loadingFacturas, facturasBloquead
                         )}
                       </td>
                       <td className="px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{fmtCant(d.cantidad)}</td>
-                      {tipo === "DEVOLUCION" && (
-                        <td className="px-4 py-3 text-center tabular-nums text-[var(--text-2)]">{fmtCant(yaDev)}</td>
-                      )}
                       <td className={`px-4 py-3 text-center tabular-nums ${sinStock ? "text-[var(--state-red)]/80" : stockLimita ? "text-[var(--state-amber)]/80" : "text-[var(--text-2)]"}`}
                         title={stockLimita ? `Máximo permitido: ${fmtCant(max)}` : undefined}>
                         {stock === null ? "—" : fmtCant(stock)}

@@ -139,9 +139,12 @@ export default function ClientesABM() {
         const id = getClienteId(cliente);
         if (id == null) return;
 
-        const nombre = cliente.razonSocial ||
-            [cliente.nombre ?? cliente.firstName ?? cliente.name, cliente.apellido ?? cliente.lastName].filter(Boolean).join(" ").trim() ||
-            `cliente #${id}`;
+        const esJuridica = cliente.tipoCliente === "JURIDICA" || cliente.tipoDocumento === "RUC";
+        const nombre = (esJuridica
+            ? (cliente.nombre ?? cliente.razonSocial ?? cliente.firstName)
+            : cliente.razonSocial ||
+              [cliente.nombre ?? cliente.firstName ?? cliente.name, cliente.apellido ?? cliente.lastName].filter(Boolean).join(" ").trim()
+        ) || `cliente #${id}`;
 
         setToggleModal({ id, nombre, activo: cliente.activo !== false });
     }

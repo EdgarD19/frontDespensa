@@ -5,9 +5,14 @@ import { THEAD_ROW } from "../../../../components/ui/styles";
 import TableCard from "../../../../components/ui/TableCard";
 import SearchField from "../../../../components/ui/SearchField";
 
-/* Nombre visible del cliente (FÍSICA: nombre + apellido; JURÍDICA: razón social). */
+/* Nombre visible del cliente (FÍSICA: nombre + apellido; JURÍDICA: solo razón
+   social — en la base apellido == razón social, y unirlos la duplica). */
 function nombreDe(c) {
-  return [c.nombre ?? c.firstName ?? c.name ?? c.razonSocial, c.apellido ?? c.lastName]
+  const esJuridica = c.tipoCliente === "JURIDICA" || c.tipoDocumento === "RUC";
+  if (esJuridica) {
+    return c.nombre ?? c.razonSocial ?? c.firstName ?? "—";
+  }
+  return [c.nombre ?? c.firstName ?? c.name, c.apellido ?? c.lastName]
     .filter(Boolean)
     .join(" ") || "—";
 }

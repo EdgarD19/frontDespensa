@@ -72,7 +72,12 @@ export function labelFormaPago(codigo) {
 
 export function labelCliente(c) {
   if (!c) return "Sin nombre";
-  if (c.tipoCliente === "JURIDICA" && c.razonSocial) return c.razonSocial;
+  // Persona jurídica: la base guarda apellido == razón social; mostrar solo el
+  // nombre/razón social evita el duplicado ("Gonzalito Gonzalito").
+  const esJuridica = c.tipoCliente === "JURIDICA" || c.tipoDocumento === "RUC";
+  if (esJuridica) {
+    return c.razonSocial ?? c.nombre ?? c.firstName ?? "Sin nombre";
+  }
   const fn = c.firstName ?? c.nombre ?? c.name ?? c.first_name ?? "";
   const ln = c.lastName ?? c.apellido ?? c.last_name ?? "";
   const nombre = `${fn} ${ln}`.trim();

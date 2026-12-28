@@ -7,8 +7,9 @@ import { Link } from "react-router-dom";
 import {
   Search, ShoppingCart, Trash2, Scale, Package,
   Banknote, Landmark, Coins, AlertTriangle, RotateCcw, Check, CheckCircle,
-  ArrowLeft, Barcode, X, ClipboardList,
+  ArrowLeft, Barcode, X, ClipboardList, UserPlus,
 } from "lucide-react";
+import ClienteRapidoModal from "./ClienteRapidoModal";
 import { getProductos, getProductoByCodigo } from "../../../api/productosApi";
 import { getClientes } from "../../../api/clientesApi";
 import { registrarVentaFactura } from "../../../api/ventasApi";
@@ -32,6 +33,10 @@ import { baseImponibleUnitaria, r2 } from "../../../utils/iva";
 const QUICK_AMOUNTS = [5000, 10000, 20000, 50000, 100000];
 // Contraparte de DetalleFacturaVentaRequest: @DecimalMin("0.01").
 const CANTIDAD_MINIMA_KG = 0.01;
+
+// Borrador de la venta en curso (localStorage): permite salir del POS (a la
+// agenda, otro módulo) o refrescar el navegador sin perder carrito y pago.
+const BORRADOR_POS_KEY = "despensa_pos_borrador_v1";
 
 // Estilo compartido con Registrar Factura / Lista de Facturas / Inventario:
 // fondo negro, tarjetas con borde white/10, etiquetas en mayúsculas espaciadas.
@@ -131,6 +136,53 @@ export default function RegistroVenta() {
   const [avisoScan, setAvisoScan] = useState(null); // { titulo, texto, tone: "amber"|"red", icono }
   const avisoScanTimer = useRef(null);
   useEffect(() => () => clearTimeout(avisoScanTimer.current), []);
+
+  // Alta rápida de cliente desde el selector (sin salir del POS): null | { prefill }
+  const [nuevoCliente, setNuevoCliente] = useState(null);
+  // Aviso de "venta restaurada" tras recuperar el borrador (se puede cerrar).
+  const [borradorAviso, setBorradorAviso] = useState(false);
+
+  // ---- Borrador de venta en curso -----------------------------------------
+  // Restaurar al montar (solo una vez): si el cajero se fue a la agenda o
+  // refrescó el navegador, recupera carrito, cliente y pago cargado.
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(BORRADOR_POS_KEY);
+      if (!raw) return;
+      const b = JSON.parse(raw);
+      if (!Array.isArray(b?.carrito) || b.carrito.length === 0) return;
+      setCarrito(b.carrito);
+      if (b.cliente) setCliente(b.cliente);
+      if (b.formaPago) setFormaPago(b.formaPago);
+      if (b.montoPagado) setMontoPagado(String(b.montoPagado));
+      if (b.montoTransferencia) setMontoTransferencia(String(b.montoTransferencia));
+      setBorradorAviso(true);
+    } catch {
+      /* borrador corrupto o almacenamiento bloqueado: se ignora */
+    }
+  }, []);
+
+  // Persistir ante cada cambio; con el carrito vacío se limpia el borrador
+  // (cubre "Vaciar", la venta confirmada y el descarte de transferencia).
+  useEffect(() => {
+    try {
+      if (carrito.length === 0) {
+        localStorage.removeItem(BORRADOR_POS_KEY);
+        return;
+      }
+      const borrador = {
+        carrito,
+        cliente,
+        formaPago,
+        montoPagado,
+        montoTransferencia,
+        guardadoEn: new Date().toISOString(),
+      };
+      localStorage.setItem(BORRADOR_POS_KEY, JSON.stringify(borrador));
+    } catch {
+      /* cuota de almacenamiento llena o modo privado: el POS sigue funcionando */
+    }
+  }, [carrito, cliente, formaPago, montoPagado, montoTransferencia]);
 
   // Modal efímero de validación (2 s, no bloquea clicks): lo usan el escáner,
   // producto inactivo, sin precio vigente y tope de stock en el carrito.
@@ -500,6 +552,24 @@ export default function RegistroVenta() {
     setEditandoCantidad(null);
     focusSearch();
   }, [focusSearch]);
+
+  // Alta rápida de cliente: abre el modal sin salir del POS (carrito intacto).
+  const abrirNuevoCliente = useCallback((prefill) => {
+    setMostrarClientes(false);
+    setNuevoCliente({ prefill: prefill ?? "" });
+  }, []);
+
+  const handleClienteCreado = useCallback((creado) => {
+    setNuevoCliente(null);
+    setClienteQuery("");
+    if (creado) setCliente(creado);
+  }, []);
+
+  // Descartar el borrador restaurado: mismo efecto que "Vaciar".
+  const descartarBorrador = useCallback(() => {
+    handleCancelarTodo();
+    setBorradorAviso(false);
+  }, [handleCancelarTodo]);
 
   const seleccionarCliente = useCallback((c) => {
     // Clientes inactivos no pueden asignarse a la venta: se avisa con un popup.
@@ -932,7 +1002,9 @@ export default function RegistroVenta() {
                         <p className="px-4 py-3 text-sm text-[var(--text-3)]">Buscando…</p>
                       )}
                       {!cargandoClientes && clientesOpciones.length === 0 && (
-                        <p className="px-4 py-3 text-sm text-[var(--text-3)]">Sin resultados.</p>
+                        <p className="px-4 py-3 text-sm text-[var(--text-3)]">
+                          Sin resultados para “{clienteQuery.trim()}”.
+                        </p>
                       )}
                       {!cargandoClientes && clientesOpciones.map((c) => (
                         <button key={c.id ?? c.idCliente} type="button" onClick={() => seleccionarCliente(c)}
@@ -947,12 +1019,51 @@ export default function RegistroVenta() {
                           )}
                         </button>
                       ))}
+                      {/* Alta rápida: si el cliente no está en la agenda, se crea
+                          desde el POS sin perder el carrito ni el pago cargado. */}
+                      {!cargandoClientes && (
+                        <button
+                          type="button"
+                          onClick={() => abrirNuevoCliente(clienteQuery)}
+                          className="flex w-full items-center gap-2 border-t border-[var(--border)] px-4 py-2.5 text-left text-sm font-medium text-[var(--accent-text)] transition-colors hover:bg-[var(--bg-hover)]"
+                        >
+                          <UserPlus className="h-4 w-4 shrink-0" />
+                          <span className="truncate">
+                            Crear cliente nuevo{clienteQuery.trim() ? `: “${clienteQuery.trim()}”` : ""}
+                          </span>
+                        </button>
+                      )}
                     </div>
                   )}
                 </>
               )}
             </div>
           </div>
+
+          {/* Aviso: borrador de venta restaurado */}
+          {borradorAviso && (
+            <div className={`${CARD} flex items-center gap-2 px-4 py-2`}>
+              <RotateCcw className="h-3.5 w-3.5 shrink-0 text-[var(--accent-text)]" />
+              <span className="min-w-0 flex-1 truncate text-xs text-[var(--text-2)]">
+                Venta en curso restaurada (carrito, cliente y pago).
+              </span>
+              <button
+                type="button"
+                onClick={descartarBorrador}
+                className="shrink-0 rounded-none px-2 py-1 text-xs font-medium text-[var(--state-red)] transition-colors hover:bg-[var(--state-red-dim)]"
+              >
+                Descartar
+              </button>
+              <button
+                type="button"
+                onClick={() => setBorradorAviso(false)}
+                aria-label="Cerrar aviso"
+                className="shrink-0 rounded-none p-1 text-[var(--text-3)] transition-colors hover:bg-[var(--bg-hover)] hover:text-[var(--text-1)]"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
 
           {/* Carrito */}
           <div className={`${CARD} flex min-h-0 flex-1 flex-col overflow-hidden`}>
@@ -1365,6 +1476,16 @@ export default function RegistroVenta() {
         <TransferenciasPendientesModal
           onCerrar={() => { setShowTransferencias(false); cargarPendientesCount(); }}
           onCambio={cargarPendientesCount}
+        />
+      )}
+
+      {/* Alta rápida de cliente desde el POS: sin navegación, carrito intacto */}
+      {nuevoCliente && (
+        <ClienteRapidoModal
+          abierto
+          prefill={nuevoCliente.prefill}
+          onCerrar={() => setNuevoCliente(null)}
+          onCreado={handleClienteCreado}
         />
       )}
     </div>
