@@ -4,6 +4,7 @@ import SearchField from "../../../../components/ui/SearchField";
 import { THEAD_ROW } from "../../../../components/ui/styles";
 import TableCard from "../../../../components/ui/TableCard";
 import Pagination from "../../../../components/ui/Pagination";
+import { parseContacto } from "./contacto";
 
 /* Nombre visible del proveedor (FÍSICA: nombre + apellido; JURÍDICA: razón social). */
 function nombreDe(p) {
@@ -59,7 +60,7 @@ export default function ProveedoresTabla({
             <tr className={THEAD_ROW}>
               <th className="px-4 py-3 font-medium">Nombre / Razón Social</th>
               <th className="whitespace-nowrap px-4 py-3 font-medium">Celular contacto</th>
-              <th className="px-4 py-3 font-medium">Contacto</th>
+              <th className="px-4 py-3 font-medium">Nombre contacto</th>
               <th className="px-4 py-3 font-medium">Documento</th>
               <th className="whitespace-nowrap px-4 py-3 font-medium">Tipo de persona</th>
               <th className="px-4 py-3 font-medium">Estado</th>
@@ -82,10 +83,8 @@ export default function ProveedoresTabla({
               const esJuridica = p.tipoPersona === "JURIDICA";
               const nombre = nombreDe(p);
               // El celular del contacto viaja embebido en personaContacto
-              // ("Nombre · cel +5959XXXXXXXX") — se separa para su columna.
-              const m = /^(.*?)\s*·\s*cel\s*(\+5959\d{8})$/.exec(p.personaContacto ?? "");
-              const contactoNombre = m ? m[1].trim() : (p.personaContacto ?? "");
-              const contactoCelular = m ? m[2] : "";
+              // ("Nombre · cel +5959XXXXXXXX" o solo "cel +5959XXXXXXXX").
+              const { nombre: contactoNombre, celular: contactoCelular } = parseContacto(p.personaContacto);
               return (
                 <tr key={p.id ?? p.idProveedor} onClick={() => onSeleccionar(p)}
                   className={`border-b border-[var(--border)] cursor-pointer transition-colors hover:bg-[var(--bg-hover)] last:border-0 ${!activo ? "opacity-60" : ""}`}>

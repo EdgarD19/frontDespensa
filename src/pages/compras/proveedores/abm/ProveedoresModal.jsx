@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { X } from "lucide-react";
+import { parseContacto, armarContacto } from "./contacto";
 
 const inputClass =
   "w-full rounded-none border border-[var(--border)] bg-[var(--bg-field)] px-3 py-1.5 text-sm text-[var(--text-1)] placeholder:text-[var(--text-4)] focus:border-[var(--accent)] outline-none transition-colors";
@@ -62,12 +63,10 @@ export default function ProveedoresModal({
         apellido: proveedorEdit.apellido ?? "",
         numeroDocumento: proveedorEdit.numeroDocumento ?? "",
         descripcionNegocio: proveedorEdit.descripcion ?? "",
-        // El contacto puede llevar su celular embebido: "Nombre · cel +5959XXXXXXXX" — se separa al editar.
-        personaContacto: (() => {
-          const m = /^(.*?)\s*·\s*cel\s*(\+5959\d{8})$/.exec(proveedorEdit.personaContacto ?? "");
-          return m ? m[1].trim() : proveedorEdit.personaContacto ?? "";
-        })(),
-        contactoCelular: (/^(.*?)\s*·\s*cel\s*(\+5959\d{8})$/.exec(proveedorEdit.personaContacto ?? "") ?? [])[2] ?? "",
+        // El contacto puede llevar su celular embebido: "Nombre · cel +5959XXXXXXXX" o
+        // solo "cel +5959XXXXXXXX" — se separa al editar (parseContacto).
+        personaContacto: parseContacto(proveedorEdit.personaContacto).nombre,
+        contactoCelular: parseContacto(proveedorEdit.personaContacto).celular,
         idPais: proveedorEdit.idPais ?? "",
         idCiudad: proveedorEdit.idCiudad ?? "",
         direccion: proveedorEdit.direccion ?? "",
@@ -195,11 +194,9 @@ export default function ProveedoresModal({
       return;
     }
     // Persona de contacto + su celular se juntan en el texto que persiste el back
-    // ("Nombre · cel +5959XXXXXXXX"). El back no tiene campo propio aún.
-    const nombreContacto = form.personaContacto.trim();
-    const personaContactoFinal = [nombreContacto, form.contactoCelular && `cel ${form.contactoCelular}`]
-      .filter(Boolean)
-      .join(" · ");
+    // ("Nombre · cel +5959XXXXXXXX"; sin nombre queda "cel +5959XXXXXXXX").
+    // El back no tiene campo propio aún.
+    const personaContactoFinal = armarContacto(form.personaContacto, form.contactoCelular);
     const { contactoCelular: _descartarContactoCelular, ...formLimpio } = form;
     onGuardar({
       ...formLimpio,
