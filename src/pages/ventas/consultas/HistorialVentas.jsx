@@ -299,12 +299,16 @@ export default function HistorialVentas() {
     try {
       const res = await getTicketFacturaVenta(f.idFacturaVenta);
       const info = formaPagoInfoDe(f);
-      setTicketDatos(
-        ticketDesdeFactura(res, {
-          formaPago: info?.pendiente ? "PENDIENTE" : info?.label ?? null,
-          montoTransferencia: info?.pendiente ? undefined : montosTransferencia?.[f.idFacturaVenta]?.monto,
-        })
-      );
+      const datos = ticketDesdeFactura(res, {
+        formaPago: info?.pendiente ? "PENDIENTE" : info?.label ?? null,
+        montoTransferencia: info?.pendiente ? undefined : montosTransferencia?.[f.idFacturaVenta]?.monto,
+      });
+      setTicketDatos(datos);
+      // Impresión automática: con solo apretar el ícono de ticket ya sale por
+      // la impresora. El preview queda como confirmación (y "Reimprimir" por
+      // si se necesita otra copia). El error, si QZ no responde, aparece
+      // dentro del modal (errorImpresion).
+      enviarAImpresora(datos);
     } catch (err) {
       setTicketError(apiErrorMessage(err) || "No se pudo preparar el ticket de la venta.");
     } finally {
@@ -313,16 +317,22 @@ export default function HistorialVentas() {
   }
 
   // Envío del ticket viejo a la impresora física (QZ Tray).
-  async function reimprimirTicket() {
-    if (!ticketDatos || reimprimiendo) return;
+  // Envío del ticket a la impresora física (QZ Tray). Lo usan la impresión
+  // automática al abrir el ticket y el botón "Reimprimir" del preview.
+  async function enviarAImpresora(datos) {
+    if (!datos || reimprimiendo) return;
     setReimprimiendo(true);
     try {
-      await printVenta(ticketDatos);
+      await printVenta(datos);
     } catch (err) {
       setTicketError(apiErrorMessage(err) || "No se pudo enviar el ticket a la impresora.");
     } finally {
       setReimprimiendo(false);
     }
+  }
+
+  function reimprimirTicket() {
+    return enviarAImpresora(ticketDatos);
   }
 
   const columns = 7;
