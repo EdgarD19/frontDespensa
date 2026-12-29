@@ -566,10 +566,11 @@ export default function HistorialVentas() {
       {ticketDatos && (
         <TicketVenta
           datos={ticketDatos}
-          onCerrar={() => setTicketDatos(null)}
+          onCerrar={() => { setTicketDatos(null); setTicketError(null); }}
           onReimprimir={reimprimirTicket}
           reimprimiendo={reimprimiendo}
           etiquetaCerrar="Cerrar"
+          errorImpresion={ticketError}
         />
       )}
     </div>
